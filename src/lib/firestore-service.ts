@@ -1,13 +1,3 @@
-/**
- * Firestore access layer — uses modular SDK.
- * Collection layout (top-level):
- * - users/{uid}
- * - checkins/{docId} — fields: userId, date, ...
- * - twins/{uid}
- * - posts/{postId}
- * - reminders/{reminderId}
- * - achievements/{achievementId}
- */
 
 import {
   addDoc,
