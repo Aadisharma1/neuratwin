@@ -1,0 +1,27 @@
+{
+  "energy": 0.64,
+  "stress": 0.41,
+  "focus": 0.71,
+  "consistency": 0.58,
+  "wellnessScore": 72,
+  "burnoutRisk": "LOW",
+  "archetype": "Balanced Explorer",
+  "level": 3,
+  "history": [
+    { "date": "2026-03-23", "wellnessScore": 58, "energy": 0.52, "stress": 0.55, "focus": 0.5 },
+    { "date": "2026-03-24", "wellnessScore": 61, "energy": 0.54, "stress": 0.53, "focus": 0.52 },
+    { "date": "2026-03-25", "wellnessScore": 64, "energy": 0.56, "stress": 0.5, "focus": 0.55 },
+    { "date": "2026-03-26", "wellnessScore": 59, "energy": 0.53, "stress": 0.54, "focus": 0.51 },
+    { "date": "2026-03-27", "wellnessScore": 67, "energy": 0.58, "stress": 0.48, "focus": 0.58 },
+    { "date": "2026-03-28", "wellnessScore": 69, "energy": 0.6, "stress": 0.46, "focus": 0.6 },
+    { "date": "2026-03-29", "wellnessScore": 71, "energy": 0.62, "stress": 0.44, "focus": 0.63 },
+    { "date": "2026-03-30", "wellnessScore": 68, "energy": 0.61, "stress": 0.45, "focus": 0.62 },
+    { "date": "2026-03-31", "wellnessScore": 70, "energy": 0.63, "stress": 0.43, "focus": 0.65 },
+    { "date": "2026-04-01", "wellnessScore": 73, "energy": 0.64, "stress": 0.42, "focus": 0.68 },
+    { "date": "2026-04-02", "wellnessScore": 72, "energy": 0.64, "stress": 0.41, "focus": 0.7 },
+    { "date": "2026-04-03", "wellnessScore": 74, "energy": 0.65, "stress": 0.4, "focus": 0.71 },
+    { "date": "2026-04-04", "wellnessScore": 71, "energy": 0.63, "stress": 0.42, "focus": 0.69 },
+    { "date": "2026-04-05", "wellnessScore": 72, "energy": 0.64, "stress": 0.41, "focus": 0.71 }
+  ],
+  "updatedAt": 1712345678901
+}
