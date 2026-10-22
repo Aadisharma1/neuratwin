@@ -1,0 +1,64 @@
+# ---------------------------------------------------------------------------
+# Neura Twin Research — version control exclusions
+# Raw data and restricted data must never be committed.
+# ---------------------------------------------------------------------------
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/manifests/*
+!data/manifests/.gitkeep
+data/**/*.csv
+data/**/*.parquet
+data/**/*.npz
+data/**/*.jsonl
+data/**/*.pkl
+!data/manifests/*.json
+
+# Model weights and checkpoints (may be large and/or licence-restricted)
+checkpoints/**
+!checkpoints/.gitkeep
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.gguf
+models/**
+!models/.gitkeep
+
+# Private configuration and credentials
+.env
+.env.*
+!.env.example
+config.local.yaml
+configs/*.local.yaml
+secrets/
+*.pem
+*.key
+
+# Logs — may contain sensitive run metadata
+logs/**
+!logs/.gitkeep
+*.log
+
+# Results are small and should be versioned; large arrays are not
+results/**
+!results/.gitkeep
+results/**/*.npz
+results/**/*.npy
+results/**/*.pt
+
+# Environment / tooling
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

@@ -209,3 +209,31 @@ For questions or issues, please open an issue on GitHub.
 ---
 
 **Built with ❤️ for mental wellness awareness**
+
+---
+
+## Research project (`research/`)
+
+This repository also contains a **scientific research rebuild** of the
+Neura Twin system under [`research/`](research/). It is a separate codebase
+from the Next.js app above and is deployed independently.
+
+```bash
+git clone https://github.com/Aadisharma1/neuratwin.git
+cd neuratwin/research
+bash scripts/setup_cluster.sh --stage all
+```
+
+- **What it is:** a participant-disjoint forecasting pipeline (a
+  Time-Series Transformer plus seven pre-registered baselines), a
+  risk-conditioned QLoRA generator, a deterministic safety layer, and a
+  provenance gate that refuses an unlicensed run.
+- **What it claims:** prediction of a future PHQ-4 *screening score*. It
+  does not claim cognitive-fatigue measurement, burnout diagnosis, or
+  prevention.
+- **Full step-by-step GPU instructions:** [`research/docs/GPU_STEPS.md`](research/docs/GPU_STEPS.md)
+- **Audit and evidence:** [`research/docs/CLAIMS_LEDGER.md`](research/docs/CLAIMS_LEDGER.md),
+  [`research/docs/REVIEW_LOG.md`](research/docs/REVIEW_LOG.md)
+
+The app in this repository and the research codebase in `research/` are
+maintained independently; the research project does not import from the app.

@@ -1,0 +1,16 @@
+# ---------------------------------------------------------------------------
+# Core runtime — required for Engine I and the data/audit pipeline.
+#
+# Rationale and licence status: docs/OFFLINE_AND_LICENSE_AUDIT.md
+#
+# These are the *only* packages required to import the package, run the data
+# layer, run the scientific-validity test suite, and train/evaluate Engine I.
+# ---------------------------------------------------------------------------
+
+# Tensor framework for Engine I and Engine II. BSD-3-Clause.
+# The CUDA build must be installed from the PyTorch index matching the
+# cluster's driver; see docs/GPU_RUNBOOK.md for the exact offline procedure.
+torch==2.4.1
+
+# Array primitives. BSD-3-Clause.
+numpy==1.26.4
