@@ -41,12 +41,20 @@ logs/**
 !logs/.gitkeep
 *.log
 
-# Results are small and should be versioned; large arrays are not
+# Results: version the small evidence files (metrics, predictions,
+# summaries); exclude the heavy arrays and model binaries. Directories are
+# re-included first, or nothing beneath them can be re-included at all.
 results/**
+!results/**/
 !results/.gitkeep
+!results/**/*.json
+!results/**/*.md
+!results/**/*.txt
 results/**/*.npz
 results/**/*.npy
 results/**/*.pt
+results/**/*.parquet
+results/_pytest_permutation/
 
 # Environment / tooling
 __pycache__/

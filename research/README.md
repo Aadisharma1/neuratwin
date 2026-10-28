@@ -12,31 +12,43 @@ not supported by executed evidence. The audit is preserved here in full, and
 every number in this project is traceable to an artefact.
 
 > **Status:** the code, protocols, and test suites are complete and the
-> suite is green (**289 passed, 1 skipped**), but **no authorised data is
-> present** and **no GPU has been touched**. See
-> [`docs/GATES.md`](docs/GATES.md) for the per-gate state and
-> [`docs/RISK_REGISTER.md`](docs/RISK_REGISTER.md) for the open blockers.
+> suite is green (**299 passed, 1 skipped**). The executed dataset is the
+> public **StudentLife** corpus (Wang et al., UbiComp 2014) — GLOBEM is
+> under a registered data-use agreement this project does not hold, so the
+> screening-outcome task runs on StudentLife's daily stress EMA. The suite
+> has not been run on a GPU yet. See [`docs/GATES.md`](docs/GATES.md) for
+> the per-gate state and [`docs/RISK_REGISTER.md`](docs/RISK_REGISTER.md)
+> for the open blockers.
 
-## Deploying to the GPU cluster
+## Running everything, start to finish
 
-Full step-by-step instructions, with the expected output of every step, are
-in **[`docs/GPU_STEPS.md`](docs/GPU_STEPS.md)**. In short:
+One command takes a fresh clone to pushed, verified results:
 
 ```bash
 git clone https://github.com/Aadisharma1/neuratwin.git
 cd neuratwin/research
-bash scripts/setup_cluster.sh --stage all    # wheels -> base model -> ESConv
-python scripts/preflight.py --gpu --gpus 2
-python -m pytest tests/ -q
+bash scripts/run_everything.sh
 ```
 
-`scripts/setup_cluster.sh` is the **only** script that downloads anything,
-and it is explicit and staged. Nothing in `src/` fetches a model, a dataset,
-or a wheel at import time or during a run, so a training run is hermetic and
-its inputs are exactly the bytes the provenance manifest records. The
-behavioural corpus (GLOBEM) is under a registered data-use agreement and
-must be placed at `data/raw/` by an authorised person; no script will fetch
-it.
+The script installs the pinned environment, asks for your Hugging Face
+token when the gated Llama-3-8B weights are needed (press Enter to skip
+Engine II; the forecasting suite is unaffected), downloads the public
+StudentLife and ESConv corpora, runs the test suite and the CPU smoke
+pipeline, runs the primary real-data forecasting suite behind the
+provenance gate, runs the Engine II QLoRA fine-tune when the base model is
+authorised, verifies every artefact, and pushes the results back to GitHub.
+Interrupted runs resume where they stopped: every stage leaves a marker
+under `results/stages/`, so just re-run the script.
+
+The operator's runbook — prerequisites, stage list, troubleshooting, and
+the manual stage-by-stage equivalent — is in
+**[`docs/RUN_EVERYTHING.md`](docs/RUN_EVERYTHING.md)**.
+
+`scripts/setup_cluster.sh` and `scripts/run_everything.sh` are the **only**
+scripts that download anything, and they are explicit and staged. Nothing
+in `src/` fetches a model, a dataset, or a wheel at import time or during a
+run, so a training run is hermetic and its inputs are exactly the bytes the
+provenance manifest records.
 
 The two hard limits are enforced in code, not by convention: **at most two
 GPUs** and **one experiment at a time**.

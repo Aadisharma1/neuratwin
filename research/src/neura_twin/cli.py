@@ -114,6 +114,23 @@ def _cmd_smoke(args: argparse.Namespace) -> int:
     return smoke_main(sys.argv[2:])
 
 
+def _resolve_schema(name: str):
+    """The feature schema a run reads its observations through.
+
+    The schema is a provenance decision, not a default: the observations'
+    channels must be the ones the dataset actually carries, and the manifest
+    describes exactly those. ``studentlife`` selects the eight verified
+    StudentLife channels and its daily stress EMA outcome.
+    """
+    if name == "studentlife":
+        from neura_twin.data.studentlife import build_studentlife_schema
+
+        return build_studentlife_schema()
+    from neura_twin.data.schema import default_behavioural_schema
+
+    return default_behavioural_schema()
+
+
 def _cmd_run_forecasting(args: argparse.Namespace) -> int:
     from neura_twin.experiments.forecast_suite import (
         SuiteError,
@@ -131,6 +148,7 @@ def _cmd_run_forecasting(args: argparse.Namespace) -> int:
             split_manifest=paths.split_manifest,
             checkpoints=paths.checkpoints,
         )
+    schema = _resolve_schema(args.schema)
     seeds = [int(s) for s in args.seeds.split(",") if s.strip()]
     from neura_twin.data.provenance import load_provenance_manifest
     from neura_twin.data.splits import load_split_manifest
@@ -152,6 +170,7 @@ def _cmd_run_forecasting(args: argparse.Namespace) -> int:
             epochs=args.epochs,
             batch_size=args.batch_size,
             device=args.device,
+            schema=schema,
             mode=ExecutionMode(args.mode),
             manifest=manifest,
             split_manifest=split_manifest,
@@ -308,6 +327,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
     forecast.add_argument("--experiment", default="forecast_tst")
     forecast.add_argument("--model", default="tst")
+    forecast.add_argument(
+        "--schema",
+        default="default",
+        choices=["default", "studentlife"],
+        help="which verified feature schema the observations carry",
+    )
     forecast.add_argument("--seeds", default="0,1,2,3,4")
     forecast.add_argument("--epochs", type=int, default=30)
     forecast.add_argument("--batch-size", type=int, default=256)

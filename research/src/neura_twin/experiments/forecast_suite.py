@@ -187,6 +187,10 @@ def run_forecasting_suite(
         participants = [w.participant_id for w in subset]
         return x, y, participants
 
+    # The input width follows the schema: a dataset with a different
+    # channel count must build a model with that width, or the first
+    # forward pass would raise a shape error far from the cause.
+    n_features = len(schema.feature_names)
     x_train, y_train, _ = arrays(partitions["train"])
     x_val, y_val, _ = arrays(partitions["validation"])
     x_test, y_test, p_test = arrays(partitions["test"])
@@ -195,7 +199,7 @@ def run_forecasting_suite(
     for seed in seeds:
         run_id = f"{experiment}_s{seed}"
         output_dir = paths.checkpoints / run_id
-        model = build_model(model_name, ModelConfig())
+        model = build_model(model_name, ModelConfig(feature_dim=n_features))
         result = train_model(
             model,
             x_train,
@@ -249,7 +253,8 @@ def run_forecasting_suite(
             {
                 "run_id": run_id,
                 "seed": seed,
-                "status": result.status.value,
+                "status": result.stop_reason,
+                "stopped_early": result.stopped_early,
                 "metrics": evaluated.metrics,
                 "n_participants": evaluated.n_participants,
                 "best_epoch": result.best_epoch,
@@ -280,10 +285,10 @@ def _predict_from_checkpoint(
     """Predict with the validation-selected checkpoint, not the last model."""
     import torch
 
-    from neura_twin.forecasting.models import BurnoutPredictorTST
+    from neura_twin.forecasting.models import load_tst_checkpoint
 
     if checkpoint_path.exists():
-        model = BurnoutPredictorTST.load(checkpoint_path, device=device)
+        model = load_tst_checkpoint(checkpoint_path, device=device)
     else:
         raise SuiteError(
             f"no checkpoint at {checkpoint_path}; the run produced no "
