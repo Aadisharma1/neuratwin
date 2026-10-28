@@ -189,10 +189,13 @@ def verify_run(run_dir: Path) -> dict[str, Any]:
             else f"all {len(observed)} participants belong to the test partition",
         )
         if _field("split_fingerprint"):
+            fingerprint_matches = _field("split_fingerprint") == split.fingerprint
             check(
                 "split_fingerprint_matches",
-                _field("split_fingerprint") == split.fingerprint,
-                "the run's split fingerprint differs from the split manifest",
+                fingerprint_matches,
+                "the run's split fingerprint matches the split manifest"
+                if fingerprint_matches
+                else "the run's split fingerprint differs from the split manifest",
             )
     else:
         check(

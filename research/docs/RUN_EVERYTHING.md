@@ -43,14 +43,30 @@ That is the entire run. The script:
    before spending GPU time.
 7. **S6 — base model**: downloads Llama-3-8B into `models/llama3-8b-base`
    (only if a token was given).
-8. **S7 — primary experiment**: the real-data forecasting suite on
+8. **S6b — GPU preflight**: a deeper environment check
+   (`scripts/preflight.py --gpu`). Advisory only — warnings do not stop the
+   run, the experiments themselves fail loudly if the environment is truly
+   unusable.
+9. **S7 — primary experiment**: the real-data forecasting suite on
    StudentLife, `primary_real_data` mode. The provenance gate runs first and
    refuses the run unless the manifest, the eight verified features, the
    valid future outcome, and the fingerprint all check out. Five seeds.
-9. **S8 — Engine II**: QLoRA fine-tune of the conditional generator on
-   ESConv (only if the base model is present).
-10. **S9 — verify + push**: verifies every forecast artefact
-    (`neura_twin.cli verify`), commits, and pushes everything to GitHub.
+10. **S8 — Engine II**: QLoRA fine-tune of the conditional generator on
+    ESConv (only if the base model is present).
+11. **S8b — coupling + safety evaluation**: the five conditioning arms
+    (scripted, text_only, state_only, risk_only, full) over the paired
+    scenario set, plus the deterministic safety harness —
+    `scripts/run_generation_eval.py` (only if S8 ran).
+12. **S9 — verify + push**: verifies every forecast artefact against its
+    hashed run manifest (`neura_twin.cli verify`), commits, and pushes
+    everything to GitHub.
+
+S7, S8, and S8b do not call the experiment CLIs directly: they go through
+`scripts/launch_dgx.sh`, which is where the project's hard limits live —
+the two-GPU cap, the one-experiment-at-a-time process lock, and
+scheduler-aware device masking. `run_everything.sh --gpus 2` therefore
+means exactly two devices, no more, and two simultaneous orchestrations
+cannot both grab the GPU.
 
 Every stage leaves a marker in `results/stages/`, so an interrupted run
 resumes where it stopped: just re-run `bash scripts/run_everything.sh`.
@@ -71,7 +87,9 @@ export HF_TOKEN=hf_xxx                             # pre-set the token instead o
 | Artefact | Path |
 | --- | --- |
 | Forecasting aggregate (all seeds) | `results/forecast_summary.json` |
-| Per-seed metrics and predictions | `results/forecast_<seed>/` |
+| Per-seed metrics, predictions, run manifests | `results/forecast_tst_s<seed>/` |
+| Launcher run contexts | `results/<experiment>_<timestamp>_<pid>/` |
+| Coupling arms + safety harness | `results/coupling/coupling_eval.json` |
 | Stage markers | `results/stages/*.done` |
 | Corpus inventory + fingerprint | `results/ingest_studentlife.json`, `data/manifests/dataset_fingerprint.txt` |
 | Provenance manifest (the gate's input) | `data/manifests/provenance.json` |
@@ -130,10 +148,16 @@ python -m neura_twin.cli run-forecasting \
 # Engine II (optional; needs the gated model)
 python -m neura_twin.cli train-engine-ii \
   --esconv data/esconv --model models/llama3-8b-base \
+  --adapter artifacts/adapters/aura \
   --out results/engine2 --seed 20261022
 
-# verify + publish
-python -m neura_twin.cli verify results/forecast_0
+# coupling + safety evaluation (needs the trained adapter)
+python scripts/run_generation_eval.py \
+  --model models/llama3-8b-base --adapter artifacts/adapters/aura \
+  --out results/coupling/coupling_eval.json --full-responses
+
+# verify + publish (verify checks each run against its hashed manifest)
+python -m neura_twin.cli verify results/forecast_tst_s0
 git add -A && git commit -m "run: results" && git push -u origin HEAD
 ```
 
@@ -146,7 +170,11 @@ cap and the single-experiment process lock inside the allocation.
 - `results/stages/` contains a marker for every stage.
 - `results/forecast_summary.json` exists, and its `gate.n_errors` is `0`
   with `provenance: "real"`.
-- Every `results/forecast_<seed>/` passes `neura_twin.cli verify`.
+- Every `results/forecast_tst_s<seed>/` passes `neura_twin.cli verify`
+  (manifest hash, prediction count, test-partition membership, metric
+  reproduction, checkpoint presence).
+- `results/coupling/coupling_eval.json` exists with all five arms and
+  `human_ratings_present: false` — the honest state until raters exist.
 - The repo on GitHub shows the run commit with the results tree.
 
 Interpreting the numbers is a separate question — see

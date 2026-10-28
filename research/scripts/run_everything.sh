@@ -159,8 +159,30 @@ else
 fi
 
 # -----------------------------------------------------------------------------
+log "S6b/9 — GPU preflight (non-fatal: a CPU box continues with --cpu)"
+if stage_done S6b_gpupreflight && [[ "$FORCE" != 1 ]]; then
+  log "[skip] S6b_gpupreflight (marker present)"
+else
+  if "$PYTHON_BIN" scripts/preflight.py --gpu --gpus "$GPUS" 2>&1 | tee -a "$LOG_FILE"; then
+    mark_done S6b_gpupreflight
+  else
+    warn "GPU preflight reported problems; continuing — the runs will fail loudly if the environment is truly unusable"
+  fi
+fi
+
+# -----------------------------------------------------------------------------
+# From here on, every GPU stage goes through scripts/launch_dgx.sh: that is
+# where the two-GPU cap, the one-experiment process lock, and the
+# scheduler-aware device masking live. Calling the experiment CLIs directly
+# would bypass the project's hard limits.
+
+# -----------------------------------------------------------------------------
 log "S7/9 — primary real-data forecasting suite (StudentLife, gate-checked)"
-run_stage S7_forecast "$PYTHON_BIN" -m neura_twin.cli run-forecasting \
+run_stage S7_forecast bash scripts/launch_dgx.sh \
+  --gpus "$GPUS" \
+  --offline \
+  --experiment "forecast_studentlife" \
+  -- "$PYTHON_BIN" -m neura_twin.cli run-forecasting \
   --schema studentlife \
   --mode primary_real_data \
   --manifest data/manifests/provenance.json \
@@ -175,9 +197,14 @@ run_stage S7_forecast "$PYTHON_BIN" -m neura_twin.cli run-forecasting \
 # -----------------------------------------------------------------------------
 log "S8/9 — Engine II QLoRA fine-tune (conditional generator)"
 if [[ "$RUN_ENGINE2" == 1 ]] && stage_done S6_model; then
-  run_stage S8_engine2 "$PYTHON_BIN" -m neura_twin.cli train-engine-ii \
+  run_stage S8_engine2 bash scripts/launch_dgx.sh \
+    --gpus "$GPUS" \
+    --offline \
+    --experiment "engine2_qlora" \
+    -- "$PYTHON_BIN" -m neura_twin.cli train-engine-ii \
     --esconv data/esconv \
     --model models/llama3-8b-base \
+    --adapter artifacts/adapters/aura \
     --out results/engine2 \
     --device auto \
     --seed 20261022
@@ -186,9 +213,28 @@ else
 fi
 
 # -----------------------------------------------------------------------------
+log "S8b/9 — coupling + safety evaluation (the five conditioning arms)"
+if [[ "$RUN_ENGINE2" == 1 ]] && stage_done S8_engine2; then
+  run_stage S8b_coupling bash scripts/launch_dgx.sh \
+    --gpus "$GPUS" \
+    --offline \
+    --experiment "coupling_eval" \
+    -- "$PYTHON_BIN" scripts/run_generation_eval.py \
+    --model models/llama3-8b-base \
+    --adapter artifacts/adapters/aura \
+    --out results/coupling/coupling_eval.json \
+    --device auto \
+    --full-responses
+else
+  info "skipped (the coupling evaluation needs the fine-tuned adapter from S8)"
+fi
+
+# -----------------------------------------------------------------------------
 log "S9/9 — verify artefacts and push results to GitHub"
 VERIFY_OK=1
-for run_dir in results/forecast_*; do
+# The launcher stages runs under results/<experiment>_<timestamp>_<pid>/;
+# the verifiable training artefacts live in the per-seed suite directories.
+for run_dir in results/forecast_tst_s*; do
   [[ -d "$run_dir" ]] || continue
   if ! "$PYTHON_BIN" -m neura_twin.cli verify "$run_dir" 2>&1 | tee -a "$LOG_FILE"; then
     VERIFY_OK=0

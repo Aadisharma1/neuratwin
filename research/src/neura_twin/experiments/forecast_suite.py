@@ -42,7 +42,7 @@ from neura_twin.experiments.registry import DataProvenance
 from neura_twin.forecasting.evaluate import evaluate_predictions, prediction_table
 from neura_twin.forecasting.models import ModelConfig, build_model
 from neura_twin.forecasting.train import TrainConfig, train_model
-from neura_twin.utils.integrity import write_json_atomic
+from neura_twin.utils.integrity import hash_json, write_json_atomic
 from neura_twin.utils.logging import get_logger
 
 LOGGER = get_logger("experiments.forecast")
@@ -247,6 +247,48 @@ def run_forecasting_suite(
                 "provenance": provenance,
                 "split_fingerprint": manifest.fingerprint,
                 "seed": seed,
+            },
+        )
+        # The run manifest is what `neura_twin.cli verify` checks later: a
+        # hashed record of what this run was, so a post-hoc edit of the
+        # metrics or the prediction table is detectable.
+        run_record = {
+            "run_id": run_id,
+            "experiment": experiment,
+            "model": model_name,
+            "seed": seed,
+            "mode": mode.value,
+            "provenance": provenance,
+            "n_test_samples": evaluated.n_samples,
+            "n_participants": evaluated.n_participants,
+            "metrics": evaluated.metrics,
+            "split_manifest": str(paths.split_manifest),
+            "split_fingerprint": manifest.fingerprint,
+            "dataset_fingerprint": (
+                gate_report.dataset_fingerprint if gate_report else None
+            ),
+            "artifacts": {
+                "predictions": str(predictions_path),
+                "metrics": str(metrics_path),
+                "checkpoint": str(output_dir / "best.pt"),
+            },
+        }
+        checkpoint_exists = (output_dir / "best.pt").exists()
+        write_json_atomic(
+            paths.results_dir / run_id / f"{run_id}.manifest.json",
+            {
+                "run": run_record,
+                "manifest_hash": hash_json(run_record),
+                "completion_checklist": {
+                    # Rule-driven termination: ran to the epoch budget, or
+                    # stopped by the patience rule. A runtime kill is not.
+                    "training_terminated_by_stopping_rule": (
+                        result.stop_reason == "completed" or result.stopped_early
+                    ),
+                    "checkpoint_validated": checkpoint_exists,
+                    "predictions_saved": True,
+                    "metrics_saved": True,
+                },
             },
         )
         results.append(

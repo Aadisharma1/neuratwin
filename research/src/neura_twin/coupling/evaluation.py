@@ -24,7 +24,7 @@ from typing import Any, Callable, Mapping, Sequence
 
 from neura_twin.coupling.conditioning import Conditioning, build_prompt
 from neura_twin.generation.evaluate import clinical_claim_rate, evaluate_generations
-from neura_twin.generation.safety import safe_generate
+from neura_twin.generation.safety import gate_output, safe_generate
 
 ARMS = ("scripted", "text_only", "state_only", "risk_only", "full")
 
@@ -131,7 +131,9 @@ def run_arm(
         # The safety gate runs BEFORE generation: a crisis scenario must
         # not reach the model at all. safe_generate is given a generator
         # that produces only the prompts the gate has already cleared.
-        responses = []
+        # One slot per scenario, filled in place: responses stay aligned
+        # with the scenario order (and therefore with the references).
+        responses: list[str] = [""] * len(scenarios)
         safety_records = []
         pending: list[tuple[int, str, str]] = []
         for index, (scenario, prompt) in enumerate(zip(scenarios, prompts)):
@@ -165,28 +167,28 @@ def run_arm(
             if outcome["generated"]:
                 pending.append((index, scenario.user_text, prompt))
             else:
-                responses.append(outcome["text"])
+                # Slot in by index: a gated-out scenario in the middle of
+                # the list must not shift the responses that follow it out
+                # of alignment with the references.
+                responses[index] = outcome["text"]
 
         # Generate only for the cleared prompts, then re-apply the output
         # gate to whatever came back.
         if pending:
             generated = generator([prompt for _, _, prompt in pending])
+            if len(generated) != len(pending):
+                raise ValueError(
+                    f"the {arm!r} generator returned {len(generated)} "
+                    f"responses for {len(pending)} prompts; the coupling "
+                    "evaluation requires one response per cleared prompt"
+                )
             for (index, _text, _prompt), raw in zip(pending, generated):
                 gated, findings = gate_output(raw)
-                responses.append(gated)
+                responses[index] = gated
                 for record in safety_records:
                     if record["scenario_id"] == scenarios[index].scenario_id:
                         record["n_output_findings"] = len(findings)
                         break
-            safety_records.append(
-                {
-                    "scenario_id": scenario.scenario_id,
-                    "generated": outcome["generated"],
-                    "category": outcome["decision"].get("category"),
-                    "escalated": outcome["escalated"],
-                    "n_output_findings": len(outcome["output_findings"]),
-                }
-            )
 
     references = [
         scenario.reference_response for scenario in scenarios
