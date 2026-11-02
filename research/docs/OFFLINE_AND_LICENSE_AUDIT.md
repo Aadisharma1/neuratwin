@@ -16,7 +16,7 @@ passing the others:
 | Package | Version | Licence | Purpose | Required? | Network at runtime? | Fallback |
 |---|---|---|---|---|---|---|
 | torch | 2.4.1 | BSD-3-Clause | Engine I tensors, training, inference | Yes (for the modelling code) | No | The data layer, audits, and statistics run numpy-only |
-| numpy | 1.26.4 | BSD-3-Clause | Arrays, linear algebra | Yes | No | None needed |
+| numpy | 2.2.0 | BSD-3-Clause | Arrays, linear algebra | Yes | No | None needed |
 
 ## 2. Optional extras
 

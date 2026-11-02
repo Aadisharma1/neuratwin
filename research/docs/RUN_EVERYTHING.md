@@ -32,32 +32,37 @@ That is the entire run. The script:
    gated model download and is never written to disk or logged.
 3. **S2 — environment**: installs the pinned wheels, including the CUDA 12.1
    build of torch (`scripts/setup_cluster.sh --stage wheels`).
-4. **S3 — datasets**: downloads the public ESConv corpus and the public
-   StudentLife corpus (Wang et al., UbiComp 2014), ingests StudentLife into
-   `data/processed/observations.jsonl`, and writes the provenance manifest
-   plus the corpus content fingerprint that the gate will enforce.
-5. **S4 — tests**: runs the full pytest suite. The run stops here if any
+4. **S3 — datasets**: downloads and ingests the public StudentLife corpus
+   (Wang et al., UbiComp 2014) into `data/processed/observations.jsonl`, plus
+   the provenance manifest and corpus content fingerprint that the gate
+   enforces. StudentLife is always fetched; ESConv — Engine II's data — is
+   downloaded in S3b only when you have a Hugging Face token and Engine II is
+   running.
+5. **S3b — ESConv corpus**: Hugging Face `datasets` stages ESConv into
+   `data/esconv`. This stage needs NumPy >= 2.0 (pyarrow dependency) and is
+   only attempted when Engine II is running; without a token it's skipped.
+6. **S4 — tests**: runs the full pytest suite. The run stops here if any
    test fails — a red suite never trains a model.
-6. **S5 — CPU smoke**: the synthetic end-to-end pipeline check
+7. **S5 — CPU smoke**: the synthetic end-to-end pipeline check
    (`scripts/run_cpu_smoke.py`), proving every code path on this machine
    before spending GPU time.
-7. **S6 — base model**: downloads Llama-3-8B into `models/llama3-8b-base`
+8. **S6 — base model**: downloads Llama-3-8B into `models/llama3-8b-base`
    (only if a token was given).
-8. **S6b — GPU preflight**: a deeper environment check
+9. **S6b — GPU preflight**: a deeper environment check
    (`scripts/preflight.py --gpu`). Advisory only — warnings do not stop the
    run, the experiments themselves fail loudly if the environment is truly
    unusable.
-9. **S7 — primary experiment**: the real-data forecasting suite on
-   StudentLife, `primary_real_data` mode. The provenance gate runs first and
-   refuses the run unless the manifest, the eight verified features, the
-   valid future outcome, and the fingerprint all check out. Five seeds.
-10. **S8 — Engine II**: QLoRA fine-tune of the conditional generator on
+10. **S7 — primary experiment**: the real-data forecasting suite on
+    StudentLife, `primary_real_data` mode. The provenance gate runs first and
+    refuses the run unless the manifest, the eight verified features, the
+    valid future outcome, and the fingerprint all check out. Five seeds.
+11. **S8 — Engine II**: QLoRA fine-tune of the conditional generator on
     ESConv (only if the base model is present).
-11. **S8b — coupling + safety evaluation**: the five conditioning arms
+12. **S8b — coupling + safety evaluation**: the five conditioning arms
     (scripted, text_only, state_only, risk_only, full) over the paired
     scenario set, plus the deterministic safety harness —
     `scripts/run_generation_eval.py` (only if S8 ran).
-12. **S9 — verify + push**: verifies every forecast artefact against its
+13. **S9 — verify + push**: verifies every forecast artefact against its
     hashed run manifest (`neura_twin.cli verify`), commits, and pushes
     everything to GitHub.
 

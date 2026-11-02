@@ -32,7 +32,7 @@ The environment section below is retained as the original record.
 |---|---|
 | Python | 3.13 (Anaconda3, `base` env) |
 | torch | 2.9.1+cpu — **CPU-only build, no CUDA** |
-| numpy | 2.3.5 (the pins target 1.26.4; the code is numpy-2 compatible) |
+| numpy | 2.3.5 (the pins target 2.2.0; the code is numpy-2 compatible) |
 | pandas / scipy / scikit-learn | 2.3.3 / 1.16.3 / 1.7.2 |
 | matplotlib / pytest / PyYAML / mypy / psutil | 3.10.6 / 8.4.2 / 6.0.3 / 1.17.1 / present |
 | ruff | present (version not determined) |

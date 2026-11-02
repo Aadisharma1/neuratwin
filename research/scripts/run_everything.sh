@@ -135,12 +135,17 @@ run_stage S2_wheels bash scripts/setup_cluster.sh --stage wheels
 
 # -----------------------------------------------------------------------------
 log "S3/9 — datasets (StudentLife is public; downloads only what is missing)"
-run_stage S3_esconv bash scripts/setup_cluster.sh --stage dataset
 run_stage S3_studentlife "$PYTHON_BIN" scripts/ingest_studentlife.py
 [[ -f data/manifests/dataset_fingerprint.txt ]] \
   || die "the StudentLife fingerprint is missing; the ingestion stage did not complete"
 DATASET_FINGERPRINT="$(tr -d '[:space:]' < data/manifests/dataset_fingerprint.txt)"
 info "dataset fingerprint: ${DATASET_FINGERPRINT}"
+if [[ "$RUN_ENGINE2" == 1 ]]; then
+  log "S3b/9 — ESConv corpus (Engine II's data; downloaded separately)"
+  run_stage S3_esconv bash scripts/setup_cluster.sh --stage dataset
+else
+  info "ESConv skipped (Engine II is not running)"
+fi
 
 # -----------------------------------------------------------------------------
 log "S4/9 — test suite (must be green before any experiment runs)"

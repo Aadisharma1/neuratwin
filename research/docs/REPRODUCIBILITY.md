@@ -103,12 +103,9 @@ Each of these is a hard stop, not a warning.
 
 ## 7. Version pinning
 
-`requirements/core.txt` pins `torch==2.4.1` and `numpy==1.26.4`;
+`requirements/core.txt` pins `torch==2.4.1` and `numpy==2.2.0`;
 `requirements/gpu.txt` adds the CUDA 12.1 index; `requirements/optional_llm.txt`
-pins the Engine II stack. The **development** machine currently has
-torch 2.9.1+cpu and numpy 2.3.5, which does **not** match the pins — the
-code is written to work with both (numpy 2 compatible, torch 2.4+ AMP API),
-but the pinned versions are the ones the cluster should use.
+pins the Engine II stack.
 
 ## 8. Randomness inventory
 

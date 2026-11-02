@@ -13,4 +13,6 @@
 torch==2.4.1
 
 # Pinned to the versions validated against the CUDA 12.1 wheel set.
-numpy==1.26.4
+# NumPy 2.x is required because Hugging Face `datasets` depends on pyarrow,
+# which requires NumPy >= 2.0.
+numpy==2.2.0
