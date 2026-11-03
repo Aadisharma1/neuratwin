@@ -90,6 +90,35 @@ class TestParsing:
         assert parsed[first_day]["physical_activity"]["value"] == pytest.approx(7.0)
         assert parsed[first_day][OUTCOME_CHANNEL]["value"] == pytest.approx(2.0)
 
+    def test_the_real_mirrors_tail_swapped_header_parses(self, tmp_path):
+        """Regression: on the real mirror the outcome block swaps the two
+        header rows — row 1 carries the CHANNEL name (stress_level) and
+        row 2 the STATISTIC (min/max/mean) — while the body columns carry
+        (row-1 statistic, row-2 channel). Found on the dgxa100 server run
+        2026-11-03: every file was rejected with "no column for the
+        outcome channel 'stress_level'". The parser must match the
+        (channel, statistic) pair in either row order.
+        """
+        stats_row, channels_row, separator = _build_header()
+        # Real-mirror tail shape: the outcome block's cells swap rows.
+        real_row0 = list(stats_row)
+        real_row1 = list(channels_row)
+        n = len(real_row0)
+        for i in range(n - 3, n):  # the three outcome columns
+            real_row0[i], real_row1[i] = real_row1[i], real_row0[i]
+        lines = [",".join(real_row0), ",".join(real_row1), ",".join(separator)]
+        for day, values in _fixture_rows(0, 7.0):
+            lines.append(",".join([day] + [f"{v:.4f}" for v in values]))
+        csv_path = tmp_path / "studentlife" / "student 1" / "one_day_aggregate.csv"
+        csv_path.parent.mkdir(parents=True)
+        csv_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+        parsed = parse_daily_aggregate(csv_path)
+        assert len(parsed) == 3
+        first_day = sorted(parsed)[0]
+        assert parsed[first_day]["sleep"]["value"] == pytest.approx(7.0)
+        assert parsed[first_day][OUTCOME_CHANNEL]["value"] == pytest.approx(2.0)
+
 
 class TestSchema:
     def test_the_channels_are_the_ones_the_source_verifies(self):

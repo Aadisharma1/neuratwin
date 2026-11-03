@@ -162,42 +162,65 @@ def build_studentlife_schema() -> DataSchema:
 def _outcome_column_index(header: Sequence[Sequence[str]]) -> int:
     """Locate the outcome's `mean` column by its channel name.
 
-    The mirror's tail header is irregular (the last columns repeat the
-    channel name in both header rows), so the outcome is found by matching
-    the channel name in row 2 and then taking the column whose row-1
-    statistic is `mean`. Matching on the pair is what makes this robust.
+    The mirror's two header rows swap roles partway through: body columns
+    carry (row-1 statistic, row-2 channel) while the outcome block at the
+    tail carries (row-1 channel, row-2 statistic) — verified against the
+    real mirror files on the dgxa100 server. A column is therefore matched
+    as a (channel, statistic) pair in EITHER row order, which handles both
+    regions and the dev fixtures alike.
     """
     candidates = [
         index
         for index in range(min(len(header[0]), len(header[1])))
-        if header[1][index].strip() == OUTCOME_CHANNEL
+        if header[0][index].strip() == OUTCOME_CHANNEL
+        or header[1][index].strip() == OUTCOME_CHANNEL
     ]
     if not candidates:
         raise StudentLifeError(
             f"no column for the outcome channel {OUTCOME_CHANNEL!r}"
         )
-    means = [i for i in candidates if header[0][i].strip() == "mean"]
+    means = [
+        i for i in candidates if _column_is(header, i, OUTCOME_CHANNEL, "mean")
+    ]
     return means[0] if means else candidates[-1]
+
+
+def _column_is(
+    header: Sequence[Sequence[str]], index: int, channel: str, statistic: str
+) -> bool:
+    """True when column `index` carries (channel, statistic) in either
+    header-row order."""
+    first = header[0][index].strip() if index < len(header[0]) else ""
+    second = header[1][index].strip() if index < len(header[1]) else ""
+    return (first == channel and second == statistic) or (
+        first == statistic and second == channel
+    )
 
 
 def _statistic_column_index(
     header: Sequence[Sequence[str]], channel: str, statistic: str
 ) -> int:
-    """Find the column index for a (channel, statistic) pair."""
+    """Find the column index for a (channel, statistic) pair, in either
+    header-row order (see the header-irregularity note above).
+
+    The mirror repeats some (channel, statistic) pairs — the tail block
+    duplicates a body column such as (sms_instance, sum). The FIRST
+    occurrence is the channel's canonical body block; later duplicates
+    are recorded, not silently preferred.
+    """
     matches = [
         index
         for index in range(min(len(header[0]), len(header[1])))
-        if header[1][index].strip() == channel
-        and header[0][index].strip() == statistic
+        if _column_is(header, index, channel, statistic)
     ]
     if not matches:
         raise StudentLifeError(
             f"column for channel {channel!r} statistic {statistic!r} not found"
         )
     if len(matches) > 1:
-        raise StudentLifeError(
-            f"ambiguous column for channel {channel!r} statistic {statistic!r}: "
-            f"{matches}"
+        print(
+            f"  note: {channel!r}/{statistic!r} appears in {len(matches)} "
+            f"columns {matches}; using the first (canonical body block)"
         )
     return matches[0]
 
