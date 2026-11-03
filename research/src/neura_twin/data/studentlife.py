@@ -342,7 +342,12 @@ def download_studentlife(
     for student in wanted:
         encoded = student.replace(" ", "%20")
         url = f"{base_url}/{encoded}/one_day_aggregate.csv"
-        out_path = target / f"{student.replace(' ', '_')}.csv"
+        # The mirror's own layout: one directory per student containing
+        # one_day_aggregate.csv. list_student_files and
+        # load_studentlife_observations (which derives the participant id
+        # from the parent directory name) both expect exactly this.
+        out_path = target / student / "one_day_aggregate.csv"
+        out_path.parent.mkdir(parents=True, exist_ok=True)
         try:
             with urllib.request.urlopen(url, timeout=60) as response:
                 body = response.read()
