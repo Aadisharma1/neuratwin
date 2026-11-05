@@ -1,0 +1,16 @@
+{
+  "best_epoch": 11,
+  "metrics": {
+    "mae": 1.0898853159275184,
+    "r2": -0.0573740366590163,
+    "rmse": 1.276911230040077,
+    "spearman": 0.0032295675211053048
+  },
+  "n_outcome_events": 294,
+  "n_participants": 8,
+  "n_samples": 294,
+  "provenance": "real",
+  "seed": 3,
+  "split_fingerprint": "a2745dfba4579ace0ae19fc687a66c903034b94e55610fd1369ba35cf5939381",
+  "window_reuse_factor": 1.0
+}

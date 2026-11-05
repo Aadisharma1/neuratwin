@@ -1,0 +1,87 @@
+{
+  "dataset_id": "studentlife",
+  "dataset_version": "2014-public-mirror",
+  "features": {
+    "audio": {
+      "documented": true,
+      "name": "audio",
+      "notes": "StudentLife audio_activity_inference (mean)",
+      "source_column": null,
+      "source_file": "src/main/data/aggregated_data (public mirror)",
+      "units": "audio_index",
+      "verified": true
+    },
+    "conversation": {
+      "documented": true,
+      "name": "conversation",
+      "notes": "StudentLife conv_duration_min (sum)",
+      "source_column": null,
+      "source_file": "src/main/data/aggregated_data (public mirror)",
+      "units": "minutes",
+      "verified": true
+    },
+    "dark": {
+      "documented": true,
+      "name": "dark",
+      "notes": "StudentLife dark_duration_min (mean)",
+      "source_column": null,
+      "source_file": "src/main/data/aggregated_data (public mirror)",
+      "units": "hours",
+      "verified": true
+    },
+    "phone_charge": {
+      "documented": true,
+      "name": "phone_charge",
+      "notes": "StudentLife phonecharge_duration_min (sum)",
+      "source_column": null,
+      "source_file": "src/main/data/aggregated_data (public mirror)",
+      "units": "minutes",
+      "verified": true
+    },
+    "physical_activity": {
+      "documented": true,
+      "name": "physical_activity",
+      "notes": "StudentLife activity_inference (mean)",
+      "source_column": null,
+      "source_file": "src/main/data/aggregated_data (public mirror)",
+      "units": "activity_index",
+      "verified": true
+    },
+    "screen_time": {
+      "documented": true,
+      "name": "screen_time",
+      "notes": "StudentLife phonelock_duration_min (sum)",
+      "source_column": null,
+      "source_file": "src/main/data/aggregated_data (public mirror)",
+      "units": "minutes",
+      "verified": true
+    },
+    "sleep": {
+      "documented": true,
+      "name": "sleep",
+      "notes": "StudentLife hours_slept (mean)",
+      "source_column": null,
+      "source_file": "src/main/data/aggregated_data (public mirror)",
+      "units": "hours",
+      "verified": true
+    },
+    "sms": {
+      "documented": true,
+      "name": "sms",
+      "notes": "StudentLife sms_instance (sum)",
+      "source_column": null,
+      "source_file": "src/main/data/aggregated_data (public mirror)",
+      "units": "count",
+      "verified": true
+    }
+  },
+  "fingerprint": "c195c4cb761625d91be63d2bdb13f1f2373c0d5e2900a2ba4af1dea419f49cb8",
+  "kind": "real",
+  "licence": "public research corpus (Wang et al., UbiComp 2014)",
+  "n_observations": 1447,
+  "n_participants": 29,
+  "notes": "StudentLife daily aggregates: phone-sensor channel statistics with a daily stress EMA outcome (1-4). A screening-outcome study, not a clinical one.",
+  "outcome_instrument": "StudentLife stress EMA (daily mean)",
+  "outcome_name": "stress_level",
+  "schema_version": "1.0.0"
+}

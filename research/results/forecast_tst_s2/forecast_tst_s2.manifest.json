@@ -1,0 +1,33 @@
+{
+  "completion_checklist": {
+    "checkpoint_validated": true,
+    "metrics_saved": true,
+    "predictions_saved": true,
+    "training_terminated_by_stopping_rule": true
+  },
+  "manifest_hash": "6a48d0fd8b4fcf8db6e842abc9649eab630a3d04b0a45ad62b9c787314bc1434",
+  "run": {
+    "artifacts": {
+      "checkpoint": "/home/faculty/srmist1/neuratwin/research/checkpoints/forecast_tst_s2/best.pt",
+      "metrics": "/home/faculty/srmist1/neuratwin/research/results/forecast_tst_s2/metrics.json",
+      "predictions": "/home/faculty/srmist1/neuratwin/research/results/forecast_tst_s2/predictions.json"
+    },
+    "dataset_fingerprint": "c195c4cb761625d91be63d2bdb13f1f2373c0d5e2900a2ba4af1dea419f49cb8",
+    "experiment": "forecast_tst",
+    "metrics": {
+      "mae": 1.096147326385083,
+      "r2": -0.06838890119356167,
+      "rmse": 1.2835449111407378,
+      "spearman": -0.08952643894036964
+    },
+    "mode": "primary_real_data",
+    "model": "tst",
+    "n_participants": 8,
+    "n_test_samples": 294,
+    "provenance": "real",
+    "run_id": "forecast_tst_s2",
+    "seed": 2,
+    "split_fingerprint": "a2745dfba4579ace0ae19fc687a66c903034b94e55610fd1369ba35cf5939381",
+    "split_manifest": "/home/faculty/srmist1/neuratwin/research/data/manifests/split_manifest.json"
+  }
+}

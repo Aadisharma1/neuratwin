@@ -1,0 +1,124 @@
+{
+  "experiment": "forecast_tst",
+  "gate": {
+    "dataset_fingerprint": "c195c4cb761625d91be63d2bdb13f1f2373c0d5e2900a2ba4af1dea419f49cb8",
+    "dataset_id": "studentlife",
+    "dataset_kind": "real",
+    "dataset_version": "2014-public-mirror",
+    "feature_provenance_status": {
+      "audio": "verified",
+      "conversation": "verified",
+      "dark": "verified",
+      "phone_charge": "verified",
+      "physical_activity": "verified",
+      "screen_time": "verified",
+      "sleep": "verified",
+      "sms": "verified"
+    },
+    "issues": [],
+    "mode": "primary_real_data",
+    "n_errors": 0,
+    "n_warnings": 0,
+    "passed": true,
+    "required_actions": [],
+    "schema_version": "1.0.0",
+    "split_manifest_status": "valid",
+    "target_validity_status": "valid_future_outcome"
+  },
+  "mode": "primary_real_data",
+  "model": "tst",
+  "n_test_windows": 294,
+  "n_train_windows": 400,
+  "n_val_windows": 90,
+  "provenance": "real",
+  "runs": [
+    {
+      "best_epoch": 7,
+      "metrics": {
+        "mae": 1.088242647193727,
+        "r2": -0.052006975117065535,
+        "rmse": 1.2736664086367169,
+        "spearman": -0.03398405331783583
+      },
+      "metrics_file": "/home/faculty/srmist1/neuratwin/research/results/forecast_tst_s0/metrics.json",
+      "n_participants": 8,
+      "predictions": "/home/faculty/srmist1/neuratwin/research/results/forecast_tst_s0/predictions.json",
+      "run_id": "forecast_tst_s0",
+      "seed": 0,
+      "status": "early stopping: no mae improvement for 6 epochs",
+      "stopped_early": true
+    },
+    {
+      "best_epoch": 8,
+      "metrics": {
+        "mae": 1.095216257231576,
+        "r2": -0.06806780801656931,
+        "rmse": 1.2833520186072065,
+        "spearman": 0.09397713410248097
+      },
+      "metrics_file": "/home/faculty/srmist1/neuratwin/research/results/forecast_tst_s1/metrics.json",
+      "n_participants": 8,
+      "predictions": "/home/faculty/srmist1/neuratwin/research/results/forecast_tst_s1/predictions.json",
+      "run_id": "forecast_tst_s1",
+      "seed": 1,
+      "status": "early stopping: no mae improvement for 6 epochs",
+      "stopped_early": true
+    },
+    {
+      "best_epoch": 9,
+      "metrics": {
+        "mae": 1.096147326385083,
+        "r2": -0.06838890119356167,
+        "rmse": 1.2835449111407378,
+        "spearman": -0.08952643894036964
+      },
+      "metrics_file": "/home/faculty/srmist1/neuratwin/research/results/forecast_tst_s2/metrics.json",
+      "n_participants": 8,
+      "predictions": "/home/faculty/srmist1/neuratwin/research/results/forecast_tst_s2/predictions.json",
+      "run_id": "forecast_tst_s2",
+      "seed": 2,
+      "status": "early stopping: no mae improvement for 6 epochs",
+      "stopped_early": true
+    },
+    {
+      "best_epoch": 11,
+      "metrics": {
+        "mae": 1.0898853159275184,
+        "r2": -0.0573740366590163,
+        "rmse": 1.276911230040077,
+        "spearman": 0.0032295675211053048
+      },
+      "metrics_file": "/home/faculty/srmist1/neuratwin/research/results/forecast_tst_s3/metrics.json",
+      "n_participants": 8,
+      "predictions": "/home/faculty/srmist1/neuratwin/research/results/forecast_tst_s3/predictions.json",
+      "run_id": "forecast_tst_s3",
+      "seed": 3,
+      "status": "early stopping: no mae improvement for 6 epochs",
+      "stopped_early": true
+    },
+    {
+      "best_epoch": 7,
+      "metrics": {
+        "mae": 1.089649679709454,
+        "r2": -0.05597349623656722,
+        "rmse": 1.2760652860707806,
+        "spearman": -0.08108897115466822
+      },
+      "metrics_file": "/home/faculty/srmist1/neuratwin/research/results/forecast_tst_s4/metrics.json",
+      "n_participants": 8,
+      "predictions": "/home/faculty/srmist1/neuratwin/research/results/forecast_tst_s4/predictions.json",
+      "run_id": "forecast_tst_s4",
+      "seed": 4,
+      "status": "early stopping: no mae improvement for 6 epochs",
+      "stopped_early": true
+    }
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "split_fingerprint": "a2745dfba4579ace0ae19fc687a66c903034b94e55610fd1369ba35cf5939381"
+}

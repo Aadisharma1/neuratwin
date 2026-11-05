@@ -1,0 +1,121 @@
+{
+  "cpu_checks": [
+    {
+      "detail": "version 0.1.0",
+      "name": "package_imports",
+      "ok": true
+    },
+    {
+      "detail": "604417 parameters",
+      "name": "model_tst_construction",
+      "ok": true
+    },
+    {
+      "detail": "39041 parameters",
+      "name": "model_gru_construction",
+      "ok": true
+    },
+    {
+      "detail": "52033 parameters",
+      "name": "model_lstm_construction",
+      "ok": true
+    },
+    {
+      "detail": "30 parameters",
+      "name": "model_dlinear_construction",
+      "ok": true
+    },
+    {
+      "detail": "schema 1.0.0",
+      "name": "configuration_valid",
+      "ok": true
+    },
+    {
+      "detail": "results",
+      "name": "results_dir_writable",
+      "ok": true
+    },
+    {
+      "detail": "logs",
+      "name": "logs_dir_writable",
+      "ok": true
+    },
+    {
+      "detail": "data/raw exists",
+      "name": "raw_data_present",
+      "ok": true
+    },
+    {
+      "detail": "present: accelerate, datasets, safetensors, transformers | missing: ['bitsandbytes', 'peft']",
+      "name": "engine_ii_dependencies",
+      "ok": true
+    }
+  ],
+  "environment": {
+    "cuda_version": "12.1",
+    "cudnn_version": 90100,
+    "deterministic_limits": [
+      "cuDNN kernel selection is deterministic only with deterministic=True and a fixed algorithm set; reductions in fused kernels may reorder.",
+      "DataLoader worker scheduling affects the order of samples assembled per batch unless num_workers=0 or a fixed generator is supplied.",
+      "Non-deterministic CUDA scatter-add operations used by some embeddings are not supported under use_deterministic_algorithms.",
+      "cuDNN deterministic mode is currently OFF in this process."
+    ],
+    "gpu_count": 1,
+    "gpu_memory_bytes": [
+      42404806656
+    ],
+    "gpu_names": [
+      "NVIDIA A100-SXM4-40GB"
+    ],
+    "machine": "x86_64",
+    "packages": {
+      "accelerate": "1.15.0",
+      "datasets": "4.8.5",
+      "numpy": "2.2.0",
+      "pandas": "3.0.5",
+      "peft": "0.21.2",
+      "scipy": "1.17.1",
+      "torch": "2.4.1",
+      "transformers": "5.16.1"
+    },
+    "platform": "Linux-6.8.0-137-generic-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "python_version": "3.11.15",
+    "torch_version": "2.4.1+cu121"
+  },
+  "gpu_checks": [
+    {
+      "detail": "2.4.1+cu121",
+      "name": "torch_import",
+      "ok": true
+    },
+    {
+      "detail": "cuda build: 12.1",
+      "name": "cuda_available",
+      "ok": true
+    },
+    {
+      "detail": "1 visible device(s)",
+      "name": "device_count",
+      "ok": true
+    },
+    {
+      "detail": "NVIDIA A100-SXM4-40GB, 42.4 GB, 108 SMs",
+      "name": "device_0",
+      "ok": true
+    },
+    {
+      "detail": "sum=256.0",
+      "name": "tensor_op_cuda0",
+      "ok": true
+    },
+    {
+      "detail": "{\"device_type\": \"cuda\", \"device_ids\": [0], \"n_devices\": 1, \"visible_device_count\": 1, \"source\": \"scheduler(CUDA_VISIBLE_DEVICES=4)\"}",
+      "name": "device_plan",
+      "ok": true
+    }
+  ],
+  "gpu_checks_requested": true,
+  "n_failures": 0,
+  "ok": true
+}

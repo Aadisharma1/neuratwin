@@ -1,0 +1,41 @@
+{
+  "assignment": {
+    "P0000": "train",
+    "P0001": "train",
+    "P0002": "train",
+    "P0003": "train",
+    "P0004": "validation",
+    "P0005": "train",
+    "P0006": "test",
+    "P0007": "test",
+    "P0008": "test",
+    "P0009": "train",
+    "P0010": "train",
+    "P0011": "validation",
+    "P0012": "test",
+    "P0013": "train",
+    "P0014": "test",
+    "P0015": "train",
+    "P0016": "validation",
+    "P0017": "train",
+    "P0018": "train",
+    "P0019": "train",
+    "P0020": "train",
+    "P0021": "validation",
+    "P0022": "test",
+    "P0023": "train"
+  },
+  "counts": {
+    "test": 6,
+    "train": 14,
+    "validation": 4
+  },
+  "fingerprint": "bad9cb353f279f541bac27a0d87e9a85629e209ee201f64e196699742a921c89",
+  "fractions": {
+    "test": 0.2,
+    "train": 0.7,
+    "validation": 0.1
+  },
+  "kind": "participant",
+  "salt": "smoke/v1"
+}
