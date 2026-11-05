@@ -337,11 +337,15 @@ def _predict_from_checkpoint(
             "validation-selected model"
         )
     model.eval()
+    # Inference happens on the checkpoint's device: the model was moved
+    # to `device` on load, so the batches must move with it (a CPU numpy
+    # window matrix silently breaks a CUDA model with a device mismatch).
+    infer_device = next(model.parameters()).device
     predictions: list[float] = []
     with torch.no_grad():
         for start in range(0, len(x_test), 256):
             batch = torch.as_tensor(
                 x_test[start : start + 256], dtype=torch.float32
-            )
+            ).to(infer_device)
             predictions.extend(model(batch).tolist())
     return predictions

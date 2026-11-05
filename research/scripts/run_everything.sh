@@ -57,6 +57,9 @@ done
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$PROJECT_ROOT"
 mkdir -p logs results/stages data/manifests
+# Full determinism on CUDA >= 10.2: torch.use_deterministic_algorithms
+# cannot cover cuBLAS GEMMs without this workspace config.
+export CUBLAS_WORKSPACE_CONFIG="${CUBLAS_WORKSPACE_CONFIG:-:4096:8}"
 export PYTHONPATH="${PROJECT_ROOT}/src${PYTHONPATH:+:${PYTHONPATH}}"
 
 RUN_STAMP="$(date +%Y%m%d_%H%M%S)"
