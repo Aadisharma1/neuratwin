@@ -53,6 +53,14 @@ class TwinModelConfig:
     # Flat feature index of the y_{t-1} anchor: after the channel block
     # (C*W) and the mask block (C*W).
     anchor_feature_index: int = 28
+    # v4: flat indices of the linear-anchor path's inputs
+    # [y_t, user_mean_y, sleep_deficit_t, y_{t-2}, y_{t-3}]. When set,
+    # the head is  anchor_linear(aux) + gamma * trunk  with the linear
+    # weights FROZEN at a closed-form ridge warm start and gamma
+    # zero-initialised (persistence initialisation): at gamma = 0 the
+    # model is exactly the warm-started linear forecaster, and the
+    # transformer can only add what validation says helps.
+    anchor_aux_indices: tuple[int, ...] = ()
 
 
 class RevIN:
@@ -98,8 +106,11 @@ class TwinTST:
                 inner.anchor_index = cfg.anchor_feature_index
                 inner.residual = cfg.persistence_residual
                 # Sequence: W per-day steps (channels+masks) + 1 summary
-                # step (lags + rolling statistics).
-                inner.step_features = 2 * cfg.n_channels + 3 + 2 * cfg.n_channels
+                # step (lags + rolling statistics + any appended
+                # personalisation columns). The summary width follows the
+                # actual flat length so appended columns flow through.
+                inner.summary_features = cfg.feature_dim - 2 * cfg.n_channels * cfg.window_size
+                inner.step_features = 2 * cfg.n_channels + inner.summary_features
                 inner.revin = RevIN() if cfg.revin else None
                 inner.input_proj = nn.Linear(
                     inner.step_features, cfg.d_model
@@ -119,6 +130,26 @@ class TwinTST:
                     layer, num_layers=cfg.n_layers
                 )
                 inner.head = nn.Linear(cfg.d_model, 1)
+                # v4 linear-anchor path: FROZEN warm-start weights plus a
+                # zero-initialised learnable gate on the transformer's
+                # delta. At gamma = 0 the model is exactly the warm start.
+                inner.aux_indices = tuple(cfg.anchor_aux_indices)
+                if inner.aux_indices:
+                    inner.anchor_linear = nn.Linear(len(inner.aux_indices), 1)
+                    inner.gamma = nn.Parameter(torch.zeros(1))
+                else:
+                    inner.anchor_linear = None
+                    inner.gamma = None
+
+            def init_anchor(inner, weights, bias):  # noqa: N805
+                """Load the closed-form ridge warm start (frozen after)."""
+                with torch.no_grad():
+                    inner.anchor_linear.weight.copy_(
+                        torch.as_tensor(weights, dtype=torch.float32).view(1, -1)
+                    )
+                    inner.anchor_linear.bias.fill_(float(bias))
+                inner.anchor_linear.weight.requires_grad_(False)
+                inner.anchor_linear.bias.requires_grad_(False)
 
             def _assemble(inner, x):  # noqa: N805
                 batch = x.shape[0]
@@ -143,14 +174,14 @@ class TwinTST:
                 return steps
 
             def forward(inner, x):  # noqa: N805
-                torch = _torch()
-                anchor = None
-                if inner.residual:
-                    anchor = x[:, inner.anchor_index].unsqueeze(-1)
                 steps = inner._assemble(x)
                 h = inner.encoder(inner.input_proj(steps) + inner.pos)
                 delta = inner.head(h[:, -1, :])
-                out = delta if anchor is None else anchor + delta
+                if inner.anchor_linear is not None:
+                    aux = x[:, list(inner.aux_indices)]
+                    out = inner.anchor_linear(aux) + inner.gamma * delta
+                else:
+                    out = delta
                 return out.squeeze(-1)
 
             def parameter_count(inner):  # noqa: N805

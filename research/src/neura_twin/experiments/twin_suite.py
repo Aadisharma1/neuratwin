@@ -196,7 +196,7 @@ def _ridge_predict(w, x):
 
 
 def _train_torch(
-    build: Callable[[], Any],
+    build,
     x_train,
     y_train,
     x_val,
@@ -209,18 +209,26 @@ def _train_torch(
     seed: int = 0,
     device: str = "auto",
 ):
-    """Compact deterministic trainer: MSE, Adam, val-MAE early stop."""
+    """Deterministic trainer: SmoothL1(beta=0.1) loss, AdamW with weight
+    decay 1e-2, cosine-annealed LR, and checkpoint selection on
+    validation MAE (epoch 0 — the untouched warm start — is included in
+    the selection, so the transformer can only add what validation
+    approves). ``build`` may be a factory or a pre-built module (the v4
+    twin arrives warm-started)."""
     import random  # noqa: PLC0415
-
-    import numpy as np  # noqa: PLC0415
 
     torch = _torch_modules()
     torch.manual_seed(seed)
     random.seed(seed)
     if device == "auto":
         device = "cuda" if torch.cuda.is_available() else "cpu"
-    model = build().to(device)
-    opt = torch.optim.Adam(model.parameters(), lr=lr)
+    model = build if hasattr(build, "parameters") else build()
+    model = model.to(device)
+    opt = torch.optim.AdamW(
+        (p for p in model.parameters() if p.requires_grad), lr=lr, weight_decay=1e-2
+    )
+    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=epochs)
+    loss_fn = torch.nn.SmoothL1Loss(beta=0.1)
     xt = torch.as_tensor(x_train, dtype=torch.float32, device=device)
     yt = torch.as_tensor(y_train, dtype=torch.float32, device=device)
     xv = torch.as_tensor(x_val, dtype=torch.float32, device=device)
@@ -236,9 +244,10 @@ def _train_torch(
         for start in range(0, n, batch_size):
             idx = perm[start : start + batch_size]
             opt.zero_grad()
-            loss = ((model(xt[idx]) - yt[idx]) ** 2).mean()
+            loss = loss_fn(model(xt[idx]), yt[idx])
             loss.backward()
             opt.step()
+        scheduler.step()
         model.eval()
         with torch.no_grad():
             val_mae = (model(xv) - yv).abs().mean().item()
@@ -317,8 +326,11 @@ def channel_block_indices(channel_name: str, channels: Sequence[str]) -> list[in
     index = list(channels).index(channel_name)
     window = LOOKBACK_DAYS
     base_channel = len(channels) * window
-    base_mask = 2 * base_channel
-    base_roll_mean = base_mask + 3
+    # Documented layout: [C*W channels][C*W masks][3 lags][C roll means]
+    # [C roll stds] — the mask block starts at C*W, the rolling blocks at
+    # 2*C*W + 3.
+    base_mask = base_channel
+    base_roll_mean = 2 * base_channel + 3
     base_roll_std = base_roll_mean + len(channels)
     return [
         *(index * window + day for day in range(window)),
@@ -399,7 +411,22 @@ def run_twin_suite(
     }
 
     names = feature_names(channels)
-    anchor_index = 2 * LOOKBACK_DAYS * len(channels)
+    n_channels = len(channels)
+    anchor_index = 2 * LOOKBACK_DAYS * n_channels
+    base_len = len(names)
+    # v4 appended columns: the user's calibration mean of the index and
+    # the cutoff-day sleep deficit (user calibration sleep mean minus
+    # that day's sleep, positive = sleeping less than usual).
+    user_mean_col = base_len
+    sleep_def_col = base_len + 1
+    feature_dim = base_len + 2
+    aux_indices = (
+        anchor_index,  # y_t
+        user_mean_col,  # ȳ_user,train
+        sleep_def_col,  # Δ sleep_t
+        anchor_index + 1,  # y_{t-2}
+        anchor_index + 2,  # y_{t-3}
+    )
     results: dict[str, Any] = {
         "provenance": {
             "split": "per_participant_chronological_calibration",
@@ -439,6 +466,30 @@ def run_twin_suite(
         train_true = [w.y_regression for w in partitions["train"]]
         ordered = sorted(train_true)
         threshold = ordered[int(round(2 * len(ordered) / 3)) - 1]
+
+        # v4 personalisation columns. Per participant: ȳ_user = the mean
+        # TRUE index over their TRAIN windows; sleep mean = the mean
+        # cutoff-day sleep over their TRAIN windows. Both come from the
+        # calibration segment only, so no future information enters.
+        global_train_mean = sum(train_true) / len(train_true)
+        user_stats: dict[str, tuple[float, float]] = {}
+        for participant in {w.participant_id for w in partitions["train"]}:
+            rows = [
+                w for w in partitions["train"] if w.participant_id == participant
+            ]
+            user_mean = sum(w.y_regression for w in rows) / len(rows)
+            sleep_mean = sum(w.features[6] for w in rows) / len(rows)
+            user_stats[participant] = (user_mean, sleep_mean)
+        global_sleep_mean = (
+            sum(w.features[6] for w in partitions["train"]) / len(partitions["train"])
+        )
+        for window in windows:
+            user_mean, sleep_mean = user_stats.get(
+                window.participant_id,
+                (global_train_mean, global_sleep_mean),
+            )
+            window.features.append(user_mean)
+            window.features.append(sleep_mean - window.features[6])
 
         model_runs: dict[str, list[dict[str, Any]]] = {}
 
@@ -488,10 +539,11 @@ def run_twin_suite(
             neural = {
                 "twin_tst": lambda: build_twin_model(
                     TwinModelConfig(
-                        feature_dim=len(names),
+                        feature_dim=feature_dim,
                         window_size=LOOKBACK_DAYS,
-                        n_channels=len(channels),
+                        n_channels=n_channels,
                         anchor_feature_index=anchor_index,
+                        anchor_aux_indices=aux_indices,
                     )
                 ),
                 "gru": lambda: _recurrent_build("gru", seq_features)(),
@@ -500,8 +552,22 @@ def run_twin_suite(
             }
             for model_name, build in neural.items():
                 if model_name == "twin_tst":
+                    # v4: closed-form ridge warm start on the anchor aux
+                    # columns [y_t, ȳ_user, Δsleep, y_{t-2}, y_{t-3}],
+                    # FROZEN into the linear head; gamma starts at 0.
+                    model = build()
+                    aux_train = [
+                        [row[i] for i in aux_indices] for row in xs["train"]
+                    ]
+                    w_aux = _ridge_fit(aux_train, y["train"], lam=1.0)
+                    import numpy as np  # noqa: PLC0415
+
+                    residuals = np.asarray(y["train"]) - (
+                        np.asarray(aux_train) @ w_aux
+                    )
+                    model.init_anchor(w_aux, float(residuals.mean()))
                     model, info = _train_torch(
-                        build, xs["train"], y["train"], xs["validation"], y["validation"],
+                        model, xs["train"], y["train"], xs["validation"], y["validation"],
                         epochs=epochs, seed=seed, device=device,
                     )
                 else:
