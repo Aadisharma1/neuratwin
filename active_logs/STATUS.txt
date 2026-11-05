@@ -1,0 +1,123 @@
+== snapshot 2026-11-05T22:48:59+05:30 ==
+--- tmux ---
+engine2: 1 windows (created Thu Nov  5 22:40:07 2026)
+logmon: 1 windows (created Thu Nov  5 22:46:58 2026)
+neuratwin: 1 windows (created Thu Nov  5 22:40:07 2026)
+--- gpu ---
+0, 10211 MiB, 18 %
+1, 4 MiB, 0 %
+2, 24061 MiB, 99 %
+3, 24061 MiB, 100 %
+4, 10265 MiB, 10 %
+5, 24061 MiB, 100 %
+6, 24061 MiB, 100 %
+7, 24061 MiB, 100 %
+=== logs/twin_v4_run.log (tail) ===
+er] scheduler allocation detected: CUDA_VISIBLE_DEVICES=1
+[launcher] run id      : twin_abl_social_activity_20261105T224119_3801516
+[launcher] gpus        : 1 (CUDA_VISIBLE_DEVICES=1)
+[launcher] offline     : 1
+[launcher] results dir : /home/faculty/srmist1/neuratwin/research/results/twin_abl_social_activity_20261105T224119_3801516
+[launcher] log file    : /home/faculty/srmist1/neuratwin/research/logs/twin_abl_social_activity_20261105T224119_3801516.log
+/home/faculty/srmist1/.pyenv/versions/3.11.15/lib/python3.11/site-packages/torch/nn/modules/transformer.py:307: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(f"enable_nested_tensor is True, but self.use_nested_tensor is False because {why_not_sparsity_fast_path}")
+/home/faculty/srmist1/.pyenv/versions/3.11.15/lib/python3.11/site-packages/torch/nn/modules/transformer.py:307: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(f"enable_nested_tensor is True, but self.use_nested_tensor is False because {why_not_sparsity_fast_path}")
+H=1d windows={'train': 870, 'validation': 187, 'test': 187}
+  mean         mae=0.6392 r2=-0.1163 auroc=0.5000
+  persistence  mae=0.3202 r2=+0.6840 auroc=0.8722
+  ridge        mae=0.3555 r2=+0.6919 auroc=0.8742
+  twin_tst     mae=0.3526 r2=+0.6874 auroc=0.8747
+written: results/twin_suite/twin_results_abl_social_activity.json
+[launcher] completed successfully. Verify with:
+  python scripts/verify_results.py /home/faculty/srmist1/neuratwin/research/results/twin_abl_social_activity_20261105T224119_3801516
+[run ] twin_abl_target_lags
+[launcher] scheduler allocation detected: CUDA_VISIBLE_DEVICES=1
+[launcher] run id      : twin_abl_target_lags_20261105T224141_3802330
+[launcher] gpus        : 1 (CUDA_VISIBLE_DEVICES=1)
+[launcher] offline     : 1
+[launcher] results dir : /home/faculty/srmist1/neuratwin/research/results/twin_abl_target_lags_20261105T224141_3802330
+[launcher] log file    : /home/faculty/srmist1/neuratwin/research/logs/twin_abl_target_lags_20261105T224141_3802330.log
+/home/faculty/srmist1/.pyenv/versions/3.11.15/lib/python3.11/site-packages/torch/nn/modules/transformer.py:307: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(f"enable_nested_tensor is True, but self.use_nested_tensor is False because {why_not_sparsity_fast_path}")
+/home/faculty/srmist1/.pyenv/versions/3.11.15/lib/python3.11/site-packages/torch/nn/modules/transformer.py:307: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(f"enable_nested_tensor is True, but self.use_nested_tensor is False because {why_not_sparsity_fast_path}")
+H=1d windows={'train': 870, 'validation': 187, 'test': 187}
+  mean         mae=0.6392 r2=-0.1163 auroc=0.5000
+  persistence  mae=0.3202 r2=+0.6840 auroc=0.8722
+  ridge        mae=0.5589 r2=+0.2455 auroc=0.7187
+  twin_tst     mae=0.5812 r2=+0.1252 auroc=0.6779
+written: results/twin_suite/twin_results_abl_target_lags.json
+[launcher] completed successfully. Verify with:
+  python scripts/verify_results.py /home/faculty/srmist1/neuratwin/research/results/twin_abl_target_lags_20261105T224141_3802330
+== twin suite complete ==
+total 208
+drwxr-xr-x  2 srmist1 faculty  4096 Nov  5 22:42 .
+drwxr-xr-x 28 srmist1 faculty  4096 Nov  5 22:42 ..
+-rw-r--r--  1 srmist1 faculty  9580 Nov  5 22:33 RESULTS_SUMMARY.md
+-rw-------  1 srmist1 faculty 59505 Nov  5 22:40 twin_results.json
+-rw-------  1 srmist1 faculty 30266 Nov  5 22:41 twin_results_abl_screen_phone_usage.json
+-rw-------  1 srmist1 faculty 29791 Nov  5 22:40 twin_results_abl_sleep.json
+-rw-------  1 srmist1 faculty 30205 Nov  5 22:41 twin_results_abl_social_activity.json
+-rw-------  1 srmist1 faculty 30167 Nov  5 22:42 twin_results_abl_target_lags.json
+===TWIN_EXITED=0===
+=== logs/engine2_run.log (tail) ===
+ults dir : /home/faculty/srmist1/neuratwin/research/results/engine2_qlora_20261105T224813_3820421
+[launcher] log file    : /home/faculty/srmist1/neuratwin/research/logs/engine2_qlora_20261105T224813_3820421.log
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/faculty/srmist1/neuratwin/research/src/neura_twin/cli.py", line 473, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/faculty/srmist1/neuratwin/research/src/neura_twin/cli.py", line 469, in main
+    return int(args.func(args))
+               ^^^^^^^^^^^^^^^
+  File "/home/faculty/srmist1/neuratwin/research/src/neura_twin/cli.py", line 264, in _cmd_train_engine_ii
+    conversations = load_conversations(args.esconv)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/faculty/srmist1/neuratwin/research/src/neura_twin/generation/dataset.py", line 112, in load_conversations
+    text = file_path.read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/faculty/srmist1/.pyenv/versions/3.11.15/lib/python3.11/pathlib.py", line 1058, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/faculty/srmist1/.pyenv/versions/3.11.15/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IsADirectoryError: [Errno 21] Is a directory: 'data/esconv'
+The command failed with exit status 1.
+
+Diagnostic tail : /home/faculty/srmist1/neuratwin/research/logs/engine2_qlora_20261105T224813_3820421.log
+Run context     : /home/faculty/srmist1/neuratwin/research/results/engine2_qlora_20261105T224813_3820421/run_context.env
+
+Next command: inspect the log tail, then re-run with --resume if the run
+had already started training.
+=== generation eval ===
+[launcher] run id      : engine2_eval_20261105T224815_3820525
+[launcher] gpus        : 1 (CUDA_VISIBLE_DEVICES=0)
+[launcher] offline     : 1
+[launcher] results dir : /home/faculty/srmist1/neuratwin/research/results/engine2_eval_20261105T224815_3820525
+[launcher] log file    : /home/faculty/srmist1/neuratwin/research/logs/engine2_eval_20261105T224815_3820525.log
+[transformers] Disabling PyTorch because PyTorch >= 2.5 is required but found 2.4.1
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+Traceback (most recent call last):
+  File "/home/faculty/srmist1/neuratwin/research/scripts/run_generation_eval.py", line 328, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/faculty/srmist1/neuratwin/research/scripts/run_generation_eval.py", line 225, in main
+    missing = require_llm_dependencies()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/faculty/srmist1/neuratwin/research/src/neura_twin/generation/model.py", line 142, in require_llm_dependencies
+    raise BackendUnavailable(
+neura_twin.generation.model.BackendUnavailable: Engine II requires optional dependencies that are not installed: ['peft']. Install them with `pip install -r requirements/optional_llm.txt` (or the `llm` extra) on a host with the CUDA wheels, then place the base model under the configured local path. Engine I and the rest of the project remain fully functional without them.
+The command failed with exit status 1.
+
+Diagnostic tail : /home/faculty/srmist1/neuratwin/research/logs/engine2_eval_20261105T224815_3820525.log
+Run context     : /home/faculty/srmist1/neuratwin/research/results/engine2_eval_20261105T224815_3820525/run_context.env
+
+Next command: inspect the log tail, then re-run with --resume if the run
+had already started training.
+=== 3-arm comparison ===
+scripts/run_engine2_arms.sh: line 35: set: pipefail: invalid option name
+===ENGINE2_EXITED=2===
