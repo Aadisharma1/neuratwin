@@ -157,9 +157,26 @@ def _standardise_fit(x: list[list[float]]) -> tuple[list[float], list[float]]:
 
 
 def _apply_standardise(
-    x: list[list[float]], mean: list[float], std: list[float]
+    x: list[list[float]],
+    mean: list[float],
+    std: list[float],
+    skip_indices: set[int] | None = None,
 ) -> list[list[float]]:
-    return [[(v - mean[j]) / std[j] for j, v in enumerate(row)] for row in x]
+    """Standardise features; indices in ``skip_indices`` pass through RAW.
+
+    The persistence-residual head adds the y_{t-1} anchor in INDEX units,
+    so the anchor column must never be standardised — a standardised
+    anchor would change units under the skip connection and the model
+    could not even represent persistence.
+    """
+    skip = skip_indices or set()
+    return [
+        [
+            (v - mean[j]) / std[j] if j not in skip else v
+            for j, v in enumerate(row)
+        ]
+        for row in x
+    ]
 
 
 def _ridge_fit(x, y, lam: float = 1.0):
@@ -440,7 +457,10 @@ def run_twin_suite(
             mean_fit, std_fit = _standardise_fit(x_train_raw)
             xs = {
                 part: _apply_standardise(
-                    [w.features for w in parts], mean_fit, std_fit
+                    [w.features for w in parts],
+                    mean_fit,
+                    std_fit,
+                    skip_indices={anchor_index},
                 )
                 if parts else []
                 for part, parts in partitions.items()
