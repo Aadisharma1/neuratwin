@@ -1,0 +1,27 @@
+{
+  "dataset": "studentlife",
+  "features": [
+    "sleep",
+    "physical_activity",
+    "screen_time",
+    "conversation",
+    "audio",
+    "phone_charge",
+    "sms",
+    "dark"
+  ],
+  "fingerprint": "6026264a18c7be15cdf841cd81d33f3a433e8dccae92157c787fc0881c4b622f",
+  "kind": "real",
+  "n_observations": 432,
+  "n_outcome_days": 432,
+  "n_participants": 12,
+  "observations_file": "results\\_sl_out\\observations.jsonl",
+  "outcome": "stress_level",
+  "provenance_manifest": "results\\_sl_out\\provenance.json",
+  "split_counts": {
+    "test": 2,
+    "train": 8,
+    "validation": 2
+  },
+  "split_manifest": "results/_sl_out/split_manifest.json"
+}

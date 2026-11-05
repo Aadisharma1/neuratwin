@@ -1,0 +1,18 @@
+# ---------------------------------------------------------------------------
+# GPU-only requirements (NVIDIA A100, CUDA 12.1, driver >= 525).
+#
+# Install on a staging host with internet access, then transfer the wheels
+# and install with:
+#   pip install --no-index --find-links=wheels -r requirements/gpu.txt
+#
+# See docs/GPU_RUNBOOK.md for the full offline procedure.
+# ---------------------------------------------------------------------------
+
+--extra-index-url https://download.pytorch.org/whl/cu121
+
+torch==2.4.1
+
+# Pinned to the versions validated against the CUDA 12.1 wheel set.
+# NumPy 2.x is required because Hugging Face `datasets` depends on pyarrow,
+# which requires NumPy >= 2.0.
+numpy==2.2.0

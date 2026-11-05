@@ -1,0 +1,68 @@
+# ===========================================================================
+# Engine II / coupling configuration.
+# ===========================================================================
+
+generation:
+  # The four conditioning variants. Their order is the ablation ladder:
+  # each adds one source of context to the previous.
+  conditioning_variants:
+    - text_only
+    - state_only
+    - risk_only
+    - state_and_risk
+  # Replicating one reference reply under several conditionings is OPT-IN and
+  # is reported by the collision audit. It must remain 1 for a
+  # condition-sensitivity claim.
+  replicate_per_conditioning: 1
+  # The frozen prompt template lives in code
+  # (neura_twin.coupling.conditioning.build_prompt) and is shared between
+  # training and inference. It is not configured here.
+  max_new_tokens: 150
+  temperature: 0.6
+  top_p: 0.9
+  repetition_penalty: 1.1
+  seeds: [0, 1, 2]
+  # Local model paths. Remote identifiers are rejected by the backend.
+  base_model_path: models/llama3-8b-base
+  adapter_path: artifacts/adapters/aura
+  # Quantisation is an experimental factor, not an implementation detail:
+  # changing it creates a new experiment identity.
+  load_in_4bit: true
+  bnb_4bit_quant_type: nf4
+  bnb_4bit_use_double_quant: true
+  compute_dtype: float16
+  lora:
+    r: 16
+    lora_alpha: 32
+    lora_dropout: 0.05
+    target_modules: [q_proj, k_proj, v_proj, o_proj]
+  training:
+    micro_batch_size: 2
+    gradient_accumulation: 8
+    sequence_length: 1024
+    epochs: 3
+    learning_rate: 0.0002
+    gradient_checkpointing: true
+
+coupling:
+  # The arms compared to establish whether the forecast adds value.
+  arms: [scripted, text_only, state_only, risk_only, full]
+  # The primary outcome is a blinded human rating. Automatic metrics are
+  # secondary. The primary_outcome_human_ratings flag stays false until a
+  # rating file exists.
+  primary_outcome_human_ratings: false
+  n_raters: 12
+  rating_scale: 5
+  # Condition paths for the coupling comparison.
+  arms_conditioning:
+    scripted: none
+    text_only: text_only
+    state_only: state_only
+    risk_only: risk_only
+    full: state_and_risk
+
+safety:
+  # The safety decision is deterministic and runs before generation.
+  deterministic_precheck: true
+  # The clinical-claim rubric version is recorded with every result.
+  claim_rubric_version: "1.0.0"

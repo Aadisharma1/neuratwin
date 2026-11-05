@@ -1,0 +1,45 @@
+{
+  "kind": "synthetic_diagnostic",
+  "warning": "The fixture's target is a closed-form function of the input window. These numbers show that the pipeline is internally consistent; they are NOT evidence of prospective predictive performance.",
+  "configuration": {
+    "participants": 40,
+    "days": 120,
+    "missing_rate": 0.05,
+    "model": "ridge_baseline",
+    "seed": 20261022,
+    "split_fingerprint": "a3906fba0fa720d5f3e3af3ee4e52a84d0f853aa8a8a95ab03e4b6c1a6f89bcd"
+  },
+  "arms": {
+    "corrected": {
+      "metrics": {
+        "mae": 0.012564008278383205,
+        "rmse": 0.01671110544112912,
+        "r2": 0.9761066481869166,
+        "spearman": 0.9913923649787916
+      },
+      "n_test_windows": 600,
+      "min_cell": 0.0,
+      "max_cell": 1.0,
+      "cells_outside_unit_interval": 0
+    },
+    "defective_reference": {
+      "metrics": {
+        "mae": 0.1180840481959922,
+        "rmse": 0.14297148211856922,
+        "r2": -0.7489023348790089,
+        "spearman": 0.23768193800538334
+      },
+      "n_test_windows": 600,
+      "min_cell": 0.0,
+      "max_cell": 5.97,
+      "cells_outside_unit_interval": 3560
+    }
+  },
+  "effect": {
+    "rmse_corrected": 0.01671110544112912,
+    "rmse_defective_reference": 0.14297148211856922,
+    "rmse_ratio_defective_over_corrected": 8.555477231726991,
+    "cells_outside_unit_interval_corrected": 0,
+    "cells_outside_unit_interval_defective_reference": 3560
+  }
+}

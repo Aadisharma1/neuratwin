@@ -1,0 +1,29 @@
+{
+  "assignment": {
+    "student_1": "train",
+    "student_10": "train",
+    "student_11": "test",
+    "student_12": "train",
+    "student_2": "validation",
+    "student_3": "train",
+    "student_4": "validation",
+    "student_5": "train",
+    "student_6": "train",
+    "student_7": "test",
+    "student_8": "train",
+    "student_9": "train"
+  },
+  "counts": {
+    "test": 2,
+    "train": 8,
+    "validation": 2
+  },
+  "fingerprint": "1d1e1270a852d85d72b7d9e3843a4367af9e860a4f4d67c35421dc737b7c1aa9",
+  "fractions": {
+    "test": 0.2,
+    "train": 0.7,
+    "validation": 0.1
+  },
+  "kind": "participant",
+  "salt": "neura_twin_research/v1"
+}

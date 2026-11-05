@@ -1,0 +1,100 @@
+# ===========================================================================
+# Neura Twin Research — base configuration.
+#
+# Canonical source for settings that appear in more than one place. Other
+# config files overlay subsets of these keys. Python defaults in
+# src/neura_twin/config.py mirror this file; where they disagree, this file
+# is authoritative for runs. Every key below must map to a real dataclass
+# field -- a mismatch raises at load time rather than being ignored.
+#
+# NOTE: no path in this file may point outside the project root, and no value
+# may enable a network call. See docs/OFFLINE_AND_LICENSE_AUDIT.md.
+# ===========================================================================
+
+schema_version: "1.0.0"
+
+paths:
+  data_raw: data/raw
+  data_processed: data/processed
+  data_manifests: data/manifests
+  results: results
+  checkpoints: checkpoints
+  logs: logs
+
+# ---------------------------------------------------------------------------
+# Data contract
+# ---------------------------------------------------------------------------
+data:
+  # The 7 behavioural channels of the original design. Each must have a
+  # verifiable source before it may be used in a primary analysis; see
+  # docs/DATA_PROVENANCE.md. A channel listed here but lacking provenance is
+  # excluded automatically by the schema validator.
+  feature_columns:
+    - hydration
+    - screen_time
+    - focus
+    - mood
+    - sleep
+    - relaxation
+    - physical_activity
+  # Physical activity is binary; the remaining channels are 1-10.
+  binary_columns:
+    - physical_activity
+  numeric_min: 1.0
+  numeric_max: 10.0
+  # Lookback window in days. Chosen before any test-set inspection.
+  window_days: 14
+  # Outcome horizon in days. MUST be > 0 for the task to be a forecast.
+  # A horizon of 0 means "contemporaneous reconstruction" and is only
+  # permitted for the surrogate oracle, never for a primary analysis.
+  horizon_days: 14
+  # Minimum observed days required before a forecast is permitted. Windows
+  # with less history are refused rather than padded.
+  min_history_days: 7
+  # Fraction of participants assigned to each partition (must sum to 1.0).
+  split_fractions:
+    train: 0.70
+    validation: 0.10
+    test: 0.20
+  # Whether the target is a genuinely future outcome. `False` is only
+  # permitted for the synthetic oracle, where the reconstruction nature of
+  # the task is explicit and labelled.
+  outcome_is_future: true
+
+# ---------------------------------------------------------------------------
+# Retrained ablations and exploratory sweeps
+# ---------------------------------------------------------------------------
+ablations:
+  # Channel names removed from the model input for a retrained ablation.
+  drop_features: []
+
+sweep:
+  # Exploratory history-length sweep. Never used for model selection.
+  history_days: [7, 10, 14]
+
+# ---------------------------------------------------------------------------
+# Runtime
+# ---------------------------------------------------------------------------
+runtime:
+  # auto | cuda | cpu
+  device: auto
+  seed: 20261022
+  # Deterministic kernels where available. cuDNN determinism is not
+  # guaranteed; residual nondeterminism is reported, not hidden.
+  deterministic: true
+  # Maximum simultaneous GPUs for any single run. Hard cap.
+  max_gpus: 2
+  # Wall-clock guard for a single training run, in seconds.
+  max_runtime_seconds: 43200
+  # Seconds without a recorded progress step before the watchdog fires.
+  stall_timeout_seconds: 1800
+
+# ---------------------------------------------------------------------------
+# Logging
+# ---------------------------------------------------------------------------
+logging:
+  level: INFO
+  # Raw conversation text and participant records are NEVER logged by
+  # default. Enabling this is a local, documented decision.
+  log_raw_content: false
+  json_logs: true
