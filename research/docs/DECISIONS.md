@@ -316,3 +316,63 @@ is treated as an audited source artefact and is never modified.
 
 **Rationale.** The audit requires the original to remain inspectable while
 the rebuild proceeds independently.
+
+---
+
+## D-22 — The primary estimand is the personalized Digital Twin
+(amendment v2) (RESOLVED 2026-11-05)
+
+**Decision.** The primary estimand is the **personalized Digital Twin**
+defined in `docs/EXPERIMENT_PROTOCOL_AMENDMENT_V2.md`: a per-participant
+chronological 70/15/15 calibration split; autoregressive target lags
+`y_{t-1..3}` with rolling 3-day channel statistics as inputs; lookback
+W = 7, stride 1, causal forward-fill with per-channel missingness masks;
+the two targets `burnout_index` (causal 3-day EWMA, α = 0.5, over
+calibration-segment-z-scored stress plus sleep deficit, the mood term
+included only when a mood column exists) and `burnout_risk` (above the
+calibration top-tertile threshold); a RevIN + persistence-residual
+architecture that degenerates exactly to persistence when the encoder
+learns nothing.
+
+**Rationale.** The v1 cold-start estimand was executed on the real
+StudentLife corpus (29 students from the public mirror, 1447
+observations, 784 windows, provenance gate 0 errors, provenance `real`)
+and produced no signal: R² ≈ −0.05, Spearman ≈ 0 across 5 seeds. The
+pipeline executed correctly; the null is evidence about the cold-start
+*premise*, and a twin is calibrated to the individual over time, which is
+a different premise. The cold-start estimand is therefore **retained as a
+labelled comparison arm**, not discarded: every artefact labels its
+estimand `cold_start_v1` or `personalized_v2`, and the two are never
+pooled or averaged.
+
+**Not claimed.** The v1 null is not evidence that the personalized
+estimand will show signal. It is the reason the estimand changed, and the
+v2 result will be reported whichever way it falls.
+
+---
+
+## D-23 — The manuscript block is lifted by the project owner
+(FINAL PAPER GO, 2026-11-05) (RESOLVED 2026-11-05)
+
+**Decision.** The project owner has lifted the manuscript block (FINAL
+PAPER GO, 2026-11-05). The paper reports **real executed numbers only**,
+including the negative cold-start result (R² ≈ −0.05, Spearman ≈ 0 on
+real data), and reports unexecuted components as **blocked**, never
+imputed. Engine II (QLoRA fine-tuning) is currently blocked pending a
+Hugging Face token with access to the gated
+`meta-llama/Meta-Llama-3-8B` weights; the exact commands for the moment
+the token exists are in `docs/ENGINE_II_RUNBOOK.md`.
+
+**Rationale.** By D-12 and D-14, a claim without an executed measurement
+is not made, and a non-real result is never described as a real-data
+result. A manuscript that reported only favourable executed numbers while
+silently omitting the executed null would violate the same rules; the
+null is a finding about the cold-start estimand and is reported as such.
+A blocked component is labelled blocked with its blocking condition —
+never estimated, simulated, or extrapolated into a placeholder number.
+
+**Consequence.** Every number in the paper must be traceable to an
+executed artefact carrying a provenance label; the mock backend (D-16)
+can satisfy interface tests but can never appear as a result; and a
+component described as blocked stays described as blocked until it
+executes.

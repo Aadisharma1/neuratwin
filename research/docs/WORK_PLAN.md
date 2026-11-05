@@ -96,3 +96,26 @@ Status vocabulary: `NOT_STARTED` · `IN_PROGRESS` · `PASS` · `BLOCKED` · `FAI
   not attempted.
 * Any research manuscript — forbidden, and none was written. The pre-existing
   manuscript in the audited original project is untouched.
+
+---
+
+## FINAL PAPER GO — 2026-11-05 (owner decision)
+
+Decision D-23 lifts the manuscript block; decision D-22 adopts the
+amendment-v2 estimand. The 2026-10-22 continuation's "out of scope" note
+above excluded manuscript work **for that continuation**; it is
+superseded from this date by the owner's FINAL PAPER GO.
+
+| # | Item | Status | Evidence / numbers |
+|---|---|---|---|
+| GO-1 | Amendment v2 adopted: the primary estimand is the personalized Digital Twin | `PASS` | `docs/EXPERIMENT_PROTOCOL_AMENDMENT_V2.md` (v2.0.0, 2026-11-05); `docs/DECISIONS.md` D-22 |
+| GO-2 | v1 real-data run complete: the cold-start estimand executed on the real StudentLife corpus | `PASS` (result: null) | 29 students (public mirror), 1447 observations, 784 windows; provenance gate 0 errors, provenance `real`; 5 seeds: MAE ≈ 1.088–1.096, R² ≈ −0.05..−0.07, Spearman ≈ 0 ± 0.09; pushed to branch `dgx-run`, commit `3c26bda`. Retained as a labelled comparison estimand (`cold_start_v1`) — never pooled or averaged with v2 numbers. |
+| GO-3 | v2 twin suite implemented and being executed | `IN_PROGRESS` | `src/neura_twin/data/twin_targets.py`, `src/neura_twin/data/twin_windows.py`, `src/neura_twin/forecasting/twin_model.py`, `src/neura_twin/experiments/twin_suite.py`; CLI `python -m neura_twin.cli run-twin` (horizons 1,3; seeds 0–4; ablations `sleep,screen_phone_usage,social_activity,target_lags`); outputs to `results/twin_suite/` |
+| GO-4 | Engine II (QLoRA fine-tune of the conditional generator) | `BLOCKED` | Pending `HF_TOKEN` with access to the gated `meta-llama/Meta-Llama-3-8B`. Scripts prepared: `scripts/setup_cluster.sh --stage model\|dataset`, `python -m neura_twin.cli train-engine-ii`, `scripts/run_generation_eval.py`, `scripts/run_engine2_arms.sh`. Exact commands: `docs/ENGINE_II_RUNBOOK.md`. Nothing in `src/` downloads anything (D-21). |
+
+Reporting rules under FINAL PAPER GO (per D-23, D-12, D-14): the paper
+reports real executed numbers only, **including the v1 null result**,
+which is reported as a finding about the cold-start estimand; Engine II
+and the coupling/safety evaluation are reported as blocked, with their
+blocking condition, until they execute — never imputed, estimated, or
+substituted with a mock-backend output.

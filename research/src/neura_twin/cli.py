@@ -185,6 +185,49 @@ def _cmd_run_forecasting(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_run_twin(args: argparse.Namespace) -> int:
+    """The amendment-v2 Digital-Twin suite on real StudentLife data."""
+    from neura_twin.experiments.twin_suite import run_twin_suite
+
+    root = Path(args.root).resolve()
+    observations = Path(args.observations)
+    if not observations.exists():
+        print(f"ERROR: no observations at {observations}", file=sys.stderr)
+        return 2
+    fingerprint = None
+    fingerprint_file = root / "data" / "manifests" / "dataset_fingerprint.txt"
+    if fingerprint_file.exists():
+        fingerprint = fingerprint_file.read_text(encoding="utf-8").strip()
+    horizons = [int(h) for h in args.horizons.split(",") if h.strip()]
+    seeds = [int(s) for s in args.seeds.split(",") if s.strip()]
+    ablations = [a for a in args.ablations.split(",") if a.strip()]
+    results = run_twin_suite(
+        observations,
+        Path(args.out),
+        horizons=horizons,
+        seeds=seeds,
+        epochs=args.epochs,
+        ablations=ablations,
+        device=args.device,
+        fingerprint=fingerprint,
+    )
+    for horizon_block in results["horizons"]:
+        print(
+            f"H={horizon_block['horizon_days']}d windows={horizon_block['windows']}"
+        )
+        for model in horizon_block["models"]:
+            if model["model"] in ("mean", "persistence", "ridge", "twin_tst"):
+                mae = model["mae"]["mean"]
+                r2 = model["r2"]["mean"] if model["r2"] else float("nan")
+                auroc_mean = model["auroc"]["mean"]
+                print(
+                    f"  {model['model']:<12} mae={mae:.4f} r2={r2:+.4f} "
+                    f"auroc={auroc_mean:.4f}"
+                )
+    print(f"written: {args.out}")
+    return 0
+
+
 def _cmd_lock(args: argparse.Namespace) -> int:
     """Inspect or reclaim the project GPU-experiment lock."""
     from neura_twin.utils.resources import ProjectLock
@@ -366,6 +409,27 @@ def build_parser() -> argparse.ArgumentParser:
     lock.add_argument("--path", default="results/.gpu_experiment.lock")
     lock.add_argument("--reclaim", action="store_true")
     lock.set_defaults(func=_cmd_lock)
+
+    twin = sub.add_parser(
+        "run-twin",
+        help="amendment-v2 Digital-Twin suite (personalised, EWMA target)",
+    )
+    twin.add_argument(
+        "--observations", default="data/processed/observations.jsonl"
+    )
+    twin.add_argument("--out", default="results/twin_suite/twin_results.json")
+    twin.add_argument("--horizons", default="1,3")
+    twin.add_argument("--seeds", default="0,1,2,3,4")
+    twin.add_argument("--epochs", type=int, default=30)
+    twin.add_argument(
+        "--ablations",
+        default="",
+        help="comma-separated channel groups to drop: sleep, "
+        "screen_phone_usage, social_activity, target_lags",
+    )
+    twin.add_argument("--device", default="auto")
+    twin.add_argument("--root", default=".")
+    twin.set_defaults(func=_cmd_run_twin)
 
     engine2 = sub.add_parser(
         "train-engine-ii", help="QLoRA fine-tune the conditional generator"
