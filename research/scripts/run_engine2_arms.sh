@@ -36,6 +36,13 @@ set -euo pipefail
 
 MODEL_DIR="models/llama3-8b-base"
 ADAPTER_DIR="artifacts/adapters/aura"
+# Auto-detect the staged model unless --model is given: prefer the
+# ungated NousResearch instruct mirror, then the gated base.
+if [[ -d "models/llama3-8b-instruct" ]]; then
+  MODEL_DIR="models/llama3-8b-instruct"
+elif [[ -d "models/llama3-8b-base" ]]; then
+  MODEL_DIR="models/llama3-8b-base"
+fi
 OUT_PATH="results/engine2_arms/arm_comparison.json"
 DEVICE="auto"
 NO_4BIT="0"

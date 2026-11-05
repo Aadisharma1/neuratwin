@@ -465,6 +465,9 @@ class QLoraTrainer:
                 "configuration cannot be built. Install it with "
                 "`pip install -r requirements/optional_llm.txt`."
             ) from exc
+        from neura_twin.generation.model import patch_quantization_runtime
+
+        patch_quantization_runtime()
         return BitsAndBytesConfig(
             load_in_4bit=True,
             bnb_4bit_quant_type="nf4",

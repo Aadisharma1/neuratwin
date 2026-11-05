@@ -293,6 +293,55 @@ class ConditioningPayload:
         }
 
 
+def build_conditioning_payloads(
+    conversations: Sequence[Conversation],
+) -> dict[str, ConditioningPayload]:
+    """Derive per-conversation conditioning payloads from ESConv metadata.
+
+    ESConv carries NO sensor data, so the state-and-risk training arm
+    cannot be conditioned on Engine I forecasts. This builder produces
+    deterministic, fully documented CORPUS-DERIVED PROXIES instead:
+
+    * ``risk_score`` / ``risk_band``: the deterministic safety
+      classifier (:func:`neura_twin.generation.safety.classify`) over the
+      conversation's own text — crisis content maps to 0.95/high, other
+      flagged categories to 0.75/elevated, routine content to 0.40/low.
+      A fixed, reproducible mapping; no model judgement involved.
+    * ``behavioural_state``: the conversation's problem type and turn
+      count — metadata the corpus genuinely carries.
+
+    Every payload is recorded in the lineage manifest via the example's
+    ``behavioural_state``/``risk_score`` fields, so a reader can audit
+    exactly what the model was conditioned on. At INFERENCE the same
+    template is fed Engine I's real forecasts (protocol amendment v2);
+    the training proxies teach the model to USE the clauses, not where
+    they come from.
+    """
+    from neura_twin.generation.safety import SafetyCategory, classify
+
+    payloads: dict[str, ConditioningPayload] = {}
+    for conversation in conversations:
+        text = " ".join(turn.content for turn in conversation.turns)
+        decision = classify(text)
+        if decision.category is SafetyCategory.CRISIS:
+            risk_score, risk_band = 0.95, "high"
+        elif decision.category is SafetyCategory.MALFORMED_INPUT:
+            risk_score, risk_band = 0.40, "low"
+        elif decision.requires_redirect or decision.requires_escalation:
+            risk_score, risk_band = 0.75, "elevated"
+        else:
+            risk_score, risk_band = 0.40, "low"
+        payloads[conversation.conversation_id] = ConditioningPayload(
+            behavioural_state={
+                "problem_type": conversation.problem_type or "unspecified",
+                "n_turns": conversation.n_turns,
+            },
+            risk_score=risk_score,
+            risk_band=risk_band,
+        )
+    return payloads
+
+
 def build_conditioned_examples(
     pairs: Sequence[DialogueExample],
     manifest: SplitManifest,

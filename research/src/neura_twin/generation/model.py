@@ -150,6 +150,22 @@ def require_llm_dependencies() -> dict[str, bool]:
     return status
 
 
+def patch_quantization_runtime() -> None:
+    """transformers 5.4's ``quantization_config`` module references
+    ``torch.dtype`` inside :class:`BitsAndBytesConfig` without importing
+    torch in that branch (upstream NameError, hit on the DGX A100 run of
+    2026-11-05). Inject the caller's torch module so the isinstance
+    branch can evaluate. Harmless when upstream is fixed: a name that
+    already exists is left untouched."""
+    import transformers.utils.quantization_config as _qc
+
+    import torch  # noqa: PLC0415
+
+    if not hasattr(_qc, "torch"):
+        _qc.torch = torch
+
+
+
 class LocalCausalLMBackend:
     """A local HuggingFace causal language model, optionally with a PEFT adapter."""
 
@@ -180,6 +196,8 @@ class LocalCausalLMBackend:
             return None
         import torch
         from transformers import BitsAndBytesConfig
+
+        patch_quantization_runtime()
 
         compute_dtype = (
             torch.bfloat16

@@ -374,16 +374,19 @@ def model_index(horizon: dict) -> dict:
 
 
 def best_values(models: dict) -> dict:
-    """key -> best mean across models, honouring direction; None-skipping."""
+    """key -> best mean across models, honouring direction; None-skipping.
+    Comparison happens at display precision, so two models that print the
+    same cell are tied and both get the bold."""
     best: dict = {}
     for key, _header, direction in METRIC_COLUMNS:
+        decimals = METRIC_DECIMALS[key]
         candidates = []
         for model in models.values():
             metric = model.get(key)
             if isinstance(metric, dict) and metric.get("mean") is not None:
                 if isinstance(metric["mean"], float) and math.isnan(metric["mean"]):
                     continue
-                candidates.append(metric["mean"])
+                candidates.append(round(metric["mean"], decimals))
         if not candidates:
             best[key] = None
             continue
@@ -408,7 +411,11 @@ def horizon_table(horizon: dict) -> str:
             decimals = METRIC_DECIMALS[key]
             cell = fmt_cell(metric, decimals)
             mean = metric.get("mean") if isinstance(metric, dict) else None
-            if best.get(key) is not None and mean is not None and mean == best[key]:
+            if (
+                best.get(key) is not None
+                and mean is not None
+                and round(mean, decimals) == best[key]
+            ):
                 cell = f"**{cell}**"
             cells.append(cell)
         cells.append(fmt_int(model.get("n")))

@@ -264,8 +264,18 @@ def _cmd_train_engine_ii(args: argparse.Namespace) -> int:
     conversations = load_conversations(args.esconv)
     pairs = extract_pairs(conversations)
     manifest = _conversation_split(pairs)
-    examples = build_conditioned_examples(pairs, manifest, variant=args.variant)
-    records = build_training_records(examples, variant=args.variant)
+    from neura_twin.generation.dataset import build_conditioning_payloads
+
+    payloads = build_conditioning_payloads(conversations)
+    examples = build_conditioned_examples(
+        pairs, manifest, variant=args.variant, conditionings=payloads
+    )
+    risk_bands = {
+        cid: payload.risk_band for cid, payload in payloads.items()
+    }
+    records = build_training_records(
+        examples, variant=args.variant, risk_bands=risk_bands
+    )
 
     config = EngineIITrainConfig(
         base_model_path=args.model,
