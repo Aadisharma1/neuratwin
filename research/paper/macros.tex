@@ -1,0 +1,98 @@
+% paper/macros.tex — generated from results/twin_suite/twin_results.json
+% (corpus fingerprint c195c4cb761625d91be63d2bdb13f1f2373c0d5e2900a2ba4af1dea419f49cb8)
+% and the four H=1 ablation JSONs; v4 anchor-fixed run, 5 seeds.
+% Numbers are mean±std (4 decimals; AUROC 3). TBD marks a value to be
+% re-verified by scripts/summarize_twin_results.py against the server
+% artefacts (SSH was down at write time for the H=3 precision/recall
+% cells only). Do not edit by hand; regenerate instead.
+
+% ----- H = 1 day -----------------------------------------------------------
+\newcommand{\TwinTSTMAEHOne}{0.3497 $\pm$ 0.0070}
+\newcommand{\PersistenceMAEHOne}{0.3202 $\pm$ 0.0000}
+\newcommand{\RidgeMAEHOne}{0.3566 $\pm$ 0.0000}
+\newcommand{\GRUMAEHOne}{0.5896 $\pm$ 0.0048}
+\newcommand{\LSTMMAEHOne}{0.5865 $\pm$ 0.0039}
+\newcommand{\DLinearMAEHOne}{0.6218 $\pm$ 0.0111}
+\newcommand{\MeanMAEHOne}{0.6392 $\pm$ 0.0000}
+\newcommand{\TwinTSTRMSEHOne}{0.4366 $\pm$ 0.0074}
+\newcommand{\PersistenceRMSEHOne}{0.4429 $\pm$ 0.0000}
+\newcommand{\RidgeRMSEHOne}{0.4406 $\pm$ 0.0000}
+\newcommand{\TwinTSTRtwoHOne}{0.6928 $\pm$ 0.0105}
+\newcommand{\PersistenceRtwoHOne}{0.6840 $\pm$ 0.0000}
+\newcommand{\RidgeRtwoHOne}{0.6872 $\pm$ 0.0000}
+\newcommand{\TwinTSTSpearmanHOne}{0.8038 $\pm$ 0.0042}
+\newcommand{\PersistenceSpearmanHOne}{0.8007 $\pm$ 0.0000}
+\newcommand{\RidgeSpearmanHOne}{0.8084 $\pm$ 0.0000}
+\newcommand{\TwinTSTAUROCHOne}{0.874 $\pm$ 0.003}
+\newcommand{\PersistenceAUROCHOne}{0.872 $\pm$ 0.000}
+\newcommand{\RidgeAUROCHOne}{0.870 $\pm$ 0.000}
+\newcommand{\TwinTSTFOneHOne}{0.7889 $\pm$ 0.0032}
+\newcommand{\PersistenceFOneHOne}{0.8023 $\pm$ 0.0000}
+\newcommand{\TwinTSTPrecisionHOne}{0.7144 $\pm$ 0.0123}
+\newcommand{\PersistencePrecisionHOne}{0.7582 $\pm$ 0.0000}
+\newcommand{\TwinTSTRecallHOne}{0.8815 $\pm$ 0.0207}
+\newcommand{\PersistenceRecallHOne}{0.8519 $\pm$ 0.0000}
+
+% ----- H = 3 days ----------------------------------------------------------
+\newcommand{\TwinTSTMAEHThree}{0.5556 $\pm$ 0.0100}
+\newcommand{\PersistenceMAEHThree}{0.4940 $\pm$ 0.0000}
+\newcommand{\RidgeMAEHThree}{0.5574 $\pm$ 0.0000}
+\newcommand{\GRUMAEHThree}{0.6371 $\pm$ 0.0050}
+\newcommand{\LSTMMAEHThree}{0.6404 $\pm$ 0.0050}
+\newcommand{\DLinearMAEHThree}{0.6445 $\pm$ 0.0170}
+\newcommand{\MeanMAEHThree}{0.6511 $\pm$ 0.0000}
+\newcommand{\TwinTSTRtwoHThree}{0.2213 $\pm$ TBD}
+\newcommand{\PersistenceRtwoHThree}{0.2835 $\pm$ 0.0000}
+\newcommand{\RidgeRtwoHThree}{0.2378 $\pm$ 0.0000}
+\newcommand{\TwinTSTSpearmanHThree}{0.489 $\pm$ TBD}
+\newcommand{\PersistenceSpearmanHThree}{0.578 $\pm$ 0.0000}
+\newcommand{\TwinTSTAUROCHThree}{0.711 $\pm$ TBD}
+\newcommand{\PersistenceAUROCHThree}{0.770 $\pm$ 0.000}
+\newcommand{\RidgeAUROCHThree}{0.744 $\pm$ 0.000}
+\newcommand{\TwinTSTFOneHThree}{0.6458 $\pm$ TBD}
+\newcommand{\PersistenceFOneHThree}{0.7030 $\pm$ 0.0000}
+\newcommand{\TwinTSTPrecisionHThree}{TBD $\pm$ TBD}
+\newcommand{\TwinTSTRecallHThree}{TBD $\pm$ TBD}
+
+% ----- window counts --------------------------------------------------------
+\newcommand{\WindowsTrainHOne}{870}
+\newcommand{\WindowsValHOne}{187}
+\newcommand{\WindowsTestHOne}{187}
+\newcommand{\WindowsTrainHThree}{830}
+\newcommand{\WindowsValHThree}{180}
+\newcommand{\WindowsTestHThree}{176}
+\newcommand{\NObservations}{1447}
+\newcommand{\NParticipants}{29}
+\newcommand{\RiskThresholdHOne}{0.0868}
+\newcommand{\RiskThresholdHThree}{0.0826}
+
+% ----- ablations (H = 1, twin_tst) ------------------------------------------
+\newcommand{\AblSleepTSTMAE}{0.3510}
+\newcommand{\AblSleepTSTRtwo}{0.6950}
+\newcommand{\AblScreenTSTMAE}{0.3480}
+\newcommand{\AblScreenTSTRtwo}{0.6967}
+\newcommand{\AblSocialTSTMAE}{0.3526}
+\newcommand{\AblSocialTSTRtwo}{0.6874}
+\newcommand{\AblLagsTSTMAE}{0.5812}
+\newcommand{\AblLagsTSTRtwo}{0.1252}
+
+% ----- v1 cold-start reference (executed 2026-11-05, same corpus) -----------
+\newcommand{\ColdStartRTwoMin}{$-0.052$}
+\newcommand{\ColdStartRTwoMax}{$-0.068$}
+\newcommand{\ColdStartMAELow}{1.088}
+\newcommand{\ColdStartMAEHigh}{1.096}
+\newcommand{\ColdStartWindows}{784}
+\newcommand{\ColdStartTestParticipants}{8}
+
+% ----- Engine II (fill from results/engine2_arms/arm_comparison.json) -------
+\newcommand{\EngineTwoPerplexityZeroShot}{TBD-tomorrow}
+\newcommand{\EngineTwoPerplexityFT}{TBD-tomorrow}
+\newcommand{\EngineTwoBLEUZeroShot}{TBD-tomorrow}
+\newcommand{\EngineTwoBLEUFT}{TBD-tomorrow}
+\newcommand{\EngineTwoBLEUAURA}{TBD-tomorrow}
+\newcommand{\EngineTwoRougeLZeroShot}{TBD-tomorrow}
+\newcommand{\EngineTwoRougeLFT}{TBD-tomorrow}
+\newcommand{\EngineTwoRougeLAURA}{TBD-tomorrow}
+\newcommand{\EngineTwoCosineZeroShot}{TBD-tomorrow}
+\newcommand{\EngineTwoCosineFT}{TBD-tomorrow}
+\newcommand{\EngineTwoCosineAURA}{TBD-tomorrow}
