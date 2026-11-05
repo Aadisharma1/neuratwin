@@ -20,9 +20,12 @@ from, and the provenance gate refuses a primary run whose declared schema
 does not match the manifest.
 
 **The outcome is the NEXT DAY's self-reported stress level** (the daily
-mean of the stress EMA, on a 1–4 scale). It is never an input: the schema's
-forbidden-column list includes every statistic of it, so the target cannot
-leak into the model input.
+mean of that day's stress EMA responses). The study's EMA waves used
+both a 1–4 and a 1–5 response scale, so a mirrored daily mean can span
+(1, 5); the validation guard below accepts that union and rejects
+nothing that the corpus actually contains. It is never an input: the
+schema's forbidden-column list includes every statistic of it, so the
+target cannot leak into the model input.
 
 Honest scope: this is prediction of a next-day self-reported stress level
 from preceding smartphone telemetry. It is not cognitive-fatigue
@@ -81,8 +84,13 @@ CHANNEL_SOURCES: tuple[tuple[str, str, str], ...] = (
 #: The outcome column and its scale.
 OUTCOME_CHANNEL = "stress_level"
 OUTCOME_STATISTIC = "mean"
+# The stress EMA waves used both a 1-4 and a 1-5 response scale, so a
+# mirrored DAILY MEAN can fall anywhere in (1, 5). The guard below is a
+# sanity bound over that union — verified against the real mirror on the
+# dgxa100 server, where a 4.5 daily mean was rejected by the old 1-4
+# bound. Values outside (0, 5] would indicate a corrupted column.
 STRESS_MIN = 1.0
-STRESS_MAX = 4.0
+STRESS_MAX = 5.0
 
 
 class StudentLifeError(ValueError):
