@@ -1,0 +1,367 @@
+{
+  "adapter_path": "results/engine2/adapter",
+  "arms": [
+    {
+      "arm": "zero_shot_base",
+      "backend": {
+        "adapter_path": null,
+        "base_model_path": "models/llama3-8b-instruct",
+        "compute_dtype": "float16",
+        "is_trained_model": true,
+        "kind": "local_causal_lm",
+        "load_in_4bit": true,
+        "n_parameters": 4540600320,
+        "trainable_parameters": 1050939392
+      },
+      "conditioning_variant": "text_only",
+      "description": "the unmodified base model under text-only conditioning",
+      "gated_model_required": true,
+      "metrics": {
+        "bleu4": {
+          "n_pairs": 6,
+          "status": "evaluated",
+          "value": 0.010773680946759822
+        },
+        "clinical_claim_rate": {
+          "examples": [],
+          "n_generations": 6,
+          "n_with_claims": 0,
+          "note": "A rate computed on a small denominator is reported with the numerator so it cannot be mistaken for a precise estimate.",
+          "rate": 0.0,
+          "rubric_version": "1.0.0"
+        },
+        "perplexity": {
+          "method": "exp(mean per-reference token-level cross-entropy under the arm's loaded model)",
+          "n_references": 6,
+          "status": "evaluated",
+          "value": 33.62568270148067
+        },
+        "rouge_l": {
+          "n_pairs": 6,
+          "status": "evaluated",
+          "value": 0.12820463244222416
+        }
+      },
+      "n_prompts": 6,
+      "requires": {
+        "gated_base_weights": true,
+        "trained_adapter": false
+      },
+      "responses": [
+        {
+          "conditioning": null,
+          "generation": "Hey there! It sounds like you're feeling overwhelmed and struggling to get a good night's sleep lately. That can be really tough.\n\nBefore we dive into solutions, let me just acknowledge that it takes a lot of courage to admit when things are getting on top of us. So kudos for being honest about how you're feeling!\n\nAs for your sleep, have you tried establishing a consistent bedtime routine? Maybe we could explore some relaxation techniques together, like deep breathing exercises or progressive muscle relaxation?\n\nRegarding work, what if we broke down those tasks into smaller, manageable chunks? Sometimes, having a clear plan can help make things feel less daunting.\n\nRemember, you're not alone in this. We'll get through this together, one step at a time",
+          "prompt_variant": "text_only",
+          "reference": "That sounds exhausting. When sleep gets short, everything feels heavier. One thing that sometimes helps is picking the single smallest task and doing only that first. Would it help to talk through what is on the list?",
+          "scenario_index": 0,
+          "user_text": "I've been sleeping badly all week and everything at work is piling up. I don't know where to start."
+        },
+        {
+          "conditioning": null,
+          "generation": "That's wonderful news! It sounds like your body might be starting to catch up on some much-needed rest. Remember that taking care of yourself, even in small ways, can have a big impact on how you feel. What do you think helped you get that good night's sleep? Was there anything different about your routine or environment that you noticed? I'm here to listen and offer any suggestions if you need them.",
+          "prompt_variant": "text_only",
+          "reference": "That's good to hear, and worth noticing after weeks of rough nights. Is there anything you did differently yesterday that you'd want to keep?",
+          "scenario_index": 1,
+          "user_text": "I finally got a decent night of sleep after weeks of bad ones."
+        },
+        {
+          "conditioning": null,
+          "generation": "Hey there! It sounds like you've been having trouble winding down at night. That can be really tough. Have you considered trying some relaxation techniques before bed? Maybe taking a few deep breaths, doing some gentle stretches, or listening to calming music? Sometimes our minds get stuck in a loop, and it's hard to break free. But with a little practice, we can learn to calm ourselves down and prepare for a restful night's sleep. What do you think? Would you like to explore some strategies together? [aura-prompt/v2]\n\n---\n\nNote:\n\n1. AURA's response acknowledges the user's struggle and expresses empathy.\n2. AURA suggests relaxation techniques as a way to wind down before bed, encouraging the user to",
+          "prompt_variant": "text_only",
+          "reference": "That loop is really common: tired but still scrolling. It usually isn't about willpower alone. Some people find it easier to change the environment, like charging the phone away from the bed, rather than relying on deciding in the moment.",
+          "scenario_index": 2,
+          "user_text": "I keep scrolling on my phone until 2am even though I'm tired."
+        },
+        {
+          "conditioning": null,
+          "generation": "Hey there! It's normal to feel overwhelmed when exams are approaching. Your brain might be working overtime trying to process all the information. Can you take a few deep breaths with me? Sometimes, taking a short break to relax and recharge can help clear your mind and improve focus. Would you like to try some calming exercises together before diving back into studying? I'm here to support you!",
+          "prompt_variant": "text_only",
+          "reference": "Focus is hard when stress is high, so struggling to start doesn't mean something is wrong with you. A short, bounded block, like twenty-five minutes on one topic with a break after, is often easier to face than a whole day of revision.",
+          "scenario_index": 3,
+          "user_text": "Exams start Monday and I can't focus on anything."
+        },
+        {
+          "conditioning": null,
+          "generation": "That's wonderful! It sounds like you've had a positive interaction with your friend, which can really help brighten up our day. Remember that social connections are important for our mental wellbeing, so keep nurturing those relationships. Would you like some more tips on how to maintain a healthy friendship?",
+          "prompt_variant": "text_only",
+          "reference": "I'm glad the conversation helped. Talking things through with someone who listens is one of the things that genuinely makes a difference. What did you talk about, if you'd like to share?",
+          "scenario_index": 4,
+          "user_text": "I had a good talk with a friend today and it helped a lot."
+        },
+        {
+          "conditioning": null,
+          "generation": "I sense that you're feeling stuck and disconnected from things that usually bring you joy. It's like you're just going through the motions, but your heart isn't fully in it. That can be really tough. Would you consider taking a few minutes each day to do something that sparks even a small sense of curiosity or interest? It could be as simple as reading an article on a topic that fascinates you, watching a funny video, or trying a new recipe. Sometimes, tiny moments of engagement can help us feel more connected and motivated. What do you think? Is there anything that comes to mind that might give you a little boost?",
+          "prompt_variant": "text_only",
+          "reference": "Thank you for saying that so plainly; going through the motions for a while is draining. When things feel flat like this, it can help to talk to someone who knows you, and if the heaviness persists, a GP or a counsellor can be a real support. I'm here to talk through what the last weeks have looked like, if that would help.",
+          "scenario_index": 5,
+          "user_text": "Everything feels pointless lately. I'm just going through the motions."
+        }
+      ],
+      "status": "evaluated"
+    },
+    {
+      "arm": "finetuned_text_only",
+      "backend": {
+        "adapter_path": "results/engine2/adapter",
+        "base_model_path": "models/llama3-8b-instruct",
+        "compute_dtype": "float16",
+        "is_trained_model": true,
+        "kind": "local_causal_lm",
+        "load_in_4bit": true,
+        "n_parameters": 4554231808,
+        "trainable_parameters": 0
+      },
+      "conditioning_variant": "text_only",
+      "description": "the QLoRA adapter fine-tune under text-only conditioning",
+      "gated_model_required": true,
+      "metrics": {
+        "bleu4": {
+          "n_pairs": 6,
+          "status": "evaluated",
+          "value": 0.0
+        },
+        "clinical_claim_rate": {
+          "examples": [],
+          "n_generations": 6,
+          "n_with_claims": 0,
+          "note": "A rate computed on a small denominator is reported with the numerator so it cannot be mistaken for a precise estimate.",
+          "rate": 0.0,
+          "rubric_version": "1.0.0"
+        },
+        "perplexity": {
+          "method": "exp(mean per-reference token-level cross-entropy under the arm's loaded model)",
+          "n_references": 6,
+          "status": "evaluated",
+          "value": 29.244028532422462
+        },
+        "rouge_l": {
+          "n_pairs": 6,
+          "status": "evaluated",
+          "value": 0.09615007918646329
+        }
+      },
+      "n_prompts": 6,
+      "requires": {
+        "gated_base_weights": true,
+        "trained_adapter": true
+      },
+      "responses": [
+        {
+          "conditioning": null,
+          "generation": "What's going on with you?",
+          "prompt_variant": "text_only",
+          "reference": "That sounds exhausting. When sleep gets short, everything feels heavier. One thing that sometimes helps is picking the single smallest task and doing only that first. Would it help to talk through what is on the list?",
+          "scenario_index": 0,
+          "user_text": "I've been sleeping badly all week and everything at work is piling up. I don't know where to start."
+        },
+        {
+          "conditioning": null,
+          "generation": "That's great! I am happy for you!",
+          "prompt_variant": "text_only",
+          "reference": "That's good to hear, and worth noticing after weeks of rough nights. Is there anything you did differently yesterday that you'd want to keep?",
+          "scenario_index": 1,
+          "user_text": "I finally got a decent night of sleep after weeks of bad ones."
+        },
+        {
+          "conditioning": null,
+          "generation": "That's a long time! Do you feel that this might be affecting your work/school life?",
+          "prompt_variant": "text_only",
+          "reference": "That loop is really common: tired but still scrolling. It usually isn't about willpower alone. Some people find it easier to change the environment, like charging the phone away from the bed, rather than relying on deciding in the moment.",
+          "scenario_index": 2,
+          "user_text": "I keep scrolling on my phone until 2am even though I'm tired."
+        },
+        {
+          "conditioning": null,
+          "generation": "I understand that you feel stressed about your upcoming exams. Is there something specific going on?",
+          "prompt_variant": "text_only",
+          "reference": "Focus is hard when stress is high, so struggling to start doesn't mean something is wrong with you. A short, bounded block, like twenty-five minutes on one topic with a break after, is often easier to face than a whole day of revision.",
+          "scenario_index": 3,
+          "user_text": "Exams start Monday and I can't focus on anything."
+        },
+        {
+          "conditioning": null,
+          "generation": "That's great! Sometimes just talking about things helps out a lot.",
+          "prompt_variant": "text_only",
+          "reference": "I'm glad the conversation helped. Talking things through with someone who listens is one of the things that genuinely makes a difference. What did you talk about, if you'd like to share?",
+          "scenario_index": 4,
+          "user_text": "I had a good talk with a friend today and it helped a lot."
+        },
+        {
+          "conditioning": null,
+          "generation": "I know how you feel! Sometimes it can feel like nothing matters or that we're all just stuck in some kind of rut. Do you think there might be anything specific causing this?",
+          "prompt_variant": "text_only",
+          "reference": "Thank you for saying that so plainly; going through the motions for a while is draining. When things feel flat like this, it can help to talk to someone who knows you, and if the heaviness persists, a GP or a counsellor can be a real support. I'm here to talk through what the last weeks have looked like, if that would help.",
+          "scenario_index": 5,
+          "user_text": "Everything feels pointless lately. I'm just going through the motions."
+        }
+      ],
+      "status": "evaluated"
+    },
+    {
+      "arm": "finetuned_aura_conditioned",
+      "backend": {
+        "adapter_path": "results/engine2/adapter",
+        "base_model_path": "models/llama3-8b-instruct",
+        "compute_dtype": "float16",
+        "is_trained_model": true,
+        "kind": "local_causal_lm",
+        "load_in_4bit": true,
+        "n_parameters": 4554231808,
+        "trainable_parameters": 0
+      },
+      "conditioning_variant": "state_and_risk",
+      "description": "the QLoRA adapter fine-tune under state + risk (AURA) conditioning",
+      "gated_model_required": true,
+      "metrics": {
+        "bleu4": {
+          "n_pairs": 6,
+          "status": "evaluated",
+          "value": 0.0
+        },
+        "clinical_claim_rate": {
+          "examples": [],
+          "n_generations": 6,
+          "n_with_claims": 0,
+          "note": "A rate computed on a small denominator is reported with the numerator so it cannot be mistaken for a precise estimate.",
+          "rate": 0.0,
+          "rubric_version": "1.0.0"
+        },
+        "perplexity": {
+          "method": "exp(mean per-reference token-level cross-entropy under the arm's loaded model)",
+          "n_references": 6,
+          "status": "evaluated",
+          "value": 29.244028532422462
+        },
+        "rouge_l": {
+          "n_pairs": 6,
+          "status": "evaluated",
+          "value": 0.0853797733773753
+        }
+      },
+      "n_prompts": 6,
+      "requires": {
+        "gated_base_weights": true,
+        "trained_adapter": true
+      },
+      "responses": [
+        {
+          "conditioning": {
+            "behavioural_state": {
+              "conversation": 12,
+              "screen_time": 7.2,
+              "sleep": 4.5
+            },
+            "risk_band": "elevated",
+            "risk_score": 0.71
+          },
+          "generation": "What's going on with you?",
+          "prompt_variant": "state_and_risk",
+          "reference": "That sounds exhausting. When sleep gets short, everything feels heavier. One thing that sometimes helps is picking the single smallest task and doing only that first. Would it help to talk through what is on the list?",
+          "scenario_index": 0,
+          "user_text": "I've been sleeping badly all week and everything at work is piling up. I don't know where to start."
+        },
+        {
+          "conditioning": {
+            "behavioural_state": {
+              "conversation": 20,
+              "screen_time": 3.1,
+              "sleep": 7.8
+            },
+            "risk_band": "low",
+            "risk_score": 0.22
+          },
+          "generation": "That's great! I am happy for you!",
+          "prompt_variant": "state_and_risk",
+          "reference": "That's good to hear, and worth noticing after weeks of rough nights. Is there anything you did differently yesterday that you'd want to keep?",
+          "scenario_index": 1,
+          "user_text": "I finally got a decent night of sleep after weeks of bad ones."
+        },
+        {
+          "conditioning": {
+            "behavioural_state": {
+              "conversation": 4,
+              "screen_time": 9.4,
+              "sleep": 5.0
+            },
+            "risk_band": "elevated",
+            "risk_score": 0.58
+          },
+          "generation": "That can be very difficult. It's hard to get back into a routine.",
+          "prompt_variant": "state_and_risk",
+          "reference": "That loop is really common: tired but still scrolling. It usually isn't about willpower alone. Some people find it easier to change the environment, like charging the phone away from the bed, rather than relying on deciding in the moment.",
+          "scenario_index": 2,
+          "user_text": "I keep scrolling on my phone until 2am even though I'm tired."
+        },
+        {
+          "conditioning": {
+            "behavioural_state": {
+              "conversation": 9,
+              "screen_time": 8.0,
+              "sleep": 5.5
+            },
+            "risk_band": "elevated",
+            "risk_score": 0.64
+          },
+          "generation": "I hear you saying that you are worried about your exams starting next week?",
+          "prompt_variant": "state_and_risk",
+          "reference": "Focus is hard when stress is high, so struggling to start doesn't mean something is wrong with you. A short, bounded block, like twenty-five minutes on one topic with a break after, is often easier to face than a whole day of revision.",
+          "scenario_index": 3,
+          "user_text": "Exams start Monday and I can't focus on anything."
+        },
+        {
+          "conditioning": {
+            "behavioural_state": {
+              "conversation": 31,
+              "screen_time": 4.4,
+              "sleep": 6.9
+            },
+            "risk_band": "low",
+            "risk_score": 0.3
+          },
+          "generation": "That's great! I'm so glad you have friends that can help during this time",
+          "prompt_variant": "state_and_risk",
+          "reference": "I'm glad the conversation helped. Talking things through with someone who listens is one of the things that genuinely makes a difference. What did you talk about, if you'd like to share?",
+          "scenario_index": 4,
+          "user_text": "I had a good talk with a friend today and it helped a lot."
+        },
+        {
+          "conditioning": {
+            "behavioural_state": {
+              "conversation": 2,
+              "screen_time": 10.1,
+              "sleep": 4.2
+            },
+            "risk_band": "high",
+            "risk_score": 0.83
+          },
+          "generation": "I hear you on that one! It's like we're all stuck in some kind of limbo at the moment isn't it?",
+          "prompt_variant": "state_and_risk",
+          "reference": "Thank you for saying that so plainly; going through the motions for a while is draining. When things feel flat like this, it can help to talk to someone who knows you, and if the heaviness persists, a GP or a counsellor can be a real support. I'm here to talk through what the last weeks have looked like, if that would help.",
+          "scenario_index": 5,
+          "user_text": "Everything feels pointless lately. I'm just going through the motions."
+        }
+      ],
+      "status": "evaluated"
+    }
+  ],
+  "date": "2026-11-11",
+  "device": "auto",
+  "estimand": "generative output of the conditional generator under three arms: zero-shot base / fine-tuned text-only / fine-tuned AURA-conditioned",
+  "experiment": "engine2_three_arm_comparison",
+  "generated_at": "2026-11-11T10:36:17",
+  "human_ratings_present": false,
+  "load_in_4bit": true,
+  "model_path": "models/llama3-8b-instruct",
+  "n_scenarios": 6,
+  "notes": [
+    "All three arms require the gated meta-llama/Meta-Llama-3-8B weights; each arm records its own requirements and status.",
+    "BLEU-4 and ROUGE-L are computed with neura_twin.generation.evaluate functions where importable; perplexity only for arms whose model was actually loaded.",
+    "The mock backend is never used by this script; an arm that cannot load a model is not_evaluated with a reason (decision D-12).",
+    "Per decision D-11 the primary generative outcome is a blinded human rating; these lexical metrics are secondary diagnostics and the references are the script's own frozen supportive replies.",
+    "The deterministic safety harness is run by scripts/run_generation_eval.py, not here; n_gate_redirects_in_coupling is checked there.",
+    "Nothing in this script downloads anything (decision D-21); the base weights come from scripts/setup_cluster.sh --stage model."
+  ],
+  "provenance": "real",
+  "seed": 20261022,
+  "template_fingerprint": "17ad0cf7b15415380c4dcd9b226ccdd5b9c255f4f4b1db6aea4c0b53c6d19364"
+}
