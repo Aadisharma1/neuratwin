@@ -1,99 +1,184 @@
-% paper/macros.tex — generated from results/twin_suite/twin_results.json
-% (corpus fingerprint c195c4cb761625d91be63d2bdb13f1f2373c0d5e2900a2ba4af1dea419f49cb8)
-% and the four H=1 ablation JSONs; v4 anchor-fixed run, 5 seeds.
-% Numbers are mean±std (4 decimals; AUROC 3). TBD marks a value to be
-% re-verified by scripts/summarize_twin_results.py against the server
-% artefacts (SSH was down at write time for the H=3 precision/recall
-% cells only). Do not edit by hand; regenerate instead.
+% paper/macros.tex — canonical macro values, synced to the manuscript's
+% verified fallback (RESULTS_SUMMARY.md / executed artefacts).
+% Regenerate via scripts/summarize_twin_results.py; do not hand-edit.
 
-% ----- H = 1 day -----------------------------------------------------------
-\newcommand{\TwinTSTMAEHOne}{0.3497 $\pm$ 0.0070}
-\newcommand{\PersistenceMAEHOne}{0.3202 $\pm$ 0.0000}
-\newcommand{\RidgeMAEHOne}{0.3566 $\pm$ 0.0000}
-\newcommand{\GRUMAEHOne}{0.5896 $\pm$ 0.0048}
-\newcommand{\LSTMMAEHOne}{0.5865 $\pm$ 0.0039}
+\newcommand{\AblLagsDeltaMae}{$+$0.2315}
+\newcommand{\AblLagsDeltaRtwo}{$-$0.5677}
+\newcommand{\AblLagsTSTMAE}{0.5812 $\pm$ 0.0081}
+\newcommand{\AblLagsTSTRtwo}{0.1252 $\pm$ 0.0382}
+\newcommand{\AblScreenDeltaMae}{$-$0.0017}
+\newcommand{\AblScreenDeltaRtwo}{$+$0.0039}
+\newcommand{\AblScreenTSTMAE}{0.3480 $\pm$ 0.0024}
+\newcommand{\AblScreenTSTRtwo}{0.6967 $\pm$ 0.0052}
+\newcommand{\AblSleepDeltaMae}{$+$0.0013}
+\newcommand{\AblSleepDeltaRtwo}{$+$0.0021}
+\newcommand{\AblSleepTSTMAE}{0.3510 $\pm$ 0.0027}
+\newcommand{\AblSleepTSTRtwo}{0.6950 $\pm$ 0.0037}
+\newcommand{\AblSocialDeltaMae}{$+$0.0029}
+\newcommand{\AblSocialDeltaRtwo}{$-$0.0054}
+\newcommand{\AblSocialTSTMAE}{0.3526 $\pm$ 0.0077}
+\newcommand{\AblSocialTSTRtwo}{0.6874 $\pm$ 0.0144}
+\newcommand{\CorpusFingerprint}{c195c4cb761625d91be63d2bdb13f1f2373c0d5e2900a2ba4af1dea419f49cb8}
+\newcommand{\DLinearAUROCHOne}{0.631 $\pm$ 0.027}
+\newcommand{\DLinearAUROCHThree}{0.562 $\pm$ 0.045}
+\newcommand{\DLinearFOneHOne}{0.4776 $\pm$ 0.1027}
+\newcommand{\DLinearFOneHThree}{0.3621 $\pm$ 0.1223}
 \newcommand{\DLinearMAEHOne}{0.6218 $\pm$ 0.0111}
+\newcommand{\DLinearMAEHThree}{0.6445 $\pm$ 0.0167}
+\newcommand{\DLinearPrecisionHOne}{0.5331 $\pm$ 0.0400}
+\newcommand{\DLinearPrecisionHThree}{0.4775 $\pm$ 0.0678}
+\newcommand{\DLinearPredPosHOne}{67.4}
+\newcommand{\DLinearPredPosHThree}{47.8}
+\newcommand{\DLinearRecallHOne}{0.4469 $\pm$ 0.1493}
+\newcommand{\DLinearRecallHThree}{0.3039 $\pm$ 0.1364}
+\newcommand{\DLinearRmseHOne}{0.7832 $\pm$ 0.0144}
+\newcommand{\DLinearRmseHThree}{0.8227 $\pm$ 0.0171}
+\newcommand{\DLinearRtwoHOne}{0.0117 $\pm$ 0.0363}
+\newcommand{\DLinearRtwoHThree}{$-0.0756$ $\pm$ 0.0448}
+\newcommand{\DLinearSpearmanHOne}{0.2758 $\pm$ 0.0793}
+\newcommand{\DLinearSpearmanHThree}{0.1155 $\pm$ 0.1160}
+\newcommand{\EngineTwoBLEUAURA}{0.0000}
+\newcommand{\EngineTwoBLEUFT}{0.0000}
+\newcommand{\EngineTwoBLEUZeroShot}{0.0108}
+\newcommand{\EngineTwoCosineAURA}{not\_evaluated}
+\newcommand{\EngineTwoCosineFT}{not\_evaluated}
+\newcommand{\EngineTwoCosineZeroShot}{not\_evaluated}
+\newcommand{\EngineTwoPerplexityAURA}{29.24}
+\newcommand{\EngineTwoPerplexityFT}{29.24}
+\newcommand{\EngineTwoPerplexityZeroShot}{33.63}
+\newcommand{\EngineTwoRougeLAURA}{0.0854}
+\newcommand{\EngineTwoRougeLFT}{0.0962}
+\newcommand{\EngineTwoRougeLZeroShot}{0.1282}
+\newcommand{\GRUAUROCHOne}{0.696 $\pm$ 0.011}
+\newcommand{\GRUAUROCHThree}{0.590 $\pm$ 0.041}
+\newcommand{\GRUFOneHOne}{0.6217 $\pm$ 0.0249}
+\newcommand{\GRUFOneHThree}{0.2933 $\pm$ 0.1134}
+\newcommand{\GRUMAEHOne}{0.5896 $\pm$ 0.0048}
+\newcommand{\GRUMAEHThree}{0.6371 $\pm$ 0.0054}
+\newcommand{\GRUPrecisionHOne}{0.6050 $\pm$ 0.0213}
+\newcommand{\GRUPrecisionHThree}{0.6106 $\pm$ 0.1269}
+\newcommand{\GRUPredPosHOne}{85.6}
+\newcommand{\GRUPredPosHThree}{29.2}
+\newcommand{\GRURecallHOne}{0.6395 $\pm$ 0.0307}
+\newcommand{\GRURecallHThree}{0.2130 $\pm$ 0.1153}
+\newcommand{\GRURmseHOne}{0.7499 $\pm$ 0.0051}
+\newcommand{\GRURmseHThree}{0.8210 $\pm$ 0.0063}
+\newcommand{\GRURtwoHOne}{0.0941 $\pm$ 0.0124}
+\newcommand{\GRURtwoHThree}{$-0.0709$ $\pm$ 0.0164}
+\newcommand{\GRUSpearmanHOne}{0.4399 $\pm$ 0.0215}
+\newcommand{\GRUSpearmanHThree}{0.1950 $\pm$ 0.0824}
+\newcommand{\LSTMAUROCHOne}{0.674 $\pm$ 0.006}
+\newcommand{\LSTMAUROCHThree}{0.587 $\pm$ 0.028}
+\newcommand{\LSTMFOneHOne}{0.5696 $\pm$ 0.0159}
+\newcommand{\LSTMFOneHThree}{0.3475 $\pm$ 0.1680}
+\newcommand{\LSTMMAEHOne}{0.5865 $\pm$ 0.0039}
+\newcommand{\LSTMMAEHThree}{0.6404 $\pm$ 0.0045}
+\newcommand{\LSTMPrecisionHOne}{0.5845 $\pm$ 0.0176}
+\newcommand{\LSTMPrecisionHThree}{0.5843 $\pm$ 0.1457}
+\newcommand{\LSTMPredPosHOne}{77}
+\newcommand{\LSTMPredPosHThree}{34.6}
+\newcommand{\LSTMRecallHOne}{0.5556 $\pm$ 0.0151}
+\newcommand{\LSTMRecallHThree}{0.2338 $\pm$ 0.1918}
+\newcommand{\LSTMRmseHOne}{0.7516 $\pm$ 0.0066}
+\newcommand{\LSTMRmseHThree}{0.8245 $\pm$ 0.0082}
+\newcommand{\LSTMRtwoHOne}{0.0899 $\pm$ 0.0161}
+\newcommand{\LSTMRtwoHThree}{$-0.0801$ $\pm$ 0.0215}
+\newcommand{\LSTMSpearmanHOne}{0.4194 $\pm$ 0.0139}
+\newcommand{\LSTMSpearmanHThree}{0.1791 $\pm$ 0.0261}
+\newcommand{\MeanAUROCHOne}{0.500 $\pm$ 0.000}
+\newcommand{\MeanAUROCHThree}{0.500 $\pm$ 0.000}
 \newcommand{\MeanMAEHOne}{0.6392 $\pm$ 0.0000}
-\newcommand{\TwinTSTRMSEHOne}{0.4366 $\pm$ 0.0074}
-\newcommand{\PersistenceRMSEHOne}{0.4429 $\pm$ 0.0000}
-\newcommand{\RidgeRMSEHOne}{0.4406 $\pm$ 0.0000}
-\newcommand{\TwinTSTRtwoHOne}{0.6928 $\pm$ 0.0105}
-\newcommand{\PersistenceRtwoHOne}{0.6840 $\pm$ 0.0000}
-\newcommand{\RidgeRtwoHOne}{0.6872 $\pm$ 0.0000}
-\newcommand{\TwinTSTSpearmanHOne}{0.8038 $\pm$ 0.0042}
-\newcommand{\PersistenceSpearmanHOne}{0.8007 $\pm$ 0.0000}
-\newcommand{\RidgeSpearmanHOne}{0.8084 $\pm$ 0.0000}
-\newcommand{\TwinTSTAUROCHOne}{0.874 $\pm$ 0.003}
-\newcommand{\PersistenceAUROCHOne}{0.872 $\pm$ 0.000}
-\newcommand{\RidgeAUROCHOne}{0.870 $\pm$ 0.000}
-\newcommand{\TwinTSTFOneHOne}{0.7889 $\pm$ 0.0032}
-\newcommand{\PersistenceFOneHOne}{0.8023 $\pm$ 0.0000}
-\newcommand{\TwinTSTPrecisionHOne}{0.7144 $\pm$ 0.0123}
-\newcommand{\PersistencePrecisionHOne}{0.7582 $\pm$ 0.0000}
-\newcommand{\TwinTSTRecallHOne}{0.8815 $\pm$ 0.0207}
-\newcommand{\PersistenceRecallHOne}{0.8519 $\pm$ 0.0000}
-
-% ----- H = 3 days ----------------------------------------------------------
-\newcommand{\TwinTSTMAEHThree}{0.5556 $\pm$ 0.0100}
-\newcommand{\PersistenceMAEHThree}{0.4940 $\pm$ 0.0000}
-\newcommand{\RidgeMAEHThree}{0.5574 $\pm$ 0.0000}
-\newcommand{\GRUMAEHThree}{0.6371 $\pm$ 0.0050}
-\newcommand{\LSTMMAEHThree}{0.6404 $\pm$ 0.0050}
-\newcommand{\DLinearMAEHThree}{0.6445 $\pm$ 0.0170}
 \newcommand{\MeanMAEHThree}{0.6511 $\pm$ 0.0000}
-\newcommand{\TwinTSTRtwoHThree}{0.2213 $\pm$ TBD}
-\newcommand{\PersistenceRtwoHThree}{0.2835 $\pm$ 0.0000}
-\newcommand{\RidgeRtwoHThree}{0.2378 $\pm$ 0.0000}
-\newcommand{\TwinTSTSpearmanHThree}{0.489 $\pm$ TBD}
-\newcommand{\PersistenceSpearmanHThree}{0.578 $\pm$ 0.0000}
-\newcommand{\TwinTSTAUROCHThree}{0.711 $\pm$ TBD}
-\newcommand{\PersistenceAUROCHThree}{0.770 $\pm$ 0.000}
-\newcommand{\RidgeAUROCHThree}{0.744 $\pm$ 0.000}
-\newcommand{\TwinTSTFOneHThree}{0.6458 $\pm$ TBD}
-\newcommand{\PersistenceFOneHThree}{0.7030 $\pm$ 0.0000}
-\newcommand{\TwinTSTPrecisionHThree}{TBD $\pm$ TBD}
-\newcommand{\TwinTSTRecallHThree}{TBD $\pm$ TBD}
-
-% ----- window counts --------------------------------------------------------
-\newcommand{\WindowsTrainHOne}{870}
-\newcommand{\WindowsValHOne}{187}
-\newcommand{\WindowsTestHOne}{187}
-\newcommand{\WindowsTrainHThree}{830}
-\newcommand{\WindowsValHThree}{180}
-\newcommand{\WindowsTestHThree}{176}
-\newcommand{\NObservations}{1447}
+\newcommand{\MeanPredPosHOne}{0}
+\newcommand{\MeanPredPosHThree}{0}
+\newcommand{\MeanRecallHOne}{0.0000 $\pm$ 0.0000}
+\newcommand{\MeanRecallHThree}{0.0000 $\pm$ 0.0000}
+\newcommand{\MeanRmseHOne}{0.8325 $\pm$ 0.0000}
+\newcommand{\MeanRmseHThree}{0.8398 $\pm$ 0.0000}
+\newcommand{\MeanRtwoHOne}{$-0.1163$ $\pm$ 0.0000}
+\newcommand{\MeanRtwoHThree}{$-0.1204$ $\pm$ 0.0000}
 \newcommand{\NParticipants}{29}
+\newcommand{\NegativesHOne}{106}
+\newcommand{\NegativesHThree}{99}
+\newcommand{\PersistenceAUROCHOne}{0.872 $\pm$ 0.000}
+\newcommand{\PersistenceAUROCHThree}{0.770 $\pm$ 0.000}
+\newcommand{\PersistenceFOneHOne}{0.8023 $\pm$ 0.0000}
+\newcommand{\PersistenceFOneHThree}{0.7030 $\pm$ 0.0000}
+\newcommand{\PersistenceFnHOne}{12}
+\newcommand{\PersistenceFnHThree}{19}
+\newcommand{\PersistenceFpHOne}{22}
+\newcommand{\PersistenceFpHThree}{30}
+\newcommand{\PersistenceMAEHOne}{0.3202 $\pm$ 0.0000}
+\newcommand{\PersistenceMAEHThree}{0.4940 $\pm$ 0.0000}
+\newcommand{\PersistencePrecisionHOne}{0.7582 $\pm$ 0.0000}
+\newcommand{\PersistencePrecisionHThree}{0.6591 $\pm$ 0.0000}
+\newcommand{\PersistencePredPosHOne}{91}
+\newcommand{\PersistencePredPosHThree}{88}
+\newcommand{\PersistenceRecallHOne}{0.8519 $\pm$ 0.0000}
+\newcommand{\PersistenceRecallHThree}{0.7532 $\pm$ 0.0000}
+\newcommand{\PersistenceRmseHOne}{0.4429 $\pm$ 0.0000}
+\newcommand{\PersistenceRmseHThree}{0.6716 $\pm$ 0.0000}
+\newcommand{\PersistenceRtwoHOne}{0.6840 $\pm$ 0.0000}
+\newcommand{\PersistenceRtwoHThree}{0.2835 $\pm$ 0.0000}
+\newcommand{\PersistenceSpearmanHOne}{0.8007 $\pm$ 0.0000}
+\newcommand{\PersistenceSpearmanHThree}{0.5781 $\pm$ 0.0000}
+\newcommand{\PersistenceTpHOne}{69}
+\newcommand{\PersistenceTpHThree}{58}
+\newcommand{\PositivesHOne}{81}
+\newcommand{\PositivesHThree}{77}
+\newcommand{\RidgeAUROCHOne}{0.870 $\pm$ 0.000}
+\newcommand{\RidgeAUROCHThree}{0.744 $\pm$ 0.000}
+\newcommand{\RidgeFOneHOne}{0.7753 $\pm$ 0.0000}
+\newcommand{\RidgeFOneHThree}{0.6705 $\pm$ 0.0000}
+\newcommand{\RidgeMAEHOne}{0.3566 $\pm$ 0.0000}
+\newcommand{\RidgeMAEHThree}{0.5574 $\pm$ 0.0000}
+\newcommand{\RidgePrecisionHOne}{0.7113 $\pm$ 0.0000}
+\newcommand{\RidgePrecisionHThree}{0.5960 $\pm$ 0.0000}
+\newcommand{\RidgePredPosHOne}{97}
+\newcommand{\RidgePredPosHThree}{99}
+\newcommand{\RidgeRecallHOne}{0.8519 $\pm$ 0.0000}
+\newcommand{\RidgeRecallHThree}{0.7662 $\pm$ 0.0000}
+\newcommand{\RidgeRmseHOne}{0.4406 $\pm$ 0.0000}
+\newcommand{\RidgeRmseHThree}{0.6927 $\pm$ 0.0000}
+\newcommand{\RidgeRtwoHOne}{0.6872 $\pm$ 0.0000}
+\newcommand{\RidgeRtwoHThree}{0.2378 $\pm$ 0.0000}
+\newcommand{\RidgeSpearmanHOne}{0.8084 $\pm$ 0.0000}
+\newcommand{\RidgeSpearmanHThree}{0.5616 $\pm$ 0.0000}
 \newcommand{\RiskThresholdHOne}{0.0868}
 \newcommand{\RiskThresholdHThree}{0.0826}
-
-% ----- ablations (H = 1, twin_tst) ------------------------------------------
-\newcommand{\AblSleepTSTMAE}{0.3510}
-\newcommand{\AblSleepTSTRtwo}{0.6950}
-\newcommand{\AblScreenTSTMAE}{0.3480}
-\newcommand{\AblScreenTSTRtwo}{0.6967}
-\newcommand{\AblSocialTSTMAE}{0.3526}
-\newcommand{\AblSocialTSTRtwo}{0.6874}
-\newcommand{\AblLagsTSTMAE}{0.5812}
-\newcommand{\AblLagsTSTRtwo}{0.1252}
-
-% ----- v1 cold-start reference (executed 2026-11-05, same corpus) -----------
-\newcommand{\ColdStartRTwoMin}{$-0.052$}
-\newcommand{\ColdStartRTwoMax}{$-0.068$}
-\newcommand{\ColdStartMAELow}{1.088}
-\newcommand{\ColdStartMAEHigh}{1.096}
-\newcommand{\ColdStartWindows}{784}
-\newcommand{\ColdStartTestParticipants}{8}
-
-% ----- Engine II (fill from results/engine2_arms/arm_comparison.json) -------
-\newcommand{\EngineTwoPerplexityZeroShot}{33.63}
-\newcommand{\EngineTwoPerplexityFT}{29.24}
-\newcommand{\EngineTwoBLEUZeroShot}{0.0108}
-\newcommand{\EngineTwoBLEUFT}{0.0000}
-\newcommand{\EngineTwoBLEUAURA}{0.0000}
-\newcommand{\EngineTwoRougeLZeroShot}{0.1282}
-\newcommand{\EngineTwoRougeLFT}{0.0962}
-\newcommand{\EngineTwoRougeLAURA}{0.0854}
-\newcommand{\EngineTwoCosineZeroShot}{not\_evaluated}
-\newcommand{\EngineTwoCosineFT}{not\_evaluated}
-\newcommand{\EngineTwoCosineAURA}{not\_evaluated}
-\newcommand{\EngineTwoPerplexityAURA}{29.24}
+\newcommand{\TwinTSTAUROCGainHOne}{0.002}
+\newcommand{\TwinTSTAUROCHOne}{0.874 $\pm$ 0.003}
+\newcommand{\TwinTSTAUROCHThree}{0.741 $\pm$ 0.029}
+\newcommand{\TwinTSTFOneHOne}{0.7889 $\pm$ 0.0032}
+\newcommand{\TwinTSTFOneHThree}{0.6458 $\pm$ 0.0289}
+\newcommand{\TwinTSTFnHOne}{9.6}
+\newcommand{\TwinTSTFnHThree}{26.4}
+\newcommand{\TwinTSTFpHOne}{28.6}
+\newcommand{\TwinTSTFpHThree}{29.2}
+\newcommand{\TwinTSTMAEHOne}{0.3497 $\pm$ 0.0070}
+\newcommand{\TwinTSTMAEHThree}{0.5556 $\pm$ 0.0101}
+\newcommand{\TwinTSTMaeGapHOne}{$+$0.0295}
+\newcommand{\TwinTSTMaeGapHThree}{$+$0.0616}
+\newcommand{\TwinTSTPrecisionHOne}{0.7144 $\pm$ 0.0123}
+\newcommand{\TwinTSTPrecisionHThree}{0.6364 $\pm$ 0.0459}
+\newcommand{\TwinTSTPredPosHOne}{100}
+\newcommand{\TwinTSTPredPosHThree}{79.8}
+\newcommand{\TwinTSTRecallHOne}{0.8815 $\pm$ 0.0207}
+\newcommand{\TwinTSTRecallHThree}{0.6571 $\pm$ 0.0269}
+\newcommand{\TwinTSTRmseGainHOne}{0.0063}
+\newcommand{\TwinTSTRmseHOne}{0.4366 $\pm$ 0.0074}
+\newcommand{\TwinTSTRmseHThree}{0.7053 $\pm$ 0.0082}
+\newcommand{\TwinTSTRtwoGainHOne}{$+$0.0088}
+\newcommand{\TwinTSTRtwoGainHThree}{$-$0.0737}
+\newcommand{\TwinTSTRtwoHOne}{0.6928 $\pm$ 0.0105}
+\newcommand{\TwinTSTRtwoHThree}{0.2097 $\pm$ 0.0184}
+\newcommand{\TwinTSTSpearmanHOne}{0.8038 $\pm$ 0.0042}
+\newcommand{\TwinTSTSpearmanHThree}{0.5450 $\pm$ 0.0468}
+\newcommand{\TwinTSTTpHOne}{71.4}
+\newcommand{\TwinTSTTpHThree}{50.6}
+\newcommand{\WindowsTestHOne}{187}
+\newcommand{\WindowsTestHThree}{176}
+\newcommand{\WindowsTrainHOne}{870}
+\newcommand{\WindowsTrainHThree}{830}
+\newcommand{\WindowsValHOne}{187}
+\newcommand{\WindowsValHThree}{180}
