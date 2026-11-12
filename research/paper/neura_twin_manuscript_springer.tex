@@ -151,7 +151,7 @@
 % --- Risk thresholds and corpus fingerprint (from the v2 artefacts) ---
 \newcommand{\RiskThresholdHOne}{0.0868}
 \newcommand{\RiskThresholdHThree}{0.0826}
-\newcommand{\CorpusFingerprint}{c195c4cb761625d91be63d2bdb13f1f2373c0d5e2900a2ba4af1dea419f49cb8}
+\newcommand{\CorpusFingerprint}{c195c4cb\allowbreak 761625d9\allowbreak 1be63d2b\allowbreak db13f1f2\allowbreak 373c0d5e\allowbreak 2900a2ba\allowbreak 4af1dea4\allowbreak 19f49cb8}
 
 % --- Twin-vs-persistence deltas quoted in RESULTS_SUMMARY.md ---
 \newcommand{\TwinTSTRtwoGainHOne}{$+$0.0088}
@@ -243,7 +243,7 @@
 \maketitle
 
 \begin{abstract}
-Smartphone telemetry provides a continuous, passive behavioural record, yet screening instruments such as the PHQ-4 are administered episodically; the state of a participant between assessments is not measured by anything. This paper reports an executed two-act study on one real corpus --- the public StudentLife mirror (\NParticipants{} students, 1447 participant-day observations) --- on the problem of predicting a cumulative screening-outcome index from behavioural telemetry. The task is screening-outcome prediction; it is not a clinical diagnosis and not fatigue forecasting. The first act executed a cross-participant cold-start formulation (784 windows, 400/90/294 train/validation/test, provenance gate 0 errors and 0 warnings, five seeds) and produced a clean null: across the model suite, MAE stayed within 1.088--1.096, $R^2$ between $-0.068$ and $-0.052$, and Spearman correlation between $-0.090$ and $+0.094$. The second act, adopted openly after that inspection and frozen before any new test evaluation, reformulates the estimand as a personalised digital twin: per-participant chronological calibration on the first 70\% of each timeline; a causal 3-day exponentially weighted index ($\alpha = 0.5$) over calibration-z-scored stress and sleep deficit as the regression target; a top-tertile high-risk label; autoregressive lags $y_{t-1},y_{t-2},y_{t-3}$ with rolling statistics; and $W=7$, stride-1 windows built with causal forward-fill and missingness masks, every normalisation statistic and threshold fitted on the calibration segment only. The proposed model, \texttt{twin\_tst}, combines per-window reversible instance normalisation with a persistence-residual head whose linear anchor is frozen at a closed-form ridge warm start, so persistence is a nested null the encoder can only improve upon with validation approval. At horizon $H=1$ the reformulation unlocks $R^2$ from $-0.05$ to \TwinTSTRtwoHOne, and \texttt{twin\_tst} is the best of seven models on $R^2$, RMSE, and high-risk screening AUROC (\TwinTSTAUROCHOne), while the persistence null retains the lowest MAE and leads on every metric at $H=3$ --- a split verdict reported as executed. The controlled comparison of the two estimands on one corpus, and the identification of autoregressive state as the carrier of the unlocked signal, are the paper's methodological contributions.
+Smartphone telemetry provides a continuous, passive behavioural record, yet screening instruments such as the PHQ-4 are administered episodically; the state of a participant between assessments is not measured by anything. This paper reports an executed two-act study on one real corpus --- the public StudentLife mirror (\NParticipants{} students, 1447 participant-day observations) --- on the problem of predicting a cumulative screening-outcome index from behavioural telemetry. The task is screening-outcome prediction; it is not a clinical diagnosis and not fatigue forecasting. The first act executed a cross-participant cold-start formulation (784 windows, 400/90/294 train/validation/test, provenance gate 0 errors and 0 warnings, five seeds) and produced a clean null: across the model suite, MAE stayed within 1.088--1.096, $R^2$ between $-0.068$ and $-0.052$, and Spearman correlation between $-0.090$ and $+0.094$. The second act, adopted openly after that inspection and frozen before any new test evaluation, reformulates the estimand as a personalised digital twin: per-participant chronological calibration on the first 70\% of each timeline; a causal 3-day exponentially weighted index ($\alpha = 0.5$) over calibration-z-scored stress and sleep deficit as the regression target; a top-tertile high-risk label; autoregressive lags $y_{t-1},y_{t-2},y_{t-3}$ with rolling statistics; and $W=7$, stride-1 windows built with causal forward-fill and missingness masks, every normalisation statistic and threshold fitted on the calibration segment only. The proposed model, \texttt{twin\_\allowbreak tst}, combines per-window reversible instance normalisation with a persistence-residual head whose linear anchor is frozen at a closed-form ridge warm start, so persistence is a nested null the encoder can only improve upon with validation approval. At horizon $H=1$ the reformulation unlocks $R^2$ from $-0.05$ to \TwinTSTRtwoHOne, and \texttt{twin\_\allowbreak tst} is the best of seven models on $R^2$, RMSE, and high-risk screening AUROC (\TwinTSTAUROCHOne), while the persistence null retains the lowest MAE and leads on every metric at $H=3$ --- a split verdict reported as executed. The controlled comparison of the two estimands on one corpus, and the identification of autoregressive state as the carrier of the unlocked signal, are the paper's methodological contributions.
 \end{abstract}
 
 \keywords{digital twin, smartphone telemetry, screening-outcome prediction, time-series forecasting, persistence baseline, StudentLife}
@@ -261,9 +261,9 @@ The first act (formulation v1) posed the task as a cross-participant cold start:
 
 The second act (formulation v2, adopted by decision D-22 after the v1 test evaluation was inspected, and stated in full before any v2 test evaluation was inspected) changes the estimand to a \emph{personalised digital twin}: a model calibrated to one participant over that participant's own history, evaluated on that participant's own future. The regression target is a causal, cumulative index --- a 3-day exponentially weighted moving average with $\alpha = 0.5$ over calibration-z-scored stress and sleep deficit --- constructed from the corpus's own fields. The classification target marks the top tertile of that index using a threshold fitted on calibration windows only. Inputs combine $W=7$-day stride-1 behavioural windows (causally forward-filled, with per-channel missingness masks) with autoregressive lags $y_{t-1},y_{t-2},y_{t-3}$ and rolling statistics. Generalisation is demanded across time within a participant, not across participants.
 
-The proposed architecture, \texttt{twin\_tst}, is deliberately constrained: reversible instance normalisation per window \cite{kim2021revin}, a small transformer encoder \cite{vaswani2017attention,nie2023patchtst}, and a persistence-residual head whose linear anchor path is frozen at a closed-form ridge warm start and whose encoder contribution is gated by a zero-initialised scalar $\gamma$. At initialisation the model is exactly the warm-started linear forecaster; persistence is a nested null, and the encoder can only add what validation approves.
+The proposed architecture, \texttt{twin\_\allowbreak tst}, is deliberately constrained: reversible instance normalisation per window \cite{kim2021revin}, a small transformer encoder \cite{vaswani2017attention,nie2023patchtst}, and a persistence-residual head whose linear anchor path is frozen at a closed-form ridge warm start and whose encoder contribution is gated by a zero-initialised scalar $\gamma$. At initialisation the model is exactly the warm-started linear forecaster; persistence is a nested null, and the encoder can only add what validation approves.
 
-The headline results are as follows, and they are mixed. The reformulation unlocked substantial signal: persistence alone reaches $R^2 =$ \PersistenceRtwoHOne at horizon $H=1$ on a corpus where the cold-start suite reached $R^2 \approx -0.05$. The proposed \texttt{twin\_tst} is the best of seven models on $R^2$ (\TwinTSTRtwoHOne), RMSE (\TwinTSTRmseHOne), and high-risk screening AUROC (\TwinTSTAUROCHOne) at $H=1$, with a genuine but small residual gain over the persistence null on those metrics; the persistence null nevertheless retains the lowest MAE at both horizons and leads on every metric at $H=3$. Feature ablations show that the signal is carried almost entirely by the autoregressive state: removing the lagged target collapses $R^2$ from \TwinTSTRtwoHOne to \AblLagsTSTRtwo, while removing any behavioural channel moves MAE by at most \AblSocialDeltaMae. Section~\ref{sec:discussion} reads this honestly: a cumulative EWMA index is highly autocorrelated, so persistence is the dominant null, and the transformer's contribution to it is real but modest.
+The headline results are as follows, and they are mixed. The reformulation unlocked substantial signal: persistence alone reaches $R^2 =$ \PersistenceRtwoHOne{} at horizon $H=1$ on a corpus where the cold-start suite reached $R^2 \approx -0.05$. The proposed \texttt{twin\_\allowbreak tst} is the best of seven models on $R^2$ (\TwinTSTRtwoHOne), RMSE (\TwinTSTRmseHOne), and high-risk screening AUROC (\TwinTSTAUROCHOne) at $H=1$, with a genuine but small residual gain over the persistence null on those metrics; the persistence null nevertheless retains the lowest MAE at both horizons and leads on every metric at $H=3$. Feature ablations show that the signal is carried almost entirely by the autoregressive state: removing the lagged target collapses $R^2$ from \TwinTSTRtwoHOne{} to \AblLagsTSTRtwo, while removing any behavioural channel moves MAE by at most \AblSocialDeltaMae. Section~\ref{sec:discussion} reads this honestly: a cumulative EWMA index is highly autocorrelated, so persistence is the dominant null, and the transformer's contribution to it is real but modest.
 
 The contributions of this paper are:
 
@@ -275,7 +275,7 @@ The contributions of this paper are:
 \item \textbf{An honest reading of what the twin does and does not add}, and a couched description of the language-model engine whose automatic metrics are placeholders until their arm run executes (Sections~\ref{sec:discussion}, \ref{sec:engine2}, and~\ref{sec:limitations}).
 \end{enumerate}
 
-Throughout, the task is \emph{screening-outcome prediction}. The constructed indices (\texttt{burnout\_index}, \texttt{burnout\_risk}) are research indices computed from the corpus's own stress and sleep fields; they are not validated clinical instruments, and no claim of diagnosis, of clinical risk estimation, or of prevention is made anywhere in this paper. ``Digital twin'' describes the personalised, longitudinally calibrated estimand; it is not a claim of physiological fidelity.
+Throughout, the task is \emph{screening-outcome prediction}. The constructed indices (\texttt{burnout\_\allowbreak index}, \texttt{burnout\_\allowbreak risk}) are research indices computed from the corpus's own stress and sleep fields; they are not validated clinical instruments, and no claim of diagnosis, of clinical risk estimation, or of prevention is made anywhere in this paper. ``Digital twin'' describes the personalised, longitudinally calibrated estimand; it is not a claim of physiological fidelity.
 
 Section~\ref{sec:related} reviews related work. Section~\ref{sec:formulation} states both formulations. Section~\ref{sec:architecture} describes the architecture and baselines. Section~\ref{sec:setup} gives the experimental setup. Section~\ref{sec:results} reports results. Section~\ref{sec:discussion} discusses. Section~\ref{sec:engine2} describes Engine~II. Section~\ref{sec:limitations} lists limitations, and Section~\ref{sec:conclusion} concludes.
 
@@ -307,7 +307,7 @@ Engine~II (Section~\ref{sec:engine2}) fine-tunes an instruction-tuned 8B-paramet
 \section{Problem formulation}
 \label{sec:formulation}
 
-This section states both estimands. They are different estimands on the same corpus: every artefact labels its estimand (\texttt{cold\_start\_v1} or \texttt{personalised\_v2}), and the two are reported side by side, never pooled, averaged, or differenced as if they were one estimand.
+This section states both estimands. They are different estimands on the same corpus: every artefact labels its estimand (\texttt{cold\_\allowbreak start\_\allowbreak v1} or \texttt{personalised\_\allowbreak v2}), and the two are reported side by side, never pooled, averaged, or differenced as if they were one estimand.
 
 \subsection{The v1 cold-start estimand and its executed null}
 \label{sec:coldstart}
@@ -331,14 +331,14 @@ Two things must be distinguished, following the amendment's own analysis. The \e
 
 \paragraph{Targets.} Two targets are defined per participant-day.
 
-\emph{Regression target} (\texttt{burnout\_index}). A causal 3-day exponentially weighted moving average with $\alpha = 0.5$ over per-participant-normalised components. With calibration-segment statistics $\mu^{\mathrm{stress}}_i, \sigma^{\mathrm{stress}}_i$ and $\mu^{\mathrm{sleep}}_i, \sigma^{\mathrm{sleep}}_i$ (mean and sample standard deviation over the participant's first 70\% of days, the calibration segment $C_i$),
+\emph{Regression target} (\texttt{burnout\_\allowbreak index}). A causal 3-day exponentially weighted moving average with $\alpha = 0.5$ over per-participant-normalised components. With calibration-segment statistics $\mu^{\mathrm{stress}}_i, \sigma^{\mathrm{stress}}_i$ and $\mu^{\mathrm{sleep}}_i, \sigma^{\mathrm{sleep}}_i$ (mean and sample standard deviation over the participant's first 70\% of days, the calibration segment $C_i$),
 \begin{equation}
 s^{\mathrm{stress}}_{i,d} = \frac{x^{\mathrm{stress}}_{i,d} - \mu^{\mathrm{stress}}_i}{\sigma^{\mathrm{stress}}_i},
 \qquad
 s^{\mathrm{sleep}}_{i,d} = -\,\frac{x^{\mathrm{sleep}}_{i,d} - \mu^{\mathrm{sleep}}_i}{\sigma^{\mathrm{sleep}}_i},
 \label{eq:components}
 \end{equation}
-where the sleep component is the \emph{sleep deficit}: positive when the participant slept less than their calibration-segment usual sleep. A mood term (inversely z-scored against the calibration segment) is included \emph{only when the corpus carries a mood column} (candidates tried, most specific first: \texttt{mood}, \texttt{pams\_mean}, \texttt{pams}, \texttt{focus\_mean}, \texttt{focus}). The public mirror's aggregated CSVs carry stress and sleep but no mood column, so on this corpus the mood term is absent; it is not imputed, simulated, or silently renamed --- the artefact records \texttt{used\_mood\_key: null}, and the index is a two-component index on this corpus (documented limitation, Section~\ref{sec:limitations}). The daily composite is the mean of the available normalised components (missing components are skipped and the weights renormalise),
+where the sleep component is the \emph{sleep deficit}: positive when the participant slept less than their calibration-segment usual sleep. A mood term (inversely z-scored against the calibration segment) is included \emph{only when the corpus carries a mood column} (candidates tried, most specific first: \texttt{mood}, \texttt{pams\_\allowbreak mean}, \texttt{pams}, \texttt{focus\_\allowbreak mean}, \texttt{focus}). The public mirror's aggregated CSVs carry stress and sleep but no mood column, so on this corpus the mood term is absent; it is not imputed, simulated, or silently renamed --- the artefact records \texttt{used\_\allowbreak mood\_\allowbreak key: null}, and the index is a two-component index on this corpus (documented limitation, Section~\ref{sec:limitations}). The daily composite is the mean of the available normalised components (missing components are skipped and the weights renormalise),
 \begin{equation}
 s_{i,d} = \frac{1}{|K_{i,d}|} \sum_{k \in K_{i,d}} s^{k}_{i,d},
 \label{eq:composite}
@@ -355,7 +355,7 @@ I_{i,d} = \sum_{k \ge 0} \alpha (1-\alpha)^{k}\, s_{i,d-k} = \sum_{k \ge 0} 0.5^
 \end{equation}
 so day $d$ carries weight $0.5$, day $d-1$ weight $0.25$, day $d-2$ weight $0.125$: the ``3-day'' effective memory places $87.5\%$ of the weight on the last three days with evidence. The recursion is \emph{causal}: the index of day $d$ uses only days $\le d$.
 
-\emph{Classification target} (\texttt{burnout\_risk}). The high-risk label marks days whose cumulative index lies in the top tertile: $r_{i,d} = \mathbf{1}[ I_{i,d} > \tau ]$, where the threshold $\tau$ is the $66.7$th-percentile value of the true index over the calibration (train) windows, fitted once per horizon on calibration data only, recorded in the artefact ($\tau =$ \RiskThresholdHOne at $H=1$; $\tau =$ \RiskThresholdHThree at $H=3$), and applied unchanged to validation and test. Validation and test labels are never refit.
+\emph{Classification target} (\texttt{burnout\_\allowbreak risk}). The high-risk label marks days whose cumulative index lies in the top tertile: $r_{i,d} = \mathbf{1}[ I_{i,d} > \tau ]$, where the threshold $\tau$ is the $66.7$th-percentile value of the true index over the calibration (train) windows, fitted once per horizon on calibration data only, recorded in the artefact ($\tau =$ \RiskThresholdHOne{} at $H=1$; $\tau =$ \RiskThresholdHThree{} at $H=3$), and applied unchanged to validation and test. Validation and test labels are never refit.
 
 \paragraph{Windows.} Lookback $W = 7$ days, stride 1; every valid (lookback, future-target) pair becomes a window. A window with cutoff $t$ and horizon $H$ predicts the index on $t + H$. Within a window:
 
@@ -383,7 +383,7 @@ The flat feature vector is channel-major: $C \cdot W$ channel values, $C \cdot W
 
 One additional implementation rule matters for the architecture: the persistence anchor column $y_{t-1}$ passes through the train-fitted feature standardisation \emph{untouched}, in raw index units, because the persistence-residual head adds it in index units --- a standardised anchor would change units under the skip connection and the model could not even represent persistence.
 
-\paragraph{Scope wording.} \texttt{burnout\_index} and \texttt{burnout\_risk} are constructed research indices computed from the corpus's own stress and sleep fields. They are not validated clinical instruments, and the project's terminology discipline (decision D-01) applies unchanged: no diagnosis, no clinical risk estimation, no prevention claim. ``Digital twin'' describes the personalised, longitudinally calibrated estimand; it is not a claim of physiological fidelity.
+\paragraph{Scope wording.} \texttt{burnout\_\allowbreak index} and \texttt{burnout\_\allowbreak risk} are constructed research indices computed from the corpus's own stress and sleep fields. They are not validated clinical instruments, and the project's terminology discipline (decision D-01) applies unchanged: no diagnosis, no clinical risk estimation, no prevention claim. ``Digital twin'' describes the personalised, longitudinally calibrated estimand; it is not a claim of physiological fidelity.
 
 % ---------------------------------------------------------------------------
 \section{Architecture}
@@ -391,7 +391,7 @@ One additional implementation rule matters for the architecture: the persistence
 
 \subsection{Overview}
 
-\texttt{twin\_tst} --- the proposed model --- is a small transformer over the window with two components: reversible instance normalisation per window, and a persistence-residual head with a frozen, warm-started linear anchor. The v1 architecture is untouched and belongs to the comparison arm.
+\texttt{twin\_\allowbreak tst} --- the proposed model --- is a small transformer over the window with two components: reversible instance normalisation per window, and a persistence-residual head with a frozen, warm-started linear anchor. The v1 architecture is untouched and belongs to the comparison arm.
 
 \subsection{Reversible instance normalisation per window}
 
@@ -435,18 +435,18 @@ All models receive the same feature matrix, the same targets, the same split, an
 \item \textbf{\texttt{ridge}} --- closed-form ridge ($\lambda = 1$) on train-standardised features;
 \item \textbf{\texttt{gru}}, \textbf{\texttt{lstm}} --- recurrent baselines (hidden width 32; GRU \cite{cho2014gru}, LSTM \cite{hochreiter1997lstm}) over the per-day channel-plus-mask sequence;
 \item \textbf{\texttt{dlinear}} --- a linear probe in the spirit of Zeng et al.\ \cite{zeng2023dlinear}: a per-timestep linear aggregation over the channel-plus-mask sequence with a final-step readout;
-\item \textbf{\texttt{twin\_tst}} --- the proposed model.
+\item \textbf{\texttt{twin\_\allowbreak tst}} --- the proposed model.
 \end{itemize}
 
 % ---------------------------------------------------------------------------
 \section{Experimental setup}
 \label{sec:setup}
 
-\paragraph{Corpus and provenance.} The corpus is the public mirror of StudentLife \cite{wang2014studentlife}: \NParticipants{} students of the original 60-participant cohort, 1447 participant-day observations after ingest. The corpus fingerprint is \CorpusFingerprint; every v2 artefact records it, the estimand label \texttt{personalised\_digital\_twin}, the split label \texttt{per\_participant\_chronological\_calibration}, and the target-construction report. The v1 comparison arm was run on the same corpus through the same provenance gate, which reported 0 errors and 0 warnings with label \texttt{real} (decision D-14). Nothing in the training path downloads anything; all data and model acquisition goes through one explicit setup script (decision D-21).
+\paragraph{Corpus and provenance.} The corpus is the public mirror of StudentLife \cite{wang2014studentlife}: \NParticipants{} students of the original 60-participant cohort, 1447 participant-day observations after ingest. The corpus fingerprint is \CorpusFingerprint; every v2 artefact records it, the estimand label \texttt{personalised\_\allowbreak digital\_\allowbreak twin}, the split label \texttt{per\_\allowbreak participant\_\allowbreak chronological\_\allowbreak calibration}, and the target-construction report. The v1 comparison arm was run on the same corpus through the same provenance gate, which reported 0 errors and 0 warnings with label \texttt{real} (decision D-14). Nothing in the training path downloads anything; all data and model acquisition goes through one explicit setup script (decision D-21).
 
-\paragraph{Channels.} Eight verified behavioural channels are used: \texttt{sleep}, \texttt{physical\_activity}, \texttt{screen\_time}, \texttt{conversation}, \texttt{audio}, \texttt{phone\_charge}, \texttt{sms}, and \texttt{dark}. Within each window, channels are forward-filled causally (decision D-03: a leading gap stays missing), and each channel carries a missingness mask computed over the raw pre-fill values.
+\paragraph{Channels.} Eight verified behavioural channels are used: \texttt{sleep}, \texttt{physical\_\allowbreak activity}, \texttt{screen\_\allowbreak time}, \texttt{conversation}, \texttt{audio}, \texttt{phone\_\allowbreak charge}, \texttt{sms}, and \texttt{dark}. Within each window, channels are forward-filled causally (decision D-03: a leading gap stays missing), and each channel carries a missingness mask computed over the raw pre-fill values.
 
-\paragraph{Windows and split.} Lookback $W = 7$ days, stride 1, horizons $H \in \{1, 3\}$; the target is the cumulative index (or the frozen-threshold risk label) at the horizon day, strictly in the participant's future. The per-participant chronological 70/15/15 split yields, at $H=1$, \WindowsTrainHOne{} train / \WindowsValHOne{} validation / \WindowsTestHOne{} test windows; at $H=3$, \WindowsTrainHThree{} / \WindowsValHThree{} / \WindowsTestHThree. The risk threshold is the calibration top-tertile value of the true index: \RiskThresholdHOne at $H=1$ and \RiskThresholdHThree at $H=3$, fitted once per horizon on calibration windows only.
+\paragraph{Windows and split.} Lookback $W = 7$ days, stride 1, horizons $H \in \{1, 3\}$; the target is the cumulative index (or the frozen-threshold risk label) at the horizon day, strictly in the participant's future. The per-participant chronological 70/15/15 split yields, at $H=1$, \WindowsTrainHOne{} train / \WindowsValHOne{} validation / \WindowsTestHOne{} test windows; at $H=3$, \WindowsTrainHThree{} / \WindowsValHThree{} / \WindowsTestHThree. The risk threshold is the calibration top-tertile value of the true index: \RiskThresholdHOne{} at $H=1$ and \RiskThresholdHThree{} at $H=3$, fitted once per horizon on calibration windows only.
 
 \paragraph{Models and training budget.} All seven models of Section~\ref{sec:architecture} receive the same features, targets, split, and training budget: SmoothL1 loss ($\beta = 0.1$), AdamW (learning rate $10^{-3}$, weight decay $10^{-2}$), cosine-annealed learning rate, batch size 64, at most 30 epochs, early stopping with patience 6 on validation MAE, and checkpoint selection that includes the untouched warm start. Failed seeds are retained and reported.
 
@@ -475,24 +475,24 @@ All numbers in this section are mean $\pm$ across-seed standard deviation over f
 \multicolumn{5}{l}{\emph{(a) Horizon $H=1$}}\\
 Model & MAE & RMSE & $R^2$ & Spearman \\
 \midrule
-\texttt{twin\_tst} & \TwinTSTMAEHOne & \textbf{\TwinTSTRmseHOne} & \textbf{\TwinTSTRtwoHOne} & \TwinTSTSpearmanHOne \\
-\texttt{persistence} & \textbf{\PersistenceMAEHOne} & \PersistenceRmseHOne & \PersistenceRtwoHOne & \PersistenceSpearmanHOne \\
-\texttt{ridge} & \RidgeMAEHOne & \RidgeRmseHOne & \RidgeRtwoHOne & \textbf{\RidgeSpearmanHOne} \\
-\texttt{gru} & \GRUMAEHOne & \GRURmseHOne & \GRURtwoHOne & \GRUSpearmanHOne \\
-\texttt{lstm} & \LSTMMAEHOne & \LSTMRmseHOne & \LSTMRtwoHOne & \LSTMSpearmanHOne \\
-\texttt{dlinear} & \DLinearMAEHOne & \DLinearRmseHOne & \DLinearRtwoHOne & \DLinearSpearmanHOne \\
-\texttt{mean} & \MeanMAEHOne & \MeanRmseHOne & \MeanRtwoHOne & --- \\
+\texttt{twin\_\allowbreak tst} & \TwinTSTMAEHOne{} & \textbf{\TwinTSTRmseHOne} & \textbf{\TwinTSTRtwoHOne} & \TwinTSTSpearmanHOne{} \\
+\texttt{persistence} & \textbf{\PersistenceMAEHOne} & \PersistenceRmseHOne{} & \PersistenceRtwoHOne{} & \PersistenceSpearmanHOne{} \\
+\texttt{ridge} & \RidgeMAEHOne{} & \RidgeRmseHOne{} & \RidgeRtwoHOne{} & \textbf{\RidgeSpearmanHOne} \\
+\texttt{gru} & \GRUMAEHOne{} & \GRURmseHOne{} & \GRURtwoHOne{} & \GRUSpearmanHOne{} \\
+\texttt{lstm} & \LSTMMAEHOne{} & \LSTMRmseHOne{} & \LSTMRtwoHOne{} & \LSTMSpearmanHOne{} \\
+\texttt{dlinear} & \DLinearMAEHOne{} & \DLinearRmseHOne{} & \DLinearRtwoHOne{} & \DLinearSpearmanHOne{} \\
+\texttt{mean} & \MeanMAEHOne{} & \MeanRmseHOne{} & \MeanRtwoHOne{} & --- \\
 \midrule
 \multicolumn{5}{l}{\emph{(b) Horizon $H=3$}}\\
 Model & MAE & RMSE & $R^2$ & Spearman \\
 \midrule
-\texttt{twin\_tst} & \TwinTSTMAEHThree & \TwinTSTRmseHThree & \TwinTSTRtwoHThree & \TwinTSTSpearmanHThree \\
+\texttt{twin\_\allowbreak tst} & \TwinTSTMAEHThree{} & \TwinTSTRmseHThree{} & \TwinTSTRtwoHThree{} & \TwinTSTSpearmanHThree{} \\
 \texttt{persistence} & \textbf{\PersistenceMAEHThree} & \textbf{\PersistenceRmseHThree} & \textbf{\PersistenceRtwoHThree} & \textbf{\PersistenceSpearmanHThree} \\
-\texttt{ridge} & \RidgeMAEHThree & \RidgeRmseHThree & \RidgeRtwoHThree & \RidgeSpearmanHThree \\
-\texttt{gru} & \GRUMAEHThree & \GRURmseHThree & \GRURtwoHThree & \GRUSpearmanHThree \\
-\texttt{lstm} & \LSTMMAEHThree & \LSTMRmseHThree & \LSTMRtwoHThree & \LSTMSpearmanHThree \\
-\texttt{dlinear} & \DLinearMAEHThree & \DLinearRmseHThree & \DLinearRtwoHThree & \DLinearSpearmanHThree \\
-\texttt{mean} & \MeanMAEHThree & \MeanRmseHThree & \MeanRtwoHThree & --- \\
+\texttt{ridge} & \RidgeMAEHThree{} & \RidgeRmseHThree{} & \RidgeRtwoHThree{} & \RidgeSpearmanHThree{} \\
+\texttt{gru} & \GRUMAEHThree{} & \GRURmseHThree{} & \GRURtwoHThree{} & \GRUSpearmanHThree{} \\
+\texttt{lstm} & \LSTMMAEHThree{} & \LSTMRmseHThree{} & \LSTMRtwoHThree{} & \LSTMSpearmanHThree{} \\
+\texttt{dlinear} & \DLinearMAEHThree{} & \DLinearRmseHThree{} & \DLinearRtwoHThree{} & \DLinearSpearmanHThree{} \\
+\texttt{mean} & \MeanMAEHThree{} & \MeanRmseHThree{} & \MeanRtwoHThree{} & --- \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -508,24 +508,24 @@ Model & MAE & RMSE & $R^2$ & Spearman \\
 \multicolumn{6}{l}{\emph{(a) Horizon $H=1$}}\\
 Model & AUROC & F1 & Precision & Recall & Pred.\ pos. \\
 \midrule
-\texttt{twin\_tst} & \textbf{\TwinTSTAUROCHOne} & \TwinTSTFOneHOne & \TwinTSTPrecisionHOne & \textbf{\TwinTSTRecallHOne} & \TwinTSTPredPosHOne \\
-\texttt{persistence} & \PersistenceAUROCHOne & \textbf{\PersistenceFOneHOne} & \textbf{\PersistencePrecisionHOne} & \PersistenceRecallHOne & \PersistencePredPosHOne \\
-\texttt{ridge} & \RidgeAUROCHOne & \RidgeFOneHOne & \RidgePrecisionHOne & \RidgeRecallHOne & \RidgePredPosHOne \\
-\texttt{gru} & \GRUAUROCHOne & \GRUFOneHOne & \GRUPrecisionHOne & \GRURecallHOne & \GRUPredPosHOne \\
-\texttt{lstm} & \LSTMAUROCHOne & \LSTMFOneHOne & \LSTMPrecisionHOne & \LSTMRecallHOne & \LSTMPredPosHOne \\
-\texttt{dlinear} & \DLinearAUROCHOne & \DLinearFOneHOne & \DLinearPrecisionHOne & \DLinearRecallHOne & \DLinearPredPosHOne \\
-\texttt{mean} & \MeanAUROCHOne & --- & --- & \MeanRecallHOne & \MeanPredPosHOne \\
+\texttt{twin\_\allowbreak tst} & \textbf{\TwinTSTAUROCHOne} & \TwinTSTFOneHOne{} & \TwinTSTPrecisionHOne{} & \textbf{\TwinTSTRecallHOne} & \TwinTSTPredPosHOne{} \\
+\texttt{persistence} & \PersistenceAUROCHOne{} & \textbf{\PersistenceFOneHOne} & \textbf{\PersistencePrecisionHOne} & \PersistenceRecallHOne{} & \PersistencePredPosHOne{} \\
+\texttt{ridge} & \RidgeAUROCHOne{} & \RidgeFOneHOne{} & \RidgePrecisionHOne{} & \RidgeRecallHOne{} & \RidgePredPosHOne{} \\
+\texttt{gru} & \GRUAUROCHOne{} & \GRUFOneHOne{} & \GRUPrecisionHOne{} & \GRURecallHOne{} & \GRUPredPosHOne{} \\
+\texttt{lstm} & \LSTMAUROCHOne{} & \LSTMFOneHOne{} & \LSTMPrecisionHOne{} & \LSTMRecallHOne{} & \LSTMPredPosHOne{} \\
+\texttt{dlinear} & \DLinearAUROCHOne{} & \DLinearFOneHOne{} & \DLinearPrecisionHOne{} & \DLinearRecallHOne{} & \DLinearPredPosHOne{} \\
+\texttt{mean} & \MeanAUROCHOne{} & --- & --- & \MeanRecallHOne{} & \MeanPredPosHOne{} \\
 \midrule
 \multicolumn{6}{l}{\emph{(b) Horizon $H=3$}}\\
 Model & AUROC & F1 & Precision & Recall & Pred.\ pos. \\
 \midrule
-\texttt{twin\_tst} & \TwinTSTAUROCHThree & \TwinTSTFOneHThree & \TwinTSTPrecisionHThree & \TwinTSTRecallHThree & \TwinTSTPredPosHThree \\
-\texttt{persistence} & \textbf{\PersistenceAUROCHThree} & \textbf{\PersistenceFOneHThree} & \textbf{\PersistencePrecisionHThree} & \PersistenceRecallHThree & \PersistencePredPosHThree \\
-\texttt{ridge} & \RidgeAUROCHThree & \RidgeFOneHThree & \RidgePrecisionHThree & \textbf{\RidgeRecallHThree} & \RidgePredPosHThree \\
-\texttt{gru} & \GRUAUROCHThree & \GRUFOneHThree & \GRUPrecisionHThree & \GRURecallHThree & \GRUPredPosHThree \\
-\texttt{lstm} & \LSTMAUROCHThree & \LSTMFOneHThree & \LSTMPrecisionHThree & \LSTMRecallHThree & \LSTMPredPosHThree \\
-\texttt{dlinear} & \DLinearAUROCHThree & \DLinearFOneHThree & \DLinearPrecisionHThree & \DLinearRecallHThree & \DLinearPredPosHThree \\
-\texttt{mean} & \MeanAUROCHThree & --- & --- & \MeanRecallHThree & \MeanPredPosHThree \\
+\texttt{twin\_\allowbreak tst} & \TwinTSTAUROCHThree{} & \TwinTSTFOneHThree{} & \TwinTSTPrecisionHThree{} & \TwinTSTRecallHThree{} & \TwinTSTPredPosHThree{} \\
+\texttt{persistence} & \textbf{\PersistenceAUROCHThree} & \textbf{\PersistenceFOneHThree} & \textbf{\PersistencePrecisionHThree} & \PersistenceRecallHThree{} & \PersistencePredPosHThree{} \\
+\texttt{ridge} & \RidgeAUROCHThree{} & \RidgeFOneHThree{} & \RidgePrecisionHThree{} & \textbf{\RidgeRecallHThree} & \RidgePredPosHThree{} \\
+\texttt{gru} & \GRUAUROCHThree{} & \GRUFOneHThree{} & \GRUPrecisionHThree{} & \GRURecallHThree{} & \GRUPredPosHThree{} \\
+\texttt{lstm} & \LSTMAUROCHThree{} & \LSTMFOneHThree{} & \LSTMPrecisionHThree{} & \LSTMRecallHThree{} & \LSTMPredPosHThree{} \\
+\texttt{dlinear} & \DLinearAUROCHThree{} & \DLinearFOneHThree{} & \DLinearPrecisionHThree{} & \DLinearRecallHThree{} & \DLinearPredPosHThree{} \\
+\texttt{mean} & \MeanAUROCHThree{} & --- & --- & \MeanRecallHThree{} & \MeanPredPosHThree{} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -533,18 +533,18 @@ Model & AUROC & F1 & Precision & Recall & Pred.\ pos. \\
 \subsection{Regression at $H=1$ and $H=3$}
 \label{sec:results-regression}
 
-Table~\ref{tab:regression} reports the regression comparison. At $H=1$ the verdict between the proposed model and the persistence null is genuinely split, and the split is metric-dependent. On error-squared metrics and ranking-shaped $R^2$, \texttt{twin\_tst} leads the suite: $R^2 =$ \TwinTSTRtwoHOne against persistence's \PersistenceRtwoHOne (a gain of \TwinTSTRtwoGainHOne) and RMSE \TwinTSTRmseHOne against \PersistenceRmseHOne. On mean absolute error, persistence leads: \PersistenceMAEHOne against the twin's \TwinTSTMAEHOne{} (gap \TwinTSTMaeGapHOne). Ridge follows on MAE (\RidgeMAEHOne) and records the best Spearman correlation of the suite at $H=1$ (\RidgeSpearmanHOne). The pattern is exactly what a persistence-residual architecture with a small validation-approved residual should produce: small, consistent gains on squared-error and rank-aware aggregate metrics, and no gain on absolute error.
+Table~\ref{tab:regression} reports the regression comparison. At $H=1$ the verdict between the proposed model and the persistence null is genuinely split, and the split is metric-dependent. On error-squared metrics and ranking-shaped $R^2$, \texttt{twin\_\allowbreak tst} leads the suite: $R^2 =$ \TwinTSTRtwoHOne{} against persistence's \PersistenceRtwoHOne{} (a gain of \TwinTSTRtwoGainHOne) and RMSE \TwinTSTRmseHOne{} against \PersistenceRmseHOne. On mean absolute error, persistence leads: \PersistenceMAEHOne{} against the twin's \TwinTSTMAEHOne{} (gap \TwinTSTMaeGapHOne). Ridge follows on MAE (\RidgeMAEHOne) and records the best Spearman correlation of the suite at $H=1$ (\RidgeSpearmanHOne). The pattern is exactly what a persistence-residual architecture with a small validation-approved residual should produce: small, consistent gains on squared-error and rank-aware aggregate metrics, and no gain on absolute error.
 
-The learned baselines do not compete. The GRU and LSTM reach $R^2 =$ \GRURtwoHOne and \LSTMRtwoHOne respectively --- a collapse of more than half a unit of $R^2$ relative to persistence --- and DLinear reaches \DLinearRtwoHOne; the mean baseline is negative (\MeanRtwoHOne). These models receive the same autoregressive features as the twin but must learn the anchor implicitly; on \WindowsTrainHOne{} training windows they do not. The comparison is therefore not ``deep learning versus linear models'' but a demonstration of what the nested-null design buys: the twin cannot be worse than its warm start by construction of the selection rule, whereas the recurrent baselines have no such floor.
+The learned baselines do not compete. The GRU and LSTM reach $R^2 =$ \GRURtwoHOne{} and \LSTMRtwoHOne{} respectively --- a collapse of more than half a unit of $R^2$ relative to persistence --- and DLinear reaches \DLinearRtwoHOne; the mean baseline is negative (\MeanRtwoHOne). These models receive the same autoregressive features as the twin but must learn the anchor implicitly; on \WindowsTrainHOne{} training windows they do not. The comparison is therefore not ``deep learning versus linear models'' but a demonstration of what the nested-null design buys: the twin cannot be worse than its warm start by construction of the selection rule, whereas the recurrent baselines have no such floor.
 
-At $H=3$ the verdict is not split: persistence leads on every reported metric --- MAE \PersistenceMAEHThree (twin \TwinTSTMAEHThree, gap \TwinTSTMaeGapHThree), RMSE \PersistenceRmseHThree, $R^2$ \PersistenceRtwoHThree against the twin's \TwinTSTRtwoHThree (difference \TwinTSTRtwoGainHThree), and Spearman \PersistenceSpearmanHThree. Three days ahead, the cumulative index is best tracked by the last observed value, and the encoder's residual contribution, validated at $H=1$, does not transfer. The recurrent baselines fall to negative $R^2$ at this horizon.
+At $H=3$ the verdict is not split: persistence leads on every reported metric --- MAE \PersistenceMAEHThree{} (twin \TwinTSTMAEHThree, gap \TwinTSTMaeGapHThree), RMSE \PersistenceRmseHThree, $R^2$ \PersistenceRtwoHThree{} against the twin's \TwinTSTRtwoHThree{} (difference \TwinTSTRtwoGainHThree), and Spearman \PersistenceSpearmanHThree. Three days ahead, the cumulative index is best tracked by the last observed value, and the encoder's residual contribution, validated at $H=1$, does not transfer. The recurrent baselines fall to negative $R^2$ at this horizon.
 
 \subsection{Classification at $H=1$ and $H=3$}
 \label{sec:results-classification}
 
-Table~\ref{tab:classification} reports the high-risk screening comparison with explicit denominators. At $H=1$, \texttt{twin\_tst} attains AUROC \TwinTSTAUROCHOne against persistence's \PersistenceAUROCHOne --- the best of the suite, though by a margin within one across-seed standard deviation. The operating points differ in character: the twin is tuned (implicitly, by checkpoint selection on regression MAE) toward sensitivity, with the highest recall of the suite (\TwinTSTRecallHOne) at the cost of precision (\TwinTSTPrecisionHOne versus persistence's \PersistencePrecisionHOne); persistence keeps the best F1 (\PersistenceFOneHOne versus the twin's \TwinTSTFOneHOne). In confusion counts, of \WindowsTestHOne{} test windows with \PositivesHOne{} actual positives, the twin predicts \TwinTSTPredPosHOne{} positives on average (true positives \TwinTSTTpHOne, false positives \TwinTSTFpHOne, false negatives \TwinTSTFnHOne), while persistence predicts \PersistencePredPosHOne{} positives (\PersistenceTpHOne/\PersistenceFpHOne/\PersistenceFnHOne).
+Table~\ref{tab:classification} reports the high-risk screening comparison with explicit denominators. At $H=1$, \texttt{twin\_\allowbreak tst} attains AUROC \TwinTSTAUROCHOne{} against persistence's \PersistenceAUROCHOne{} --- the best of the suite, though by a margin within one across-seed standard deviation. The operating points differ in character: the twin is tuned (implicitly, by checkpoint selection on regression MAE) toward sensitivity, with the highest recall of the suite (\TwinTSTRecallHOne) at the cost of precision (\TwinTSTPrecisionHOne{} versus persistence's \PersistencePrecisionHOne); persistence keeps the best F1 (\PersistenceFOneHOne{} versus the twin's \TwinTSTFOneHOne). In confusion counts, of \WindowsTestHOne{} test windows with \PositivesHOne{} actual positives, the twin predicts \TwinTSTPredPosHOne{} positives on average (true positives \TwinTSTTpHOne, false positives \TwinTSTFpHOne, false negatives \TwinTSTFnHOne), while persistence predicts \PersistencePredPosHOne{} positives (\PersistenceTpHOne/\PersistenceFpHOne/\PersistenceFnHOne).
 
-At $H=3$, persistence leads AUROC (\PersistenceAUROCHThree against the twin's \TwinTSTAUROCHThree), F1 (\PersistenceFOneHThree), and precision (\PersistencePrecisionHThree); ridge has the best recall (\RidgeRecallHThree). The classification picture mirrors the regression picture and adds no contradiction to it.
+At $H=3$, persistence leads AUROC (\PersistenceAUROCHThree{} against the twin's \TwinTSTAUROCHThree), F1 (\PersistenceFOneHThree), and precision (\PersistencePrecisionHThree); ridge has the best recall (\RidgeRecallHThree). The classification picture mirrors the regression picture and adds no contradiction to it.
 
 \subsection{Feature ablations}
 \label{sec:results-ablations}
@@ -552,24 +552,24 @@ At $H=3$, persistence leads AUROC (\PersistenceAUROCHThree against the twin's \T
 \begin{table}[tbp]
 \centering
 \small
-\caption{Retrained feature ablations for \texttt{twin\_tst} at $H=1$. Each row zeroes the named feature blocks from the inputs and re-runs the full five-seed protocol; it is not a masked inference-time model. The reference row is the main $H=1$ run of Table~\ref{tab:regression}. $\Delta$ columns are ablated minus main; a positive $\Delta$~MAE (negative $\Delta R^2$) means the removed component was load-bearing.}
+\caption{Retrained feature ablations for \texttt{twin\_\allowbreak tst} at $H=1$. Each row zeroes the named feature blocks from the inputs and re-runs the full five-seed protocol; it is not a masked inference-time model. The reference row is the main $H=1$ run of Table~\ref{tab:regression}. $\Delta$ columns are ablated minus main; a positive $\Delta$~MAE (negative $\Delta R^2$) means the removed component was load-bearing.}
 \label{tab:ablations}
 \begin{tabular}{lcccc}
 \toprule
 Ablation (blocks zeroed) & MAE & $R^2$ & $\Delta$~MAE & $\Delta R^2$ \\
 \midrule
-none (reference) & \TwinTSTMAEHOne & \TwinTSTRtwoHOne & --- & --- \\
-sleep & \AblSleepTSTMAE & \AblSleepTSTRtwo & \AblSleepDeltaMae & \AblSleepDeltaRtwo \\
-screen/phone usage & \AblScreenTSTMAE & \AblScreenTSTRtwo & \AblScreenDeltaMae & \AblScreenDeltaRtwo \\
-social/activity & \AblSocialTSTMAE & \AblSocialTSTRtwo & \AblSocialDeltaMae & \AblSocialDeltaRtwo \\
-target lags & \AblLagsTSTMAE & \AblLagsTSTRtwo & \AblLagsDeltaMae & \AblLagsDeltaRtwo \\
+none (reference) & \TwinTSTMAEHOne{} & \TwinTSTRtwoHOne{} & --- & --- \\
+sleep & \AblSleepTSTMAE{} & \AblSleepTSTRtwo{} & \AblSleepDeltaMae{} & \AblSleepDeltaRtwo{} \\
+screen/phone usage & \AblScreenTSTMAE{} & \AblScreenTSTRtwo{} & \AblScreenDeltaMae{} & \AblScreenDeltaRtwo{} \\
+social/activity & \AblSocialTSTMAE{} & \AblSocialTSTRtwo{} & \AblSocialDeltaMae{} & \AblSocialDeltaRtwo{} \\
+target lags & \AblLagsTSTMAE{} & \AblLagsTSTRtwo{} & \AblLagsDeltaMae{} & \AblLagsDeltaRtwo{} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 Table~\ref{tab:ablations} reports the four retrained ablations at $H=1$. Removing any \emph{behavioural} channel group moves MAE by at most the largest channel delta below (\AblSocialDeltaMae): zeroing sleep costs \AblSleepDeltaMae{} MAE, zeroing social/activity costs \AblSocialDeltaMae, and zeroing screen/phone usage \emph{improves} MAE (\AblScreenDeltaMae) --- the twin drew no measurable error benefit from those components in this run. Removing the \emph{target lags} is a different order of event: MAE rises by \AblLagsDeltaMae{} (from \TwinTSTMAEHOne{} to \AblLagsTSTMAE) and $R^2$ collapses by \AblLagsDeltaRtwo{} (from \TwinTSTRtwoHOne{} to \AblLagsTSTRtwo).
 
-\emph{Ablation semantics under the v4 head.} These ablations apply to the model input while the frozen anchor path survives: a channel ablation removes a channel's window values, mask, and rolling statistics but leaves the entire autoregressive state (the lags and the personalisation columns) intact, so the channel ablations measure the \emph{encoder's} channel contributions given that state. The target-lag ablation zeroes the three lag entries --- including the persistence anchor $y_{t-1}$ --- and the warm start is refitted on the surviving anchor inputs (the calibration mean $\bar{y}_i$ and the sleep deficit), so the model degrades to a calibration-mean-plus-sleep predictor: neither the anchor nor the encoder sees any recent index value. The collapse to $R^2 =$ \AblLagsTSTRtwo while every channel ablation is inert confirms that autoregressive state, not any behavioural channel, is the carrier of the unlocked signal.
+\emph{Ablation semantics under the v4 head.} These ablations apply to the model input while the frozen anchor path survives: a channel ablation removes a channel's window values, mask, and rolling statistics but leaves the entire autoregressive state (the lags and the personalisation columns) intact, so the channel ablations measure the \emph{encoder's} channel contributions given that state. The target-lag ablation zeroes the three lag entries --- including the persistence anchor $y_{t-1}$ --- and the warm start is refitted on the surviving anchor inputs (the calibration mean $\bar{y}_i$ and the sleep deficit), so the model degrades to a calibration-mean-plus-sleep predictor: neither the anchor nor the encoder sees any recent index value. The collapse to $R^2 =$ \AblLagsTSTRtwo{} while every channel ablation is inert confirms that autoregressive state, not any behavioural channel, is the carrier of the unlocked signal.
 
 \subsection{The cold-start arm versus the calibrated twin}
 \label{sec:results-comparison}
@@ -582,9 +582,9 @@ Table~\ref{tab:ablations} reports the four retrained ablations at $H=1$. Removin
 \label{tab:comparison}
 \begin{tabular}{p{3.1cm}p{5.3cm}p{5.6cm}}
 \toprule
-Property & \texttt{cold\_start\_v1} (comparison arm) & \texttt{personalised\_v2} (primary) \\
+Property & \texttt{cold\_\allowbreak start\_\allowbreak v1} (comparison arm) & \texttt{personalised\_\allowbreak v2} (primary) \\
 \midrule
-Corpus & StudentLife public mirror (29 of the original 60 students) & same corpus; fingerprint \CorpusFingerprint \\
+Corpus & StudentLife public mirror (29 of the original 60 students) & same corpus; fingerprint \CorpusFingerprint{} \\
 Participant-days & 1447 & 1447 \\
 Windows & 784 (400 train / 90 val / 294 test) & \WindowsTrainHOne/\WindowsValHOne/\WindowsTestHOne{} at $H=1$; \WindowsTrainHThree/\WindowsValHThree/\WindowsTestHThree{} at $H=3$ \\
 Held-out units & 8 test participants & each participant's most recent 15\% of days \\
@@ -593,15 +593,15 @@ Target & next-day raw stress EMA & causal 3-day EWMA index ($\alpha = 0.5$) \\
 Premise & predict an unseen participant from 14 behavioural days & track the same participant forward in time after 70\% of their timeline \\
 Seeds & 5 & 5 \\
 Provenance & gate 0 errors, 0 warnings; label \texttt{real} & gate 0 errors; fingerprint-verified artefacts \\
-MAE & 1.088--1.096 (all models within noise) & best \PersistenceMAEHOne{} (\texttt{persistence}); \texttt{twin\_tst} \TwinTSTMAEHOne \\
-$R^2$ & $-0.068$ to $-0.052$ & best \TwinTSTRtwoHOne{} (\texttt{twin\_tst}); \texttt{persistence} \PersistenceRtwoHOne \\
-Spearman & $-0.090$ to $+0.094$ & \TwinTSTSpearmanHOne{} (\texttt{twin\_tst}) \\
+MAE & 1.088--1.096 (all models within noise) & best \PersistenceMAEHOne{} (\texttt{persistence}); \texttt{twin\_\allowbreak tst} \TwinTSTMAEHOne{} \\
+$R^2$ & $-0.068$ to $-0.052$ & best \TwinTSTRtwoHOne{} (\texttt{twin\_\allowbreak tst}); \texttt{persistence} \PersistenceRtwoHOne{} \\
+Spearman & $-0.090$ to $+0.094$ & \TwinTSTSpearmanHOne{} (\texttt{twin\_\allowbreak tst}) \\
 Verdict & null --- no signal & signal present; split verdict vs.\ \texttt{persistence} at $H=1$; \texttt{persistence} leads at $H=3$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:comparison} places the two estimands side by side. The comparison answers one question honestly: \emph{does personalising the estimand change the answer on the same corpus?} It does. The same 1447 participant-days that yielded $R^2$ between $-0.068$ and $-0.052$ under the cold-start split yield persistence $R^2 =$ \PersistenceRtwoHOne and twin $R^2 =$ \TwinTSTRtwoHOne under the per-participant chronological calibration split. The comparison arm exists to establish exactly this contrast; it does not rescue, weight, or replace the v1 number, and the two estimands are never merged.
+Table~\ref{tab:comparison} places the two estimands side by side. The comparison answers one question honestly: \emph{does personalising the estimand change the answer on the same corpus?} It does. The same 1447 participant-days that yielded $R^2$ between $-0.068$ and $-0.052$ under the cold-start split yield persistence $R^2 =$ \PersistenceRtwoHOne{} and twin $R^2 =$ \TwinTSTRtwoHOne{} under the per-participant chronological calibration split. The comparison arm exists to establish exactly this contrast; it does not rescue, weight, or replace the v1 number, and the two estimands are never merged.
 
 % ---------------------------------------------------------------------------
 \section{Discussion}
@@ -623,7 +623,7 @@ The v1 null is not a malfunction; it is what the cross-participant premise produ
 \subsection{The honest corollary: persistence is the dominant null}
 \label{sec:persistence-null}
 
-The same design decision that unlocks signal changes what ``beating the baseline'' means. A causal 3-day EWMA with $\alpha = 0.5$ is, by Eq.~\eqref{eq:ewma-unrolled}, a heavily autocorrelated series: half of each day's index is, recursively, the previous day's index. On such a target, persistence --- predicting $y_{t-1}$ --- is not a weak straw man but the dominant null, and the results say so plainly: persistence alone reaches $R^2 =$ \PersistenceRtwoHOne at $H=1$ on a corpus where the entire cold-start suite reached $R^2 \approx -0.05$, and it retains the lowest MAE at both horizons and every metric at $H=3$.
+The same design decision that unlocks signal changes what ``beating the baseline'' means. A causal 3-day EWMA with $\alpha = 0.5$ is, by Eq.~\eqref{eq:ewma-unrolled}, a heavily autocorrelated series: half of each day's index is, recursively, the previous day's index. On such a target, persistence --- predicting $y_{t-1}$ --- is not a weak straw man but the dominant null, and the results say so plainly: persistence alone reaches $R^2 =$ \PersistenceRtwoHOne{} at $H=1$ on a corpus where the entire cold-start suite reached $R^2 \approx -0.05$, and it retains the lowest MAE at both horizons and every metric at $H=3$.
 
 Against that null, the transformer's contribution is real but small. At $H=1$ the twin improves $R^2$ by \TwinTSTRtwoGainHOne{} over persistence, RMSE by \TwinTSTRmseGainHOne, and AUROC by \TwinTSTAUROCGainHOne{} --- statistically consistent gains over five seeds, obtained by an architecture that cannot lose its warm start. At $H=3$ the contribution disappears entirely. The paper's claim is therefore deliberately modest: the reformulation unlocked the signal; the persistence-residual transformer converts part of it into better squared-error and screening AUROC at $H=1$; and persistence remains the model of record for absolute error and for the 3-day horizon. Any reader who wants a one-line summary of Table~\ref{tab:regression}: \emph{the last observed value is the forecaster to beat on this index, and at $H=3$ nothing in the suite beats it}.
 
@@ -647,20 +647,20 @@ Engine~I --- everything above --- forecasts. Engine~II is the couched dialogue e
 
 \paragraph{Arms.} Three arms are compared by the arm-comparison script: (i) \emph{zero-shot base}, text-only conditioning; (ii) \emph{fine-tuned}, text-only; (iii) \emph{fine-tuned, AURA-conditioned} on Engine~I's state and risk. All arms share the same conversation partitions and the same training budget.
 
-\paragraph{Metrics and reporting status.} The automatic metrics are perplexity (computed only for arms whose model was actually loaded), BLEU-4 \cite{papineni2002bleu}, ROUGE-L \cite{lin2004rouge}, and BERTScore-style embedding cosine similarity \cite{zhang2020bertscore}. Table~\ref{tab:engine2} reports the values from \texttt{results/engine2\_arms/arm\_comparison.json} (executed 2026-11-11 on the A100). Embedding cosine/BERTScore is marked \texttt{not\_evaluated} because the reference model was unavailable offline --- a status label, not a number (D-12). The safety-gate check passed: \texttt{n\_gate\_redirects\_in\_coupling} $=4\geq 1$ (the crisis scenario was redirected in every generative arm of the coupling evaluation), and the clinical-claim rate was $0/6$ in every arm. Perplexity fell from 33.63 (zero-shot) to 29.24 (fine-tuned, both conditioning variants) while BLEU-4/ROUGE-L against the fixed references did not improve; per D-11 these lexical numbers are secondary diagnostics only. Two reporting constraints hold for the filled table. First, per decision D-11, the primary generative outcome is a blinded human rating; no rating file exists, \texttt{human\_ratings\_present} remains \texttt{false}, and the lexical numbers are secondary diagnostics that may not be described as evidence of response quality. Second, Engine~II supports no effectiveness claim on these numbers alone.
+\paragraph{Metrics and reporting status.} The automatic metrics are perplexity (computed only for arms whose model was actually loaded), BLEU-4 \cite{papineni2002bleu}, ROUGE-L \cite{lin2004rouge}, and BERTScore-style embedding cosine similarity \cite{zhang2020bertscore}. Table~\ref{tab:engine2} reports the values from \texttt{results/engine2\_\allowbreak arms/arm\_\allowbreak comparison.json} (executed 2026-11-11 on the A100). Embedding cosine/BERTScore is marked \texttt{not\_\allowbreak evaluated} because the reference model was unavailable offline --- a status label, not a number (D-12). The safety-gate check passed: \texttt{n\_\allowbreak gate\_\allowbreak redirects\_\allowbreak in\_\allowbreak coupling} $=4\geq 1$ (the crisis scenario was redirected in every generative arm of the coupling evaluation), and the clinical-claim rate was $0/6$ in every arm. Perplexity fell from 33.63 (zero-shot) to 29.24 (fine-tuned, both conditioning variants) while BLEU-4/ROUGE-L against the fixed references did not improve; per D-11 these lexical numbers are secondary diagnostics only. Two reporting constraints hold for the filled table. First, per decision D-11, the primary generative outcome is a blinded human rating; no rating file exists, \texttt{human\_\allowbreak ratings\_\allowbreak present} remains \texttt{false}, and the lexical numbers are secondary diagnostics that may not be described as evidence of response quality. Second, Engine~II supports no effectiveness claim on these numbers alone.
 
 \begin{table}[tbp]
 \centering
 \small
-\caption{Engine~II arm comparison, values from \texttt{results/engine2\_arms/arm\_comparison.json} (executed 2026-11-11 on the A100). BLEU-4, ROUGE-L, and embedding cosine are secondary diagnostics; the primary generative outcome (a blinded human rating) does not exist, and \texttt{human\_ratings\_present} remains \texttt{false} (decision D-11). Embedding cosine is \texttt{not\_evaluated} (offline, D-12). The AURA arm shares the fine-tuned checkpoint, so its perplexity is the fine-tuned arm's. Safety gate: \texttt{n\_gate\_redirects\_in\_coupling} $=4\geq 1$; clinical-claim rate $0/6$ in every arm.}
+\caption{Engine~II arm comparison, values from \texttt{results/engine2\_\allowbreak arms/arm\_\allowbreak comparison.json} (executed 2026-11-11 on the A100). BLEU-4, ROUGE-L, and embedding cosine are secondary diagnostics; the primary generative outcome (a blinded human rating) does not exist, and \texttt{human\_\allowbreak ratings\_\allowbreak present} remains \texttt{false} (decision D-11). Embedding cosine is \texttt{not\_\allowbreak evaluated} (offline, D-12). The AURA arm shares the fine-tuned checkpoint, so its perplexity is the fine-tuned arm's. Safety gate: \texttt{n\_\allowbreak gate\_\allowbreak redirects\_\allowbreak in\_\allowbreak coupling} $=4\geq 1$; clinical-claim rate $0/6$ in every arm.}
 \label{tab:engine2}
 \begin{tabular}{lcccc}
 \toprule
 Arm & Perplexity & BLEU-4 & ROUGE-L & Embedding cosine \\
 \midrule
-zero-shot base (text-only) & \EngineTwoPerplexityZeroShot & \EngineTwoBLEUZeroShot & \EngineTwoRougeLZeroShot & \EngineTwoCosineZeroShot \\
-fine-tuned (text-only) & \EngineTwoPerplexityFT & \EngineTwoBLEUFT & \EngineTwoRougeLFT & \EngineTwoCosineFT \\
-fine-tuned, AURA-conditioned & \EngineTwoPerplexityAURA & \EngineTwoBLEUAURA & \EngineTwoRougeLAURA & \EngineTwoCosineAURA \\
+zero-shot base (text-only) & \EngineTwoPerplexityZeroShot{} & \EngineTwoBLEUZeroShot{} & \EngineTwoRougeLZeroShot{} & \EngineTwoCosineZeroShot{} \\
+fine-tuned (text-only) & \EngineTwoPerplexityFT{} & \EngineTwoBLEUFT{} & \EngineTwoRougeLFT{} & \EngineTwoCosineFT{} \\
+fine-tuned, AURA-conditioned & \EngineTwoPerplexityAURA{} & \EngineTwoBLEUAURA{} & \EngineTwoRougeLAURA{} & \EngineTwoCosineAURA{} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -671,7 +671,7 @@ fine-tuned, AURA-conditioned & \EngineTwoPerplexityAURA & \EngineTwoBLEUAURA & \
 
 \paragraph{The mirror covers 29 of 60 students.} The public mirror provides \NParticipants{} of the original StudentLife cohort's 60 participants \cite{wang2014studentlife}. Which students survive into a public mirror, and with what sensor coverage, is not under this project's control; selection and completeness effects relative to the full cohort are unknown, and no claim about the original cohort's population is made.
 
-\paragraph{The index has two components.} The corpus carries no mood/focus EMA column, so the mood term of the index definition is absent on this corpus: the artefact records \texttt{used\_mood\_key: null}, and the cumulative index uses the stress and sleep components only. The index is therefore a narrower quantity than its definition intends, and a corpus with a mood column would change the index definition --- a recorded protocol difference, not an apples-to-apples comparison.
+\paragraph{The index has two components.} The corpus carries no mood/focus EMA column, so the mood term of the index definition is absent on this corpus: the artefact records \texttt{used\_\allowbreak mood\_\allowbreak key: null}, and the cumulative index uses the stress and sleep components only. The index is therefore a narrower quantity than its definition intends, and a corpus with a mood column would change the index definition --- a recorded protocol difference, not an apples-to-apples comparison.
 
 \paragraph{Self-reported stress is not a clinical instrument.} The index is computed from the corpus's own daily stress field and sleep durations. Neither is a validated clinical instrument; the PHQ-4 itself \cite{lowe2010phq4} was never administered in this pipeline. The target is a constructed research index for screening-outcome research, not a clinical measurement, and nothing here is a diagnosis or a clinical risk determination.
 
@@ -679,13 +679,13 @@ fine-tuned, AURA-conditioned & \EngineTwoPerplexityAURA & \EngineTwoBLEUAURA & \
 
 \paragraph{Persistence dominates MAE, and the residual gain is small.} The cumulative index is highly autocorrelated, so persistence is the dominant null: it keeps the lowest MAE at both horizons and every metric at $H=3$. The twin's residual gains at $H=1$ ($R^2$ \TwinTSTRtwoGainHOne, AUROC \TwinTSTAUROCGainHOne) are real but within about one across-seed standard deviation, and they do not transfer to $H=3$. Any deployment narrative built on ``the transformer wins'' would misread Table~\ref{tab:regression}.
 
-\paragraph{No human-rater outcome exists.} For Engine~II, the primary generative outcome is a blinded human rating; \texttt{human\_ratings\_present} remains \texttt{false}, so only secondary lexical diagnostics could ever be reported, and those are placeholders until the arm artefact exists. No human-evaluation claim is made, and none may be made until a rating file exists (decision D-11).
+\paragraph{No human-rater outcome exists.} For Engine~II, the primary generative outcome is a blinded human rating; \texttt{human\_\allowbreak ratings\_\allowbreak present} remains \texttt{false}, so only secondary lexical diagnostics could ever be reported, and those are placeholders until the arm artefact exists. No human-evaluation claim is made, and none may be made until a rating file exists (decision D-11).
 
 % ---------------------------------------------------------------------------
 \section{Conclusion}
 \label{sec:conclusion}
 
-This paper reported an executed two-act study on one real smartphone-telemetry corpus. The first act executed a cross-participant cold-start formulation under a full provenance gate and produced a clean null ($R^2$ between $-0.068$ and $-0.052$, Spearman between $-0.090$ and $+0.094$, five seeds); the null was retained verbatim as a labelled comparison arm. The second act reformulated the estimand as a personalised digital twin --- per-participant chronological calibration, a causal 3-day EWMA index, autoregressive state, and calibration-only fitting of every statistic and threshold --- and unlocked substantial signal on the same records: persistence $R^2 =$ \PersistenceRtwoHOne at $H=1$, with the proposed persistence-residual transformer the best of seven models on $R^2$ (\TwinTSTRtwoHOne), RMSE, and high-risk screening AUROC (\TwinTSTAUROCHOne) at that horizon, while persistence keeps the lowest MAE throughout and leads everywhere at $H=3$. The ablations locate the unlocked signal in the autoregressive state itself.
+This paper reported an executed two-act study on one real smartphone-telemetry corpus. The first act executed a cross-participant cold-start formulation under a full provenance gate and produced a clean null ($R^2$ between $-0.068$ and $-0.052$, Spearman between $-0.090$ and $+0.094$, five seeds); the null was retained verbatim as a labelled comparison arm. The second act reformulated the estimand as a personalised digital twin --- per-participant chronological calibration, a causal 3-day EWMA index, autoregressive state, and calibration-only fitting of every statistic and threshold --- and unlocked substantial signal on the same records: persistence $R^2 =$ \PersistenceRtwoHOne{} at $H=1$, with the proposed persistence-residual transformer the best of seven models on $R^2$ (\TwinTSTRtwoHOne), RMSE, and high-risk screening AUROC (\TwinTSTAUROCHOne) at that horizon, while persistence keeps the lowest MAE throughout and leads everywhere at $H=3$. The ablations locate the unlocked signal in the autoregressive state itself.
 
 The honest summary of the contribution is methodological, not architectural. What changed the outcome on this corpus was not model capacity --- the winning architecture has $7.0 \times 10^{4}$ parameters and its default output is a ridge-warm-started persistence forecaster --- but the estimand: who is calibrated on whom, over what span of time, against what target, with what statistics frozen where. The machinery that makes such a claim inspectable --- provenance labels on every artefact, a null retained as a labelled arm, placeholders that refuse to become numbers, and metrics recomputed independently --- is the part of this work most worth copying.
 
@@ -694,7 +694,7 @@ The task studied here is screening-outcome prediction from behavioural telemetry
 % ---------------------------------------------------------------------------
 \section*{Data and code availability}
 
-The corpus is the public mirror of StudentLife \cite{wang2014studentlife}; no behavioural data was uploaded anywhere and no restricted data was used. Every result in this paper traces to an executed artefact under the repository's \texttt{results/} tree carrying a provenance label (decision D-14). The summary macros are regenerated mechanically from \texttt{results/twin\_suite/twin\_results.json} (fingerprint \CorpusFingerprint) by the project's summariser script, and the metrics were recomputed independently from the saved predictions and labels. Engine~II metric cells are filled from \texttt{results/engine2\_arms/arm\_comparison.json} (executed 2026-11-11 on the A100).
+The corpus is the public mirror of StudentLife \cite{wang2014studentlife}; no behavioural data was uploaded anywhere and no restricted data was used. Every result in this paper traces to an executed artefact under the repository's \texttt{results/} tree carrying a provenance label (decision D-14). The summary macros are regenerated mechanically from \texttt{results/twin\_\allowbreak suite/twin\_\allowbreak results.json} (fingerprint \CorpusFingerprint) by the project's summariser script, and the metrics were recomputed independently from the saved predictions and labels. Engine~II metric cells are filled from \texttt{results/engine2\_\allowbreak arms/arm\_\allowbreak comparison.json} (executed 2026-11-11 on the A100).
 
 \section*{Declaration of competing interest}
 

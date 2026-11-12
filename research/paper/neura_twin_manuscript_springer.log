@@ -299,35 +299,33 @@ File: l3backend-xetex.def 2022-02-07 L3 backend support: XeTeX
 ) (neura_twin_manuscript_springer.aux)
 \openout1 = `neura_twin_manuscript_springer.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 236.
-LaTeX Font Info:    ... okay on input line 236.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 236.
-LaTeX Font Info:    ... okay on input line 236.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 236.
-LaTeX Font Info:    ... okay on input line 236.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 236.
-LaTeX Font Info:    ... okay on input line 236.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 236.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 241.
+LaTeX Font Info:    ... okay on input line 241.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 241.
+LaTeX Font Info:    ... okay on input line 241.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 241.
+LaTeX Font Info:    ... okay on input line 241.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 241.
+LaTeX Font Info:    ... okay on input line 241.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 241.
 LaTeX Font Info:    Trying to load font information for TS1+cmr on input line 2
-36.
+41.
  (ts1cmr.fd
 File: ts1cmr.fd 2019/12/16 v2.5j Standard LaTeX font definitions
 )
-LaTeX Font Info:    ... okay on input line 236.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 236.
-LaTeX Font Info:    ... okay on input line 236.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 236.
-LaTeX Font Info:    ... okay on input line 236.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 236.
-LaTeX Font Info:    ... okay on input line 236.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 236.
-LaTeX Font Info:    ... okay on input line 236.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 236.
-LaTeX Font Info:    ... okay on input line 236.
+LaTeX Font Info:    ... okay on input line 241.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 241.
+LaTeX Font Info:    ... okay on input line 241.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 241.
+LaTeX Font Info:    ... okay on input line 241.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 241.
+LaTeX Font Info:    ... okay on input line 241.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 241.
+LaTeX Font Info:    ... okay on input line 241.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 241.
+LaTeX Font Info:    ... okay on input line 241.
+Package hyperref Info: Link coloring OFF on input line 241.
 
-Unknown journal: specify \journalname{<name of your journal>} in preambel
-
-Package hyperref Info: Link coloring OFF on input line 236.
 (nameref.sty
 Package: nameref 2021-04-02 v2.47 Cross-referencing by name of section
  (refcount.sty
@@ -337,32 +335,30 @@ Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 )
 \c@section@level=\count308
 )
-LaTeX Info: Redefining \ref on input line 236.
-LaTeX Info: Redefining \pageref on input line 236.
-LaTeX Info: Redefining \nameref on input line 236.
+LaTeX Info: Redefining \ref on input line 241.
+LaTeX Info: Redefining \pageref on input line 241.
+LaTeX Info: Redefining \nameref on input line 241.
 
 (neura_twin_manuscript_springer.out) (neura_twin_manuscript_springer.out)
 \@outlinefile=\write3
 \openout3 = `neura_twin_manuscript_springer.out'.
 
 
-SVJour3 warning: Missing \journalname
-SVJour3 warning: Missing \date
-LaTeX Font Info:    Trying to load font information for U+msa on input line 239
+Overfull \hbox (6.23003pt too wide) detected at line 244
+|[] |
+ []
+
+LaTeX Font Info:    Trying to load font information for U+msa on input line 244
 .
 (umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 239
+LaTeX Font Info:    Trying to load font information for U+msb on input line 244
 .
  (umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
-)
-
-SVJour3 Warning: Title too long for running head.
-Please supply a shorter form with \titlerunning prior to \maketitle
-[1] [2]
-Overfull \hbox (0.54001pt too wide) in paragraph at lines 259--260
+) [1] [2]
+Overfull \hbox (0.54001pt too wide) in paragraph at lines 264--265
 []\TU/lmr/m/n/10 The proposed architecture, \TU/lmtt/m/n/10 twin_tst\TU/lmr/m/n
 /10 , is deliberately constrained: reversible
  []
@@ -371,112 +367,95 @@ Overfull \hbox (0.54001pt too wide) in paragraph at lines 259--260
 Underfull \vbox (badness 1694) has occurred while \output is active []
 
  [3]
-[4]
-Overfull \hbox (9.05pt too wide) in paragraph at lines 305--306
-\TU/lmr/m/n/10 corpus: every artefact labels its estimand (\TU/lmtt/m/n/10 cold
-_start_v1 \TU/lmr/m/n/10 or \TU/lmtt/m/n/10 personalised_v2\TU/lmr/m/n/10 ),
- []
-
-[5] [6] [7]
-Overfull \hbox (16.43091pt too wide) in paragraph at lines 362--363
+[4] [5] [6] [7]
+Overfull \hbox (16.43091pt too wide) in paragraph at lines 367--368
 \TU/lmr/m/n/10 index over their calibration windows, and $\OML/cmm/m/it/10 ^^A[
 ][]$\TU/lmr/m/n/10 , the participant’s calibration-
  []
 
 [8]
-Overfull \hbox (9.51334pt too wide) in paragraph at lines 376--377
+Overfull \hbox (9.51334pt too wide) in paragraph at lines 381--382
 []\TU/lmr/bx/n/10 Independent verification. \TU/lmr/m/n/10 Predictions and labe
 ls are saved for the recorded
  []
 
 [9] [10]
 LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <10> not available
-(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 428.
+(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 433.
 
-Overfull \hbox (162.94002pt too wide) in paragraph at lines 440--441
-\TU/lmr/m/n/10 tions after ingest. The corpus fingerprint is c195c4cb761625d91b
-e63d2bdb13f1f2373c0d5e2900a2ba4af1dea419f49cb8;
+Overfull \hbox (7.37pt too wide) in paragraph at lines 445--446
+\TU/lmr/m/n/10 estimand label \TU/lmtt/m/n/10 personalised_digital_twin\TU/lmr/
+m/n/10 , the split label \TU/lmtt/m/n/10 per_participant_
  []
 
 
-Overfull \hbox (6.51pt too wide) in paragraph at lines 440--441
-\TU/lmr/m/n/10 the split label \TU/lmtt/m/n/10 per_participant_chronological_ca
-libration\TU/lmr/m/n/10 , and the target-
+Overfull \hbox (3.42001pt too wide) in paragraph at lines 445--446
+\TU/lmtt/m/n/10 chronological_calibration\TU/lmr/m/n/10 , and the target-constr
+uction report. The v1 com-
  []
 
 
-Overfull \hbox (25.52pt too wide) in paragraph at lines 442--443
- []\TU/lmr/m/it/10 Channels. [] \TU/lmr/m/n/10 Eight verified behavioural chann
-els are used: \TU/lmtt/m/n/10 sleep\TU/lmr/m/n/10 , \TU/lmtt/m/n/10 physical_ac
-tivity\TU/lmr/m/n/10 ,
+Overfull \hbox (1.87pt too wide) in paragraph at lines 447--448
+\TU/lmtt/m/n/10 activity\TU/lmr/m/n/10 , \TU/lmtt/m/n/10 screen_time\TU/lmr/m/n
+/10 , \TU/lmtt/m/n/10 conversation\TU/lmr/m/n/10 , \TU/lmtt/m/n/10 audio\TU/lmr
+/m/n/10 , \TU/lmtt/m/n/10 phone_charge\TU/lmr/m/n/10 , \TU/lmtt/m/n/10 sms\TU/l
+mr/m/n/10 , and \TU/lmtt/m/n/10 dark\TU/lmr/m/n/10 .
  []
 
 [11]
-Overfull \hbox (19.205pt too wide) in paragraph at lines 468--493
+Overfull \hbox (19.205pt too wide) in paragraph at lines 473--498
  [][] 
  []
 
 
-Overfull \hbox (49.101pt too wide) in paragraph at lines 501--526
+Overfull \hbox (49.101pt too wide) in paragraph at lines 506--531
  [][] 
  []
 
 [12] [13] [14]
-Underfull \hbox (badness 10000) in paragraph at lines 582--583
-[]\TU/lmr/m/n/8 same corpus; fingerprint
+Underfull \hbox (badness 10000) in paragraph at lines 587--588
+\TU/lmr/m/n/8 1be63d2bdb13f1f2373c0d5e2900a2ba
  []
 
 
-Overfull \hbox (107.8404pt too wide) in paragraph at lines 582--583
-\TU/lmr/m/n/8 c195c4cb761625d91be63d2bdb13f1f2373c0d5e2900a2ba4af1dea419f49cb8|
- 
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 586--586
+Underfull \hbox (badness 10000) in paragraph at lines 591--591
 []\TU/lmr/m/n/8 participant-level, hash-assigned
  []
 
 
-Underfull \hbox (badness 6775) in paragraph at lines 591--592
-[]\TU/lmr/m/n/8 best 0.3202 $\OMS/cmsy/m/n/8 ^^F$ \TU/lmr/m/n/8 0.0000 (\TU/lmt
-t/m/n/8 persistence\TU/lmr/m/n/8 );
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 592--593
+Underfull \hbox (badness 10000) in paragraph at lines 597--598
 []\TU/lmr/m/n/8 best 0.6928 $\OMS/cmsy/m/n/8 ^^F$ \TU/lmr/m/n/8 0.0105 (\TU/lmt
 t/m/n/8 twin_tst\TU/lmr/m/n/8 );
  []
 
 
-Overfull \hbox (84.33899pt too wide) in paragraph at lines 578--597
+Overfull \hbox (84.33899pt too wide) in paragraph at lines 583--602
  [][] 
  []
 
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
+Underfull \vbox (badness 6364) has occurred while \output is active []
 
  [15]
 [16] [17] [18] [19]
-Overfull \hbox (8.50308pt too wide) in paragraph at lines 650--650
+Underfull \hbox (badness 10000) in paragraph at lines 655--655
 []\TU/lmr/bx/n/8 Table 5|[]\TU/lmr/m/n/8 Engine II arm comparison, values from 
-\TU/lmtt/m/n/8 results/engine2_arms/arm_comparison.json
+\TU/lmtt/m/n/8 results/engine2_arms/arm_
  []
 
 
-Overfull \hbox (10.61607pt too wide) in paragraph at lines 652--661
+Overfull \hbox (10.61607pt too wide) in paragraph at lines 657--666
  [][] 
  []
 
 [20]
-Overfull \hbox (8.16pt too wide) in paragraph at lines 683--684
+Overfull \hbox (8.16pt too wide) in paragraph at lines 688--689
 \TU/lmr/m/n/10 This paper reported an executed two-act study on one real smartp
 hone-telemetry
  []
 
 [21]
-Overfull \hbox (4.02pt too wide) in paragraph at lines 692--693
+Overfull \hbox (3.74002pt too wide) in paragraph at lines 697--698
 \TU/lmr/m/n/10 print c195c4cb761625d91be63d2bdb13f1f2373c0d5e2900a2ba4af1dea419
 f49cb8)
  []
@@ -486,4 +465,4 @@ Package rerunfilecheck Info: File `neura_twin_manuscript_springer.out' has not
 changed.
 (rerunfilecheck)             Checksum: CFCE89DDAA8A2778FDBD35392A2660C0;1188.
  )
-Output written on neura_twin_manuscript_springer.xdv (23 pages, 622444 bytes).
+Output written on neura_twin_manuscript_springer.xdv (23 pages, 626684 bytes).
